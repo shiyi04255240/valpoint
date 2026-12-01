@@ -31,6 +31,16 @@ const normalizeAccountId = (accountId = '') =>
     .replace(/\/.*$/, '')
     .replace(/\.r2\.cloudflarestorage\.com$/i, '');
 
+/** 账户 ID 只可能是 32 位十六进制；其余一律当作填写错误，提前报清楚 */
+const assertAccountId = (accountId: string) => {
+  if (!accountId) throw new Error('MISSING_CONFIG');
+  if (!/^[0-9a-f]{32}$/i.test(accountId)) {
+    throw new Error(
+      `R2_ACCOUNT_ID_INVALID: “账户 ID”应为 Cloudflare 控制台右侧的 32 位十六进制字符串（当前填的是 ${accountId.length} 位）。不要填登录邮箱、账号名或 bucket 名。`,
+    );
+  }
+};
+
 const buildEndpoint = (config: ImageBedConfig) =>
   `https://${normalizeAccountId(config.accountId)}.r2.cloudflarestorage.com`;
 
@@ -43,9 +53,10 @@ const encodeObjectKey = (key: string) =>
 const createClient = (config: ImageBedConfig) => {
   const { accessKeyId, accessKeySecret, bucket } = config;
   const accountId = normalizeAccountId(config.accountId);
-  if (!accessKeyId || !accessKeySecret || !bucket || !accountId) {
+  if (!accessKeyId || !accessKeySecret || !bucket) {
     throw new Error('MISSING_CONFIG');
   }
+  assertAccountId(accountId);
   return new AwsClient({
     accessKeyId,
     secretAccessKey: accessKeySecret,
@@ -90,6 +101,13 @@ const putObject = async (
       return;
     } catch (err) {
       lastError = err;
+      if (err instanceof TypeError) {
+        // fetch 抛 TypeError 时浏览器不给原因：把目标地址带出来，便于区分跨域 / DNS / 域名填错
+        lastError = new Error(
+          `R2_NETWORK_ERROR: 无法连接 ${new URL(targetUrl).host}（浏览器报 “${err.message}”）。常见原因：该地址无法解析、被拦截，或跨域预检失败。`,
+        );
+        break;
+      }
       if (attempt < MAX_ATTEMPTS) {
         console.warn('[r2] upload retry', { objectKey, attempt, err });
       }
