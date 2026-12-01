@@ -7,7 +7,7 @@
  * - 集中管理跨模块共享的类型定义。
  */
 
-export type ImageBedProvider = 'aliyun' | 'tencent' | 'qiniu';
+export type ImageBedProvider = 'aliyun' | 'tencent' | 'qiniu' | 'r2';
 
 export type ImageBedConfig = {
   provider: ImageBedProvider;
@@ -31,4 +31,6 @@ export type ImageBedConfig = {
   customDomain?: string;
   processParams?: string;
   region?: string;
+  /** Cloudflare R2 账户 ID（S3 端点前缀） */
+  accountId?: string;
 };

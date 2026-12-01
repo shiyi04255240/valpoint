@@ -12,6 +12,7 @@ import { ImageBedProviderDefinition, UploadOptions, TransferOptions, UploadResul
 import { aliyunDefinition } from './providers/aliyun';
 import { tencentDefinition } from './providers/tencent';
 import { qiniuDefinition } from './providers/qiniu';
+import { r2Definition } from './providers/r2';
 
 export * from './types';
 
@@ -19,6 +20,7 @@ export const imageBedProviderDefinitions: ImageBedProviderDefinition[] = [
   aliyunDefinition,
   tencentDefinition,
   qiniuDefinition,
+  r2Definition,
 ];
 
 export const imageBedProviderMap: Record<ImageBedProvider, ImageBedProviderDefinition> =

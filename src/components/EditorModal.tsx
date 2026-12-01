@@ -83,6 +83,8 @@ const EditorModal = ({
   const [isFetchingAuthor, setIsFetchingAuthor] = useState(false);
   const fetchTimeoutRef = useRef(null);
   const fileInputRefs = useRef<Record<string, HTMLInputElement | null>>({});
+  // 说明：粘贴上传需要知道"贴到哪一格"，用最后点过的那张图所在分区；没点过就落到第一格。
+  const [activeImageField, setActiveImageField] = useState<string>('');
 
   useEffect(() => {
     const link = newLineupData.sourceLink?.trim();
@@ -198,6 +200,10 @@ const EditorModal = ({
       missingFields = ['secretId', 'secretKey', 'bucket', 'appId', 'area'].filter((k) => !imageBedConfig?.[k]);
     } else if (provider === 'qiniu') {
       missingFields = ['accessKey', 'secretKey', 'bucket', 'url', 'area'].filter((k) => !imageBedConfig?.[k]);
+    } else if (provider === 'r2') {
+      missingFields = ['accountId', 'accessKeyId', 'accessKeySecret', 'bucket', 'customDomain'].filter(
+        (k) => !imageBedConfig?.[k],
+      );
     }
 
     if (missingFields.length > 0) {
@@ -253,6 +259,29 @@ const EditorModal = ({
     setNewLineupData({ ...newLineupData, [`${fieldKey}Img`]: '' });
   };
 
+  const pasteTargetField = activeImageField || visibleFields[0]?.k || '';
+
+  const handlePasteImage = async (event: { clipboardData: DataTransfer | null; preventDefault: () => void }) => {
+    const items = event.clipboardData?.items;
+    if (!items || !pasteTargetField) return;
+
+    let imageFile: File | null = null;
+    for (const item of Array.from(items)) {
+      if (item.kind === 'file' && item.type.startsWith('image/')) {
+        imageFile = item.getAsFile();
+        if (imageFile) break;
+      }
+    }
+    if (!imageFile) return;
+
+    event.preventDefault();
+    if (!imageBedConfig?.provider) {
+      setAlertMessage?.('请先配置图床');
+      return;
+    }
+    await handleLocalUpload(pasteTargetField, imageFile);
+  };
+
   const handleLocalUpload = async (fieldKey: string, file: File) => {
     if (!file.type.startsWith('image/')) {
       setAlertMessage?.('请选择图片文件');
@@ -294,7 +323,10 @@ const EditorModal = ({
 
   return (
     <div className="fixed inset-0 z-[1200] pointer-events-none flex justify-end">
-      <div className="pointer-events-auto h-full w-[383px] max-w-[383px] min-w-[383px] bg-[#10151b]/95 backdrop-blur-md border-l border-[#1b1f2a] shadow-2xl flex flex-col animate-in slide-in-from-right duration-200">
+      <div
+        onPaste={handlePasteImage}
+        className="pointer-events-auto h-full w-[383px] max-w-[383px] min-w-[383px] bg-[#10151b]/95 backdrop-blur-md border-l border-[#1b1f2a] shadow-2xl flex flex-col animate-in slide-in-from-right duration-200"
+      >
         <div className="flex items-start justify-between gap-3 p-5 border-b border-[#1b1f2a] bg-[#1f2326]/90">
           <div className="space-y-1">
             <h2 className="text-xl font-bold text-white flex items-center gap-2">
@@ -542,7 +574,11 @@ const EditorModal = ({
               }
 
               return (
-                <div key={field.k} className="bg-[#11161d] p-4 rounded-lg border border-[#1b1f2a]">
+                <div
+                  key={field.k}
+                  onPointerDown={() => setActiveImageField(field.k)}
+                  className={`bg-[#11161d] p-4 rounded-lg border ${pasteTargetField === field.k ? 'border-[#ff4655]/40' : 'border-[#1b1f2a]'}`}
+                >
                   <div className="flex items-start justify-between mb-3">
                     <div className="min-w-0">
                       <div className="text-[#ff4655] font-bold text-sm flex items-center gap-2 uppercase tracking-wider">
@@ -603,6 +639,9 @@ const EditorModal = ({
                             <Icon name="Eraser" size={14} />
                             清除
                           </button>
+                        </div>
+                        <div className="text-[11px] text-gray-500 leading-4">
+                          可直接 Ctrl+V 粘贴截图上传到此格（最后点击的那张图）
                         </div>
                       </>
                     )}
