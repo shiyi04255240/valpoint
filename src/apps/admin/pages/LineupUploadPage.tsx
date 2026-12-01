@@ -45,9 +45,29 @@ const LineupUploadPage: React.FC<LineupUploadPageProps> = ({ setAlertMessage }) 
 
     useEffect(() => {
         const loadConfig = async () => {
+            // 1) 优先用站点统一配置（后台维护）
             const settings = await getSystemSettings();
             if (settings?.official_oss_config) {
                 setImageBedConfig(settings.official_oss_config);
+                return;
+            }
+
+            // 2) 退回本浏览器保存的图床配置（与编辑器共用同一份 localStorage）
+            try {
+                const multiConfigStr = localStorage.getItem('valpoint_imagebed_configs');
+                if (multiConfigStr) {
+                    const multiConfigs = JSON.parse(multiConfigStr);
+                    const lastProvider = localStorage.getItem('valpoint_imagebed_last_provider');
+                    const localConfig = lastProvider ? multiConfigs[lastProvider] : null;
+                    if (localConfig) {
+                        setImageBedConfig(localConfig);
+                        return;
+                    }
+                }
+                const legacy = localStorage.getItem('valpoint_imagebed_config');
+                if (legacy) setImageBedConfig(JSON.parse(legacy));
+            } catch (error) {
+                console.error('读取本地图床配置失败', error);
             }
         };
         loadConfig();

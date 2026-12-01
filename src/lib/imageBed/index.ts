@@ -13,6 +13,7 @@ import { aliyunDefinition } from './providers/aliyun';
 import { tencentDefinition } from './providers/tencent';
 import { qiniuDefinition } from './providers/qiniu';
 import { r2Definition } from './providers/r2';
+import { r2ProxyDefinition } from './providers/r2proxy';
 
 export * from './types';
 
@@ -21,6 +22,7 @@ export const imageBedProviderDefinitions: ImageBedProviderDefinition[] = [
   tencentDefinition,
   qiniuDefinition,
   r2Definition,
+  r2ProxyDefinition,
 ];
 
 export const imageBedProviderMap: Record<ImageBedProvider, ImageBedProviderDefinition> =
