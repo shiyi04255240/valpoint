@@ -204,6 +204,9 @@ const EditorModal = ({
       missingFields = ['accountId', 'accessKeyId', 'accessKeySecret', 'bucket', 'customDomain'].filter(
         (k) => !imageBedConfig?.[k],
       );
+    } else if (provider === 'r2proxy') {
+      // 站点代理模式：密钥在服务端，前端没有必填项
+      missingFields = [];
     }
 
     if (missingFields.length > 0) {

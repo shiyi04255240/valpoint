@@ -393,7 +393,12 @@ export function useSharedController({ user, setAlertMessage, setViewingImage, on
 
             // 4. 如果有配置，执行图片迁移
             // 兼容不同厂商的必填字段: aliyun(accessKeyId), tencent(secretId), qiniu(accessKey)
-            const isValidConfig = localConfig && (localConfig.accessKeyId || localConfig.secretId || localConfig.accessKey);
+            const isValidConfig =
+                localConfig &&
+                (localConfig.provider === 'r2proxy' ||
+                    localConfig.accessKeyId ||
+                    localConfig.secretId ||
+                    localConfig.accessKey);
 
             if (isValidConfig) {
                 // setAlertMessage('正在迁移图片到您的图床...');
@@ -473,7 +478,7 @@ export function useSharedController({ user, setAlertMessage, setViewingImage, on
                 const lastProvider = localStorage.getItem('valpoint_imagebed_last_provider');
                 if (lastProvider && multiConfigs[lastProvider]) {
                     const c = multiConfigs[lastProvider];
-                    if (c.accessKeyId || c.secretId || c.accessKey) {
+                    if (c.provider === 'r2proxy' || c.accessKeyId || c.secretId || c.accessKey) {
                         hasConfig = true;
                     }
                 }
@@ -482,7 +487,7 @@ export function useSharedController({ user, setAlertMessage, setViewingImage, on
                 const old = localStorage.getItem('valpoint_imagebed_config');
                 if (old) {
                     const c = JSON.parse(old);
-                    if (c.accessKeyId || c.secretId || c.accessKey) hasConfig = true;
+                    if (c.provider === 'r2proxy' || c.accessKeyId || c.secretId || c.accessKey) hasConfig = true;
                 }
             }
         } catch (e) { }
