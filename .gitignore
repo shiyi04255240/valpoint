@@ -38,3 +38,7 @@ Icon?
 .TemporaryItems
 .VolumeIcon.icns
 .DS_Store
+
+# 上游同步脚本的运行产物
+.sync-upstream-cache/
+.sync-upstream-backup/
