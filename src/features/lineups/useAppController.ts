@@ -152,7 +152,7 @@ export function useAppController() {
   const handleApplyCustomUserId = () => { };
   const handleResetUserId = () => { };
   const handleConfirmUserAuth = async () => { };
-  const { lineups, setLineups, fetchLineups, points, pointsSupported } = useLineups(mapNameZhToEn);
+  const { lineups, setLineups, fetchLineups, points, setPoints, pointsSupported } = useLineups(mapNameZhToEn);
 
   // Restore Lineup from URL (Deep Link)
   const hasRestoredLineup = React.useRef(false);
@@ -329,7 +329,9 @@ export function useAppController() {
     selectedAbilityIndex,
     agents,
     points,
+    setPoints,
     lineups: orderedLineups,
+    setLineups,
     mapNameZhToEn,
     fetchLineups,
     setAlertMessage: modal.setAlertMessage,

@@ -8,6 +8,7 @@
  */
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import type { Dispatch, SetStateAction } from 'react';
 import { createPointApi, createLinkApi, deletePointApi, updatePointApi } from '../../../services/points';
 import { deleteLineupApi, updateLineupApi } from '../../../services/lineups';
 import { getAbilityIcon } from '../../../utils/abilityIcons';
@@ -57,7 +58,9 @@ type Params = {
   selectedAbilityIndex: number | null;
   agents: AgentOption[];
   points: LineupPoint[];
+  setPoints: Dispatch<SetStateAction<LineupPoint[]>>;
   lineups: BaseLineup[];
+  setLineups: Dispatch<SetStateAction<BaseLineup[]>>;
   mapNameZhToEn: Record<string, string>;
   fetchLineups: (userId: string | null) => Promise<void>;
   setAlertMessage: (msg: string | null) => void;
@@ -141,7 +144,9 @@ export function usePointController({
   selectedAbilityIndex,
   agents,
   points,
+  setPoints,
   lineups,
+  setLineups,
   mapNameZhToEn,
   fetchLineups,
   setAlertMessage,
@@ -218,7 +223,7 @@ export function usePointController({
         return;
       }
       try {
-        await createPointApi(
+        const created = await createPointApi(
           {
             user_id: userId,
             kind,
@@ -233,7 +238,8 @@ export function usePointController({
           },
           mapNameZhToEn,
         );
-        await refresh();
+        setPoints((prev) => [...prev, created]);
+        void refresh();
       } catch (e) {
         console.error(e);
         setAlertMessage(`放置${KIND_NAME[kind]}失败，请重试`);
@@ -435,7 +441,8 @@ export function usePointController({
       if (!guard()) return;
       try {
         await updatePointApi(pointId, { pos }, mapNameZhToEn);
-        await refresh();
+        setPoints((prev) => prev.map((p) => (p.id === pointId ? { ...p, pos } : p)));
+        void refresh();
       } catch (e) {
         console.error(e);
         setAlertMessage('移动失败，请重试');
@@ -477,8 +484,10 @@ export function usePointController({
           setConfirm(null);
           try {
             await deletePointApi(point.id);
+            setPoints((prev) => prev.filter((p) => p.id !== point.id));
+            setLineups((prev) => prev.filter((l) => l.standId !== point.id && l.landId !== point.id));
             setEditor(null);
-            await refresh();
+            void refresh();
           } catch (e) {
             console.error(e);
             setAlertMessage('删除失败，请重试');
@@ -500,7 +509,8 @@ export function usePointController({
           setConfirm(null);
           try {
             await deleteLineupApi(lineup.id);
-            await refresh();
+            setLineups((prev) => prev.filter((l) => l.id !== lineup.id));
+            void refresh();
           } catch (e) {
             console.error(e);
             setAlertMessage('断开失败，请重试');
