@@ -73,6 +73,8 @@ type Props = {
   onMapPlace?: (pos: { lat: number; lng: number }) => void;
   onPointClick?: (id: string) => void;
   onPointMove?: (id: string, pos: { lat: number; lng: number }) => void;
+  /** 新增页对某个站位/落点右键「删除该点位」时回调；不传则不启用右键菜单 */
+  onRequestDeletePoint?: (id: string) => void;
   /** 地图底部被详情面板遮住的高度（像素）；聚焦的点落在这里时自动把地图往上移 */
   focusBottomInset?: number;
   /** 个人库：每个站位的连线颜色（落点跟随它连着的站位） */
@@ -151,6 +153,7 @@ const LeafletMap: React.FC<Props> = ({
   onMapPlace,
   onPointClick,
   onPointMove,
+  onRequestDeletePoint,
   focusBottomInset = 0,
   standColors,
 }) => {
@@ -179,6 +182,9 @@ const LeafletMap: React.FC<Props> = ({
 
   const [innerFocusKey, setInnerFocusKey] = useState<string | null>(null);
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
+  // 新增页：在站位/落点标记上右键弹出的菜单（只在这里启用，空白处右键保持浏览器默认行为）
+  const [pointMenu, setPointMenu] = useState<{ id: string; x: number; y: number } | null>(null);
+  const menuRef = useRef<HTMLDivElement | null>(null);
   const focusKey = controlled ? focusedPointId ?? null : innerFocusKey;
   const setFocusKey = (key: string | null) => {
     if (controlled) onFocusPoint(key);
@@ -722,6 +728,17 @@ const LeafletMap: React.FC<Props> = ({
           const latlng = e.target.getLatLng();
           if (onPointMove) onPointMove(group.key, inverseTransformPos({ lat: latlng.lat, lng: latlng.lng }));
         });
+        if (onRequestDeletePoint) {
+          marker.on('contextmenu', (e: any) => {
+            L.DomEvent.preventDefault(e);
+            L.DomEvent.stopPropagation(e);
+            const original = e.originalEvent as MouseEvent | undefined;
+            const rect = mapRef.current ? mapRef.current.getBoundingClientRect() : null;
+            const x = (original?.clientX ?? 0) - (rect?.left ?? 0);
+            const y = (original?.clientY ?? 0) - (rect?.top ?? 0);
+            setPointMenu({ id: group.key, x, y });
+          });
+        }
         layers.current.createLayer.push(marker);
       });
       return;
@@ -791,10 +808,26 @@ const LeafletMap: React.FC<Props> = ({
       const l = L.polyline(arcPoints(viewAgentPos, viewSkillPos), DRAFT_LINE).addTo(map);
       layers.current.createLayer.push(l);
     }
-  }, [activeTab, newLineupData, selectedAgent, selectedAbilityIndex, isFlipped, snapGraph, snapLands, snapKind, snapLineupById, setNewLineupData, pointMode, graph, linkSourceId, onPointClick, onPointMove, standColors]);
+  }, [activeTab, newLineupData, selectedAgent, selectedAbilityIndex, isFlipped, snapGraph, snapLands, snapKind, snapLineupById, setNewLineupData, pointMode, graph, linkSourceId, onPointClick, onPointMove, onRequestDeletePoint, standColors]);
+
+  // 右键菜单：点别处、滚轮、Esc 都关掉（菜单自身的按下事件已阻止冒泡）
+  useEffect(() => {
+    if (!pointMenu) return undefined;
+    const close = () => setPointMenu(null);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') close();
+    };
+    window.addEventListener('pointerdown', close);
+    window.addEventListener('wheel', close, { passive: true });
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('pointerdown', close);
+      window.removeEventListener('wheel', close);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [pointMenu]);
 
   const focusOtherLabel = focusGroup ? KIND_LABEL[OTHER_KIND[focusGroup.kind]] : '';
-
   return (
     <div className="w-full h-full relative">
       {mapCover && (
@@ -804,6 +837,36 @@ const LeafletMap: React.FC<Props> = ({
         />
       )}
       <div ref={mapRef} className="w-full h-full z-0 outline-none relative" />
+
+      {/* 新增页：站位 / 落点标记上右键弹出的轻量菜单（复用现有确认弹窗做二次确认） */}
+      {pointMenu && (
+        <div
+          ref={menuRef}
+          role="menu"
+          aria-label="点位操作"
+          className="absolute z-[1200] min-w-[150px] rounded-lg border border-white/15 bg-[#1f2326]/95 backdrop-blur-md shadow-2xl py-1 vp-context-menu"
+          style={{
+            left: Math.max(8, Math.min(pointMenu.x, (mapRef.current?.clientWidth ?? pointMenu.x) - 158)),
+            top: Math.max(8, Math.min(pointMenu.y, (mapRef.current?.clientHeight ?? pointMenu.y) - 48)),
+          }}
+          onPointerDown={(e) => e.stopPropagation()}
+          onContextMenu={(e) => e.preventDefault()}
+        >
+          <button
+            type="button"
+            role="menuitem"
+            className="w-full flex items-center gap-2 px-3 py-2 text-left text-[13px] text-[#ff6b78] hover:bg-[#ff4655]/15 transition-colors"
+            onClick={() => {
+              const id = pointMenu.id;
+              setPointMenu(null);
+              onRequestDeletePoint?.(id);
+            }}
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-[#ff4655]" />
+            删除该点位
+          </button>
+        </div>
+      )}
 
       {focusGroup && !controlled && (
         <div className="absolute inset-x-0 bottom-[92px] md:bottom-6 z-10 flex justify-center px-3 pointer-events-none">

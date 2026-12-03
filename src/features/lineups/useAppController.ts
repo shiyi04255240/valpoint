@@ -614,6 +614,10 @@ export function useAppController() {
         onMapPlace: pointController.handleMapPlace,
         onPointClick: pointController.handleCreatePointClick,
         onPointMove: pointController.handlePointMove,
+        onRequestDeletePoint: (id: string) => {
+          const target = (mapPoints || []).find((p) => p.id === id);
+          if (target) pointController.requestDeletePoint(target);
+        },
         standColors,
       }
       : {},

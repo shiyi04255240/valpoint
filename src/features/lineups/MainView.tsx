@@ -42,6 +42,8 @@ export type PointMapProps = {
   onMapPlace?: (pos: LineupPosition) => void;
   onPointClick?: (id: string) => void;
   onPointMove?: (id: string, pos: LineupPosition) => void;
+  /** 新增页：在站位/落点标记上右键「删除该点位」 */
+  onRequestDeletePoint?: (id: string) => void;
   standColors?: Record<string, string>;
 };
 
