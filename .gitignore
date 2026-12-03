@@ -12,6 +12,10 @@ docs/.obsidian/workspace.json
 .vscode
 supabase/cloud
 data
+
+# 允许提交站点静态数据（public/data 需要随构建产物发布）
+!public/data/
+!public/data/**
 docs/.vitepress/cache
 
 # Worktrees
