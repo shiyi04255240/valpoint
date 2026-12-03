@@ -58,6 +58,10 @@ export function useAppController() {
     setPlacingType,
   } = useAppState();
 
+  // 说明：移动端「按技能筛选」是多选（取消勾选即隐藏该技能的点位），这里集中保存，
+  // 让地图点位与列表走同一份筛选条件；桌面端为单选 selectedAbilityIndex，此集合恒为空。
+  const [hiddenAbilityIndices, setHiddenAbilityIndices] = useState<Set<number>>(() => new Set());
+
   const { maps, agents, selectedMap, setSelectedMap, selectedAgent, setSelectedAgent } = useValorantData();
   const modal = useModalState();
   const { mapNameZhToEn, getMapDisplayName, getMapEnglishName, getMapUrl, getMapCoverUrl } = useMapInfo({
@@ -347,15 +351,24 @@ export function useAppController() {
       agentName: selectedAgent?.displayName ?? null,
       side: selectedSide,
       abilityIndex: selectedAbilityIndex,
+      hiddenAbilities: hiddenAbilityIndices,
     };
-  }, [selectedMap, selectedAgent, selectedSide, selectedAbilityIndex, mapNameZhToEn]);
+  }, [selectedMap, selectedAgent, selectedSide, selectedAbilityIndex, hiddenAbilityIndices, mapNameZhToEn]);
+
+  // 说明：与技能取消勾选相关的连线也要一起隐藏，否则站位会因为「还有连线」而残留。
+  const abilityVisibleLinks = useMemo(() => {
+    if (hiddenAbilityIndices.size === 0) return mapLineups;
+    return mapLineups.filter(
+      (l) => l.abilityIndex === null || l.abilityIndex === undefined || !hiddenAbilityIndices.has(l.abilityIndex),
+    );
+  }, [mapLineups, hiddenAbilityIndices]);
 
   const mapPoints = useMemo(() => {
     if (!pointsReady) return undefined;
     return activeTab === 'create'
       ? selectPointsForCreate(points, pointScope)
-      : selectPointsForView(points, orderedLineups, mapLineups, pointScope);
-  }, [pointsReady, activeTab, points, orderedLineups, mapLineups, pointScope]);
+      : selectPointsForView(points, orderedLineups, abilityVisibleLinks, pointScope);
+  }, [pointsReady, activeTab, points, orderedLineups, abilityVisibleLinks, pointScope]);
 
   const standColors = useMemo(() => assignStandColors(points), [points]);
 
@@ -583,6 +596,8 @@ export function useAppController() {
     agentCounts,
     selectedAbilityIndex,
     setSelectedAbilityIndex,
+    hiddenAbilityIndices,
+    setHiddenAbilityIndices,
     setIsPreviewModalOpen: modal.setIsPreviewModalOpen,
     setIsImportModalOpen: modal.setIsImportModalOpen,
     getMapDisplayName,

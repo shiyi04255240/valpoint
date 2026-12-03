@@ -175,13 +175,19 @@ type PointScope = {
   agentName: string | null;
   side: 'all' | 'attack' | 'defense';
   abilityIndex: number | null;
+  /** 移动端「按技能筛选」里被取消勾选的技能下标；落点命中即隐藏，站位不受影响 */
+  hiddenAbilities?: ReadonlySet<number>;
 };
 
-const inScope = (p: LineupPoint, scope: PointScope) =>
-  scope.mapKeys.includes(p.mapName) &&
-  (!scope.agentName || p.agentName === scope.agentName) &&
-  (scope.side === 'all' || p.side === scope.side) &&
-  (p.kind === 'stand' || scope.abilityIndex === null || p.abilityIndex === scope.abilityIndex);
+const inScope = (p: LineupPoint, scope: PointScope) => {
+  if (!scope.mapKeys.includes(p.mapName)) return false;
+  if (scope.agentName && p.agentName !== scope.agentName) return false;
+  if (scope.side !== 'all' && p.side !== scope.side) return false;
+  if (p.kind === 'stand') return true;
+  // 说明：落点按技能区分，多选取消勾选（移动端）与单选筛选（桌面端）都要生效。
+  if (p.abilityIndex !== null && scope.hiddenAbilities?.has(p.abilityIndex)) return false;
+  return scope.abilityIndex === null || p.abilityIndex === scope.abilityIndex;
+};
 
 /**
  * 查看时显示的点：符合地图 / 角色 / 攻防 / 技能筛选，并且

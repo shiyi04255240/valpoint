@@ -110,6 +110,9 @@ type MapProps = {
   setPlacingType: React.Dispatch<React.SetStateAction<'agent' | 'skill' | null>>;
   selectedAgent: AgentOption | null;
   selectedAbilityIndex: number | null;
+  /** 移动端「按技能筛选」中未勾选的技能下标（由控制器统一持有，地图与列表共用） */
+  hiddenAbilityIndices: Set<number>;
+  setHiddenAbilityIndices: React.Dispatch<React.SetStateAction<Set<number>>>;
   onViewLineup: (id: string) => void;
   isFlipped: boolean;
   snapLineups: BaseLineup[];
@@ -190,7 +193,10 @@ const MainView: React.FC<Props> = ({ activeTab, clearSelection, pointPanel, left
   const [isMobileUserMenuOpen, setIsMobileUserMenuOpen] = useState(false); // 说明：用户菜单状态。
   const [isTabletRightPanelOpen, setIsTabletRightPanelOpen] = useState(false);
 
-  const [disabledAbilities, setDisabledAbilities] = useState<Set<number>>(new Set());
+  // 说明：移动端「按技能筛选」的取消勾选状态由控制器持有（地图点位与列表共用同一份），
+  // 原来放在组件内会导致只过滤列表、地图上的落点/连线纹丝不动。
+  const disabledAbilities = map.hiddenAbilityIndices;
+  const setDisabledAbilities = map.setHiddenAbilityIndices;
 
   useEffect(() => {
     if (!isTabletHybrid) {
