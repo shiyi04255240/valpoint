@@ -183,7 +183,7 @@ const LeafletMap: React.FC<Props> = ({
   const [innerFocusKey, setInnerFocusKey] = useState<string | null>(null);
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
   // 新增页：在站位/落点标记上右键弹出的菜单（只在这里启用，空白处右键保持浏览器默认行为）
-  const [pointMenu, setPointMenu] = useState<{ id: string; x: number; y: number } | null>(null);
+  const [pointMenu, setPointMenu] = useState<{ id: string; kind: 'stand' | 'land'; draft: boolean; x: number; y: number } | null>(null);
   const menuRef = useRef<HTMLDivElement | null>(null);
   const focusKey = controlled ? focusedPointId ?? null : innerFocusKey;
   const setFocusKey = (key: string | null) => {
@@ -736,7 +736,7 @@ const LeafletMap: React.FC<Props> = ({
             const rect = mapRef.current ? mapRef.current.getBoundingClientRect() : null;
             const x = (original?.clientX ?? 0) - (rect?.left ?? 0);
             const y = (original?.clientY ?? 0) - (rect?.top ?? 0);
-            setPointMenu({ id: group.key, x, y });
+            setPointMenu({ id: group.key, kind: group.kind, draft: false, x, y });
           });
         }
         layers.current.createLayer.push(marker);
@@ -794,14 +794,45 @@ const LeafletMap: React.FC<Props> = ({
       releaseAutoFill(type === 'agent' ? 'stand' : 'land', standardPos);
     };
 
+    // 正在标注的草稿点没有自己的 id，按坐标找回它对应的已存点位
+    const matchSavedId = (kind: 'stand' | 'land', pos: { x: number; y: number } | null) => {
+      if (!pos) return null;
+      const list = kind === 'stand' ? graph.stands : graph.lands;
+      const tol = 1e-5;
+      const hit = list.find((g) => Math.abs(g.pos.x - pos.x) < tol && Math.abs(g.pos.y - pos.y) < tol);
+      return hit ? hit.key : null;
+    };
+
     if (viewAgentPos) {
       const m = L.marker(viewAgentPos, { icon: createIcon('agent', currentAgentIcon), draggable: true, keyboard: false, zIndexOffset: 1000 }).addTo(map);
       m.on('dragend', onDragEnd('agent'));
+      if (onRequestDeletePoint) {
+        m.on('contextmenu', (e: any) => {
+          L.DomEvent.preventDefault(e);
+          L.DomEvent.stopPropagation(e);
+          const id = matchSavedId('stand', agentPos);
+          if (!id) return;
+          const original = e.originalEvent as MouseEvent | undefined;
+          const rect = mapRef.current ? mapRef.current.getBoundingClientRect() : null;
+          setPointMenu({ id, kind: 'stand', draft: true, x: (original?.clientX ?? 0) - (rect?.left ?? 0), y: (original?.clientY ?? 0) - (rect?.top ?? 0) });
+        });
+      }
       layers.current.createLayer.push(m);
     }
     if (viewSkillPos) {
       const m = L.marker(viewSkillPos, { icon: createIcon('skill', currentSkillIcon), draggable: true, keyboard: false, zIndexOffset: 1000 }).addTo(map);
       m.on('dragend', onDragEnd('skill'));
+      if (onRequestDeletePoint) {
+        m.on('contextmenu', (e: any) => {
+          L.DomEvent.preventDefault(e);
+          L.DomEvent.stopPropagation(e);
+          const id = matchSavedId('land', skillPos);
+          if (!id) return;
+          const original = e.originalEvent as MouseEvent | undefined;
+          const rect = mapRef.current ? mapRef.current.getBoundingClientRect() : null;
+          setPointMenu({ id, kind: 'land', draft: true, x: (original?.clientX ?? 0) - (rect?.left ?? 0), y: (original?.clientY ?? 0) - (rect?.top ?? 0) });
+        });
+      }
       layers.current.createLayer.push(m);
     }
     if (viewAgentPos && viewSkillPos) {
@@ -857,9 +888,16 @@ const LeafletMap: React.FC<Props> = ({
             role="menuitem"
             className="w-full flex items-center gap-2 px-3 py-2 text-left text-[13px] text-[#ff6b78] hover:bg-[#ff4655]/15 transition-colors"
             onClick={() => {
-              const id = pointMenu.id;
+              const target = pointMenu;
               setPointMenu(null);
-              onRequestDeletePoint?.(id);
+              if (target.draft) {
+                // 草稿标记同步从表单里撤掉，避免删了库里的点、草稿还留在图上
+                setNewLineupData((prev: any) => ({
+                  ...prev,
+                  ...(target.kind === 'stand' ? { agentPos: null } : { skillPos: null }),
+                }));
+              }
+              onRequestDeletePoint?.(target.id);
             }}
           >
             <span className="w-1.5 h-1.5 rounded-full bg-[#ff4655]" />
