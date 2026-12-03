@@ -28,6 +28,8 @@ type Params = {
   agentCounts: Record<string, number>;
   selectedAbilityIndex: number | null;
   setSelectedAbilityIndex: (v: number | null) => void;
+  hiddenAbilityIndices: Set<number>;
+  setHiddenAbilityIndices: React.Dispatch<React.SetStateAction<Set<number>>>;
   setIsPreviewModalOpen: (v: boolean) => void;
   setIsImportModalOpen: (v: boolean) => void;
   getMapDisplayName: (name: string) => string;
@@ -128,6 +130,8 @@ export function buildMainViewProps(params: Params): React.ComponentProps<typeof 
       setPlacingType: params.setPlacingType,
       selectedAgent: params.selectedAgent,
       selectedAbilityIndex: params.selectedAbilityIndex,
+      hiddenAbilityIndices: params.hiddenAbilityIndices,
+      setHiddenAbilityIndices: params.setHiddenAbilityIndices,
       onViewLineup: params.onViewLineup,
       isFlipped: params.isFlipped,
       snapLineups: params.snapLineups,
