@@ -57,6 +57,24 @@ export async function createPointApi(payload: PointDbPayload, mapNameZhToEn: Rec
   return normalizePoint(data, mapNameZhToEn);
 }
 
+/** 先在本地构造点位对象（id 由前端生成），让界面立刻渲染，写请求交给调用方在后台完成 */
+export function buildLocalPoint(
+  payload: PointDbPayload & { id: string },
+  mapNameZhToEn: Record<string, string>,
+): LineupPoint {
+  return normalizePoint({ ...payload, created_at: new Date().toISOString() }, mapNameZhToEn);
+}
+
+/** 带前端生成 id 的创建；返回 Promise 供调用方在后台等待，失败时由调用方回滚本地状态 */
+export async function createPointWithIdApi(
+  payload: PointDbPayload & { id: string },
+  mapNameZhToEn: Record<string, string>,
+): Promise<LineupPoint> {
+  const { data, error } = await supabase.from(TABLE.points).insert(payload).select().single();
+  if (error) throw error;
+  return normalizePoint(data, mapNameZhToEn);
+}
+
 export async function updatePointApi(
   id: string,
   payload: Partial<PointDbPayload>,

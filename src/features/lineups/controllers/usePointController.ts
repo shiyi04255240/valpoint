@@ -9,7 +9,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
-import { createPointApi, createLinkApi, deletePointApi, updatePointApi } from '../../../services/points';
+import { buildLocalPoint, createLinkApi, createPointWithIdApi, deletePointApi, updatePointApi } from '../../../services/points';
 import { deleteLineupApi, updateLineupApi } from '../../../services/lineups';
 import { getAbilityIcon } from '../../../utils/abilityIcons';
 import { perfEnd, perfStart } from '../../../lib/perf';
@@ -223,31 +223,39 @@ export function usePointController({
         setAlertMessage('放落点前，请先在左侧“选择使用技能”里选一个技能');
         return;
       }
-      try {
-        perfStart('point:createWrite');
-        const created = await createPointApi(
-          {
-            user_id: userId,
-            kind,
-            map_name: selectedMap.displayName,
-            agent_name: selectedAgent.displayName,
-            agent_icon: selectedAgent.displayIcon || null,
-            side: selectedSide === 'all' ? 'attack' : selectedSide,
-            ability_index: kind === 'land' ? selectedAbilityIndex : null,
-            skill_icon: kind === 'land' ? getAbilityIcon(selectedAgent, selectedAbilityIndex) : null,
-            pos,
-            title: nextDefaultTitle(points, kind, selectedMap.displayName, selectedAgent.displayName),
-          },
-          mapNameZhToEn,
-        );
-        perfEnd('point:createWrite');
-        setPoints((prev) => [...prev, created]);
-        perfStart('point:backgroundRefresh');
-        void refresh().then(() => perfEnd('point:backgroundRefresh'));
-      } catch (e) {
-        console.error(e);
-        setAlertMessage(`放置${KIND_NAME[kind]}失败，请重试`);
-      }
+      const payload: PointDbPayload = {
+        user_id: userId,
+        kind,
+        map_name: selectedMap.displayName,
+        agent_name: selectedAgent.displayName,
+        agent_icon: selectedAgent.displayIcon || null,
+        side: selectedSide === 'all' ? 'attack' : selectedSide,
+        ability_index: kind === 'land' ? selectedAbilityIndex : null,
+        skill_icon: kind === 'land' ? getAbilityIcon(selectedAgent, selectedAbilityIndex) : null,
+        pos,
+        title: nextDefaultTitle(points, kind, selectedMap.displayName, selectedAgent.displayName),
+      };
+      const id =
+        typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+          ? crypto.randomUUID()
+          : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+      const optimistic = buildLocalPoint({ ...payload, id }, mapNameZhToEn);
+
+      // 先上屏，再后台写库：用户感知不再等网络往返
+      perfStart('point:createWrite');
+      setPoints((prev) => [...prev, optimistic]);
+      void createPointWithIdApi({ ...payload, id }, mapNameZhToEn)
+        .then(() => {
+          perfEnd('point:createWrite');
+          perfStart('point:backgroundRefresh');
+          void refresh().then(() => perfEnd('point:backgroundRefresh'));
+        })
+        .catch((e) => {
+          perfEnd('point:createWrite');
+          console.error(e);
+          setPoints((prev) => prev.filter((p) => p.id !== id));
+          setAlertMessage(`放置${KIND_NAME[kind]}失败，请重试`);
+        });
     },
     [guard, userId, selectedMap, selectedAgent, selectedSide, selectedAbilityIndex, points, mapNameZhToEn, refresh, setAlertMessage],
   );
@@ -443,20 +451,24 @@ export function usePointController({
   const handlePointMove = useCallback(
     async (pointId: string, pos: LineupPosition) => {
       if (!guard()) return;
-      try {
-        perfStart('point:moveWrite');
-        await updatePointApi(pointId, { pos }, mapNameZhToEn);
-        perfEnd('point:moveWrite');
-        setPoints((prev) => prev.map((p) => (p.id === pointId ? { ...p, pos } : p)));
-        perfStart('point:backgroundRefresh');
-        void refresh().then(() => perfEnd('point:backgroundRefresh'));
-      } catch (e) {
-        console.error(e);
-        setAlertMessage('移动失败，请重试');
-        await refresh();
-      }
+      const before = pointById[pointId]?.pos;
+      // 先移动，再后台写库；失败回滚到原位置
+      perfStart('point:moveWrite');
+      setPoints((prev) => prev.map((p) => (p.id === pointId ? { ...p, pos } : p)));
+      void updatePointApi(pointId, { pos }, mapNameZhToEn)
+        .then(() => {
+          perfEnd('point:moveWrite');
+          perfStart('point:backgroundRefresh');
+          void refresh().then(() => perfEnd('point:backgroundRefresh'));
+        })
+        .catch((e) => {
+          perfEnd('point:moveWrite');
+          console.error(e);
+          if (before) setPoints((prev) => prev.map((p) => (p.id === pointId ? { ...p, pos: before } : p)));
+          setAlertMessage('移动失败，请重试');
+        });
     },
-    [guard, mapNameZhToEn, refresh, setAlertMessage],
+    [guard, pointById, mapNameZhToEn, refresh, setAlertMessage],
   );
 
   /** 从详情面板出发去连线：切到新增页并选好起点 */
@@ -489,19 +501,27 @@ export function usePointController({
         actionLabel: '确认删除',
         onConfirm: async () => {
           setConfirm(null);
-          try {
-            perfStart('point:deleteWrite');
-            await deletePointApi(point.id);
-            perfEnd('point:deleteWrite');
-            setPoints((prev) => prev.filter((p) => p.id !== point.id));
-            setLineups((prev) => prev.filter((l) => l.standId !== point.id && l.landId !== point.id));
-            setEditor(null);
-            perfStart('point:backgroundRefresh');
-            void refresh().then(() => perfEnd('point:backgroundRefresh'));
-          } catch (e) {
-            console.error(e);
-            setAlertMessage('删除失败，请重试');
-          }
+          const removedPoint = point;
+          const removedLineups = lineups.filter((l) => l.standId === point.id || l.landId === point.id);
+
+          // 先移除，再后台删除；失败则回滚
+          perfStart('point:deleteWrite');
+          setPoints((prev) => prev.filter((p) => p.id !== point.id));
+          setLineups((prev) => prev.filter((l) => l.standId !== point.id && l.landId !== point.id));
+          setEditor(null);
+          void deletePointApi(point.id)
+            .then(() => {
+              perfEnd('point:deleteWrite');
+              perfStart('point:backgroundRefresh');
+              void refresh().then(() => perfEnd('point:backgroundRefresh'));
+            })
+            .catch((e) => {
+              perfEnd('point:deleteWrite');
+              console.error(e);
+              setPoints((prev) => [...prev, removedPoint]);
+              setLineups((prev) => [...prev, ...removedLineups]);
+              setAlertMessage('删除失败，请重试');
+            });
         },
       });
     },
@@ -517,17 +537,22 @@ export function usePointController({
         actionLabel: '确认断开',
         onConfirm: async () => {
           setConfirm(null);
-          try {
-            perfStart('point:unlinkWrite');
-            await deleteLineupApi(lineup.id);
-            perfEnd('point:unlinkWrite');
-            setLineups((prev) => prev.filter((l) => l.id !== lineup.id));
-            perfStart('point:backgroundRefresh');
-            void refresh().then(() => perfEnd('point:backgroundRefresh'));
-          } catch (e) {
-            console.error(e);
-            setAlertMessage('断开失败，请重试');
-          }
+          const removedLineup = lineup;
+          // 先断开，再后台删除；失败则回滚
+          perfStart('point:unlinkWrite');
+          setLineups((prev) => prev.filter((l) => l.id !== lineup.id));
+          void deleteLineupApi(lineup.id)
+            .then(() => {
+              perfEnd('point:unlinkWrite');
+              perfStart('point:backgroundRefresh');
+              void refresh().then(() => perfEnd('point:backgroundRefresh'));
+            })
+            .catch((e) => {
+              perfEnd('point:unlinkWrite');
+              console.error(e);
+              setLineups((prev) => [...prev, removedLineup]);
+              setAlertMessage('断开失败，请重试');
+            });
         },
       });
     },
