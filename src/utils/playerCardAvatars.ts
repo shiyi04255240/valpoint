@@ -54,7 +54,6 @@ export async function loadPlayerCardAvatars(): Promise<PlayerCardAvatar[]> {
         try {
             const localData = await fetchFromLocalJSON();
             if (localData && localData.length > 0) {
-                console.log('[PlayerCards] 使用本地 OSS 数据');
                 cachedCards = localData;
                 return localData;
             }
@@ -62,7 +61,6 @@ export async function loadPlayerCardAvatars(): Promise<PlayerCardAvatar[]> {
             console.warn('[PlayerCards] 本地数据加载失败，使用 Valorant API');
         }
 
-        console.log('[PlayerCards] 使用 Valorant API');
         const apiData = await fetchFromValorantAPI();
         cachedCards = apiData;
         return apiData;

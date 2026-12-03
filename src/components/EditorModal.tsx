@@ -192,8 +192,6 @@ const EditorModal = ({
     const provider = imageBedConfig.provider;
     let missingFields: string[] = [];
 
-    console.log('[EditorModal] validating config', { provider, config: imageBedConfig });
-
     if (provider === 'aliyun') {
       missingFields = ['accessKeyId', 'accessKeySecret', 'bucket', 'area'].filter((k) => !imageBedConfig?.[k]);
     } else if (provider === 'tencent') {
@@ -215,11 +213,8 @@ const EditorModal = ({
       return;
     }
 
-    console.log('[EditorModal] config validation passed');
-
     try {
       setUploadingField(fieldKey);
-      console.log('[EditorModal] starting clipboard upload');
 
       const items = await navigator.clipboard.read();
       const imgItem = items.find((item) => item.types.some((t) => t.startsWith('image/')));
@@ -231,13 +226,10 @@ const EditorModal = ({
 
       const imgType = imgItem.types.find((t) => t.startsWith('image/')) || 'image/png';
       const blob = await imgItem.getType(imgType);
-      console.log('[EditorModal] image from clipboard', { type: imgType, size: blob.size });
 
       const fileForUpload = await prepareClipboardImage(blob, 'clipboard_' + Date.now(), imageProcessingSettings);
-      console.log('[EditorModal] image processed', { size: fileForUpload.size });
 
       const result = await uploadImage(fileForUpload, imageBedConfig);
-      console.log('[EditorModal] upload success', { url: result.url });
 
       setNewLineupData({ ...newLineupData, [fieldKey + 'Img']: result.url });
     } catch (e) {

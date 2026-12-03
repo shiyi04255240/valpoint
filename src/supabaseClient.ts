@@ -25,8 +25,11 @@ if (!supabaseUrl || !supabaseAnonKey) {
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
-// 共享库现统一使用主库配置
-export const shareSupabase = createClient(supabaseUrl, supabaseAnonKey);
+// 共享库现统一使用主库配置。
+// 注意：这里必须复用同一个实例，不能再 createClient 一次——
+// 同一个 storageKey 下创建两个 GoTrueClient 会触发
+// "Multiple GoTrueClient instances detected" 并可能造成登录态竞争。
+export const shareSupabase = supabase;
 
 export const adminSupabase = createClient(supabaseUrl, supabaseAnonKey, {
   auth: {

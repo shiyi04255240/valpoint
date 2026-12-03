@@ -17,7 +17,8 @@ import { downloadLineupBundle } from '../../lib/lineupDownload';
 import { checkDailyDownloadLimit, incrementDownloadCount, logDownload } from '../../lib/downloadLimit';
 import { MAP_TRANSLATIONS } from '../../constants/maps';
 import { useDeviceMode } from '../../hooks/useDeviceMode';
-import { createClient } from '@supabase/supabase-js';
+import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { supabase as mainSupabase, supabaseUrl as mainSupabaseUrl, supabaseAnonKey as mainSupabaseAnonKey } from '../../supabaseClient';
 import { getSubscriptionList } from './logic/subscription';
 import { migrateLineupImages } from '../../services/imageMigrationService';
 import { ImageBedConfig } from '../../types/imageBed';
@@ -31,6 +32,26 @@ interface UseSharedControllerParams {
     setAlertMessage: (msg: string | null) => void;
     setViewingImage: (img: { src: string; list?: string[]; index?: number } | null) => void;
     onRequestLogin: () => void; // 说明：下载受限内容时提示登录。
+}
+
+/**
+ * 订阅库客户端缓存。
+ * 之前每次组件重新渲染/订阅对象变化都 createClient 一次，同一个 storageKey 下
+ * 会堆积多个 GoTrueClient 实例（控制台报 "Multiple GoTrueClient instances"）。
+ * 这里按 url+key 做模块级缓存；与主库配置相同时直接复用主实例。
+ */
+const subscriptionClients = new Map<string, SupabaseClient>();
+
+function getSubscriptionClient(url: string, key: string): SupabaseClient {
+    if (url === mainSupabaseUrl && key === mainSupabaseAnonKey) {
+        return mainSupabase;
+    }
+    const cacheKey = `${url}|${key}`;
+    const cached = subscriptionClients.get(cacheKey);
+    if (cached) return cached;
+    const client = createClient(url, key);
+    subscriptionClients.set(cacheKey, client);
+    return client;
 }
 
 export function useSharedController({ user, setAlertMessage, setViewingImage, onRequestLogin }: UseSharedControllerParams) {
@@ -88,7 +109,7 @@ export function useSharedController({ user, setAlertMessage, setViewingImage, on
         if (currentSubscription.id === 'local' || currentSubscription.mode === 'redirect' || !currentSubscription.api) {
             return undefined;
         }
-        return createClient(currentSubscription.api.supabaseUrl, currentSubscription.api.supabaseAnonKey);
+        return getSubscriptionClient(currentSubscription.api.supabaseUrl, currentSubscription.api.supabaseAnonKey);
     }, [currentSubscription]);
 
     const mapNameZhToEn = useMemo<Record<string, string>>(() => {
