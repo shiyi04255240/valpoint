@@ -59,8 +59,10 @@ const AlertModal: React.FC<AlertModalProps> = ({
   const defaultTitle = isDanger ? '确认删除' : '提示';
   const defaultSubtitle = isDanger ? '安全操作' : '系统消息';
 
+  // 说明：遮罩不用 backdrop-blur——全屏高斯模糊要求合成器每帧重新模糊背后的地图动画
+  //（点位脉冲、连线流动），在部分机器上会触发显卡电感啸叫并明显抬高功耗，改用纯色压暗。
   return (
-    <div className="fixed inset-0 z-[2200] bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-[2200] bg-[#05080c]/80 flex items-center justify-center p-4">
       <div className="w-full max-w-sm rounded-2xl border border-white/10 bg-[#181b1f]/95 shadow-2xl shadow-black/50 overflow-hidden">
         <div className="flex items-center justify-between px-5 py-4 border-b border-white/10 bg-[#1c2028]">
           <div className="flex items-center gap-3">
