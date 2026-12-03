@@ -1,11 +1,16 @@
 #!/usr/bin/env node
 /**
- * sync-upstream.mjs —— 从上游仓库（xiongaox/ValPoint）发现并合并「英雄 / 地图资源」改动
+ * 手动同步上游数据 —— 从上游仓库（xiongaox/ValPoint）发现并合并「英雄 / 地图资源」改动
  *
- * 用法：
- *   node scripts/sync-upstream.mjs              只检查，不改任何文件
- *   node scripts/sync-upstream.mjs --apply      检查并合并（会备份被覆盖的文件）
- *   node scripts/sync-upstream.mjs --json       输出机器可读 JSON（便于定时任务解析）
+ * 名字：上游英雄与地图「手动」同步工具（不常驻、不自动运行、无计划任务）
+ * 位置：tools/上游英雄与地图手动同步/手动运行.mjs
+ *
+ * 用法（在本仓库根目录执行）：
+ *   node --use-system-ca "tools/上游英雄与地图手动同步/手动运行.mjs"            只检查，不改任何文件
+ *   node --use-system-ca "tools/上游英雄与地图手动同步/手动运行.mjs" --apply    检查并合并（会备份被覆盖的文件）
+ *   node --use-system-ca "tools/上游英雄与地图手动同步/手动运行.mjs" --json     输出机器可读 JSON
+ *
+ * 何时运行：仅在你想看看上游有没有新英雄/新地图时手动跑一次。
  *
  * 环境变量：
  *   GITHUB_TOKEN   可选。GitHub 未认证 API 限 60 次/小时，设置后 5000 次/小时。
@@ -18,11 +23,11 @@
  * - 每次运行可重复：上游没变化时输出「无更新」；有变化时列出条目名称供人工复核。
  * - 不碰业务代码（组件、hook、类型），本地对上游的结构性改造（站位/落点等）保持原样。
  */
-import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const REPO = process.env.SYNC_REPO || 'xiongaox/ValPoint';
 const REF = process.env.SYNC_REF || 'main';
 const TOKEN = process.env.GITHUB_TOKEN || '';
@@ -136,7 +141,18 @@ function withEol(text, eol) {
 /* --------------------------------------------------------------- 主流程 */
 
 async function main() {
-  const tree = await api(`/repos/${REPO}/git/trees/${REF}?recursive=1`);
+  // tree 也缓存 10 分钟：短时间内重复跑不会反复消耗 GitHub API 限额
+  const treeCache = join(CACHE_DIR, `tree-${REF}.json`);
+  let tree;
+  const TREE_TTL_MS = 10 * 60 * 1000;
+  if (existsSync(treeCache) && Date.now() - statSync(treeCache).mtimeMs < TREE_TTL_MS) {
+    tree = JSON.parse(readFileSync(treeCache, 'utf8'));
+    console.log(`  （复用 10 分钟内的 tree 缓存，避免重复消耗 API 限额）`);
+  } else {
+    tree = await api(`/repos/${REPO}/git/trees/${REF}?recursive=1`);
+    mkdirSync(CACHE_DIR, { recursive: true });
+    writeFileSync(treeCache, JSON.stringify(tree));
+  }
   const blobs = new Map();
   for (const node of tree.tree) if (node.type === 'blob') blobs.set(node.path, node);
 
