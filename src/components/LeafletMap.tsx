@@ -22,6 +22,7 @@ import { BaseLineup, AgentOption, NewLineupForm, SharedLineup, LineupPoint } fro
 import { ActiveTab } from '../types/app';
 import { useEmailAuth } from '../hooks/useEmailAuth';
 import { useErrorMarks } from '../hooks/useErrorMarks';
+import { perfEnd, perfStart } from '../lib/perf';
 
 type Lineup = {
   id: string;
@@ -165,6 +166,8 @@ const LeafletMap: React.FC<Props> = ({
   const mapRef = useRef(null);
   const mapInstance = useRef<any>(null);
   const groupMarkers = useRef<Record<string, any>>({});
+  /** 每个 marker 的渲染签名，用于判断能否复用图层而不重建 */
+  const markerSigs = useRef<Record<string, string>>({});
   const linkLayer = useRef<any>(null);
   const layers = useRef<{ createLayer: any[]; sharedLayer: any[] }>({ createLayer: [], sharedLayer: [] });
   const hasAppliedFlip = useRef(false);
@@ -542,8 +545,15 @@ const LeafletMap: React.FC<Props> = ({
     const map = mapInstance.current;
     if (!map) return;
 
-    Object.values(groupMarkers.current).forEach((m) => map.removeLayer(m));
-    groupMarkers.current = {};
+    perfStart('map:markerRebuild');
+    const nextGroups = [...graph.stands, ...graph.lands];
+    const nextKeys = new Set(nextGroups.map((g) => g.key));
+    Object.keys(groupMarkers.current).forEach((key) => {
+      if (nextKeys.has(key)) return;
+      map.removeLayer(groupMarkers.current[key]);
+      delete groupMarkers.current[key];
+      delete markerSigs.current[key];
+    });
     layers.current.sharedLayer.forEach((l) => map.removeLayer(l));
     layers.current.sharedLayer = [];
 
@@ -563,8 +573,24 @@ const LeafletMap: React.FC<Props> = ({
 
     if (activeTab === 'create') return;
 
-    [...graph.stands, ...graph.lands].forEach((group) => {
+    nextGroups.forEach((group) => {
       const hasError = group.lineupIds.some((id) => !!errorMarks[id]);
+      const signature = JSON.stringify([
+        group.kind,
+        group.icon ?? null,
+        hasError,
+        group.linkedKeys.length,
+        group.label ?? null,
+        ringOf(group),
+        isFlipped,
+        standColors ?? null,
+      ]);
+      const existing = groupMarkers.current[group.key];
+      if (existing && markerSigs.current[group.key] === signature) return;
+      if (existing) {
+        map.removeLayer(existing);
+        delete groupMarkers.current[group.key];
+      }
       const marker = L.marker(transformPos(group.pos), {
         icon: createIcon(group.kind === 'stand' ? 'agent' : 'skill', group.icon, { hasError, badge: group.linkedKeys.length, label: group.label, ring: ringOf(group) }),
         keyboard: false,
@@ -578,8 +604,10 @@ const LeafletMap: React.FC<Props> = ({
       });
       marker.on('mouseover', () => groupHoverRef.current(group.key));
       marker.on('mouseout', () => setHoveredKey((k) => (k === group.key ? null : k)));
+      markerSigs.current[group.key] = signature;
       groupMarkers.current[group.key] = marker;
     });
+    perfEnd('map:markerRebuild', { groups: nextGroups.length });
   }, [graph, activeTab, isFlipped, errorMarks, sharedLineup, standColors]);
 
   // 查看模式：聚焦 / 选中 / 悬停时的高亮与连线

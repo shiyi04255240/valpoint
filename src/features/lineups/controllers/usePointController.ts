@@ -12,6 +12,7 @@ import type { Dispatch, SetStateAction } from 'react';
 import { createPointApi, createLinkApi, deletePointApi, updatePointApi } from '../../../services/points';
 import { deleteLineupApi, updateLineupApi } from '../../../services/lineups';
 import { getAbilityIcon } from '../../../utils/abilityIcons';
+import { perfEnd, perfStart } from '../../../lib/perf';
 import { createEmptyLineup } from '../lineupHelpers';
 import type { ActiveTab } from '../../../types/app';
 import type {
@@ -223,6 +224,7 @@ export function usePointController({
         return;
       }
       try {
+        perfStart('point:createWrite');
         const created = await createPointApi(
           {
             user_id: userId,
@@ -238,8 +240,10 @@ export function usePointController({
           },
           mapNameZhToEn,
         );
+        perfEnd('point:createWrite');
         setPoints((prev) => [...prev, created]);
-        void refresh();
+        perfStart('point:backgroundRefresh');
+        void refresh().then(() => perfEnd('point:backgroundRefresh'));
       } catch (e) {
         console.error(e);
         setAlertMessage(`放置${KIND_NAME[kind]}失败，请重试`);
@@ -440,9 +444,12 @@ export function usePointController({
     async (pointId: string, pos: LineupPosition) => {
       if (!guard()) return;
       try {
+        perfStart('point:moveWrite');
         await updatePointApi(pointId, { pos }, mapNameZhToEn);
+        perfEnd('point:moveWrite');
         setPoints((prev) => prev.map((p) => (p.id === pointId ? { ...p, pos } : p)));
-        void refresh();
+        perfStart('point:backgroundRefresh');
+        void refresh().then(() => perfEnd('point:backgroundRefresh'));
       } catch (e) {
         console.error(e);
         setAlertMessage('移动失败，请重试');
@@ -483,11 +490,14 @@ export function usePointController({
         onConfirm: async () => {
           setConfirm(null);
           try {
+            perfStart('point:deleteWrite');
             await deletePointApi(point.id);
+            perfEnd('point:deleteWrite');
             setPoints((prev) => prev.filter((p) => p.id !== point.id));
             setLineups((prev) => prev.filter((l) => l.standId !== point.id && l.landId !== point.id));
             setEditor(null);
-            void refresh();
+            perfStart('point:backgroundRefresh');
+            void refresh().then(() => perfEnd('point:backgroundRefresh'));
           } catch (e) {
             console.error(e);
             setAlertMessage('删除失败，请重试');
@@ -508,9 +518,12 @@ export function usePointController({
         onConfirm: async () => {
           setConfirm(null);
           try {
+            perfStart('point:unlinkWrite');
             await deleteLineupApi(lineup.id);
+            perfEnd('point:unlinkWrite');
             setLineups((prev) => prev.filter((l) => l.id !== lineup.id));
-            void refresh();
+            perfStart('point:backgroundRefresh');
+            void refresh().then(() => perfEnd('point:backgroundRefresh'));
           } catch (e) {
             console.error(e);
             setAlertMessage('断开失败，请重试');

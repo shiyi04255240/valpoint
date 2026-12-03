@@ -12,6 +12,7 @@
 import { useCallback, useState } from 'react';
 import { fetchLineupsApi } from '../services/lineups';
 import { fetchPointsApi } from '../services/points';
+import { perfEnd, perfStart } from '../lib/perf';
 import { BaseLineup, LineupPoint } from '../types/lineup';
 
 export const useLineups = (mapNameZhToEn: Record<string, string>) => {
@@ -23,10 +24,12 @@ export const useLineups = (mapNameZhToEn: Record<string, string>) => {
   const fetchLineups = useCallback(
     async (userId: string | null) => {
       if (!userId) return;
+      perfStart('refresh:fetch');
       const [list, pointResult] = await Promise.all([
         fetchLineupsApi(userId, mapNameZhToEn),
         fetchPointsApi(userId, mapNameZhToEn),
       ]);
+      perfEnd('refresh:fetch', { lineups: list.length, points: pointResult.points.length });
       setLineups(list);
       setPoints(pointResult.points);
       setPointsSupported(pointResult.supported);
