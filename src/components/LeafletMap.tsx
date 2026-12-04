@@ -385,8 +385,19 @@ const LeafletMap: React.FC<Props> = ({
     // 会请求到错误路径导致整块地图空白。文件名已改为 ASCII，这里再编码一次做兜底。
     const overlayUrl = encodeURI(mapIcon);
     const overlay = L.imageOverlay(overlayUrl, bounds).addTo(map);
+    // 只保留「点位在最上层」：地图底图必须留在 marker 之下，但不能被背景层盖住。
+    overlay.bringToBack();
     const overlayImg = (overlay as any).getElement?.() as HTMLImageElement | undefined;
+    let retried = false;
     overlayImg?.addEventListener('error', () => {
+      // 兜底：CDN 偶发 5xx / 边缘缓存异常时，带时间戳重试一次，避免整块地图空白。
+      if (!retried) {
+        retried = true;
+        const retryUrl = `${overlayUrl}${overlayUrl.includes('?') ? '&' : '?'}retry=${Date.now()}`;
+        console.warn('[map] 地图图层首次加载失败，重试一次', retryUrl);
+        overlay.setUrl(retryUrl);
+        return;
+      }
       console.error('[map] 地图图层加载失败', overlayUrl);
     });
     map.fitBounds(bounds, fitBoundsOptions);
