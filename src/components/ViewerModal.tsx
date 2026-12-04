@@ -10,6 +10,7 @@
 // @ts-nocheck
 import React, { useState, useEffect } from 'react';
 import Icon from './Icon';
+import RecommendedWeapons from './RecommendedWeapons';
 import { fetchAuthorInfo } from '../utils/authorFetcher';
 import { useDeviceMode } from '../hooks/useDeviceMode';
 import { useEscapeClose } from '../hooks/useEscapeClose';
@@ -343,6 +344,12 @@ const ViewerModal = ({
               ) : null,
             )}
           </div>
+          {viewingLineup.agentName === '通用' && (
+            <div className="mt-4">
+              <RecommendedWeapons />
+            </div>
+          )}
+
           {!viewingLineup.standImg &&
             !viewingLineup.stand2Img &&
             !viewingLineup.aimImg &&
