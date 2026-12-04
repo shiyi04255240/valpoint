@@ -50,7 +50,7 @@ function SharedApp() {
 
     if (isLoading) {
         return (
-            <div className="flex h-screen w-screen bg-[#0f1923] items-center justify-center">
+            <div className="flex h-[100dvh] w-full bg-[#0f1923] items-center justify-center">
                 <div className="flex flex-col items-center gap-4">
                     <div className="w-12 h-12 border-4 border-[#ff4655] border-t-transparent rounded-full animate-spin" />
                     <span className="text-gray-400 text-sm">加载中...</span>
@@ -61,7 +61,7 @@ function SharedApp() {
 
     if (isRecoveryMode && user) {
         return (
-            <div className="flex h-screen w-screen bg-[#0f1923] items-center justify-center">
+            <div className="flex h-[100dvh] w-full bg-[#0f1923] items-center justify-center">
                 <ResetPasswordModal
                     isOpen={true}
                     onClose={handleRecoveryComplete}

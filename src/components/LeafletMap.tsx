@@ -381,7 +381,14 @@ const LeafletMap: React.FC<Props> = ({
       [0, 0],
       [1000, 1000],
     ];
-    L.imageOverlay(mapIcon, bounds).addTo(map);
+    // 地图 SVG 一律走 encodeURI：国产内核（夸克/各家 WebView）对未编码的中文与括号处理不一致，
+    // 会请求到错误路径导致整块地图空白。文件名已改为 ASCII，这里再编码一次做兜底。
+    const overlayUrl = encodeURI(mapIcon);
+    const overlay = L.imageOverlay(overlayUrl, bounds).addTo(map);
+    const overlayImg = (overlay as any).getElement?.() as HTMLImageElement | undefined;
+    overlayImg?.addEventListener('error', () => {
+      console.error('[map] 地图图层加载失败', overlayUrl);
+    });
     map.fitBounds(bounds, fitBoundsOptions);
   }, [mapIcon, fitBoundsOptions]);
 

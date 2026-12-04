@@ -144,7 +144,7 @@ function SharedMainView({ user, onSignOut, setAlertMessage, setViewingImage, onR
     };
 
     return (
-        <div className="flex h-screen w-screen bg-[#0f1923] text-white overflow-hidden">
+        <div className="flex h-[100dvh] w-full bg-[#0f1923] text-white overflow-hidden">
             {!isMobile && (
                 <LeftPanel
                     activeTab="view"
@@ -367,7 +367,7 @@ function SharedMainView({ user, onSignOut, setAlertMessage, setViewingImage, onR
                             </button>
                         </div>
 
-                        <div className="absolute bottom-8 left-3 right-3 z-10 flex items-center justify-between gap-2">
+                        <div className="absolute bottom-[calc(2rem+var(--vp-safe-bottom))] left-3 right-3 z-10 flex items-center justify-between gap-2">
                             <button
                                 onClick={() => setIsMobileMapPickerOpen(true)}
                                 className="flex items-center gap-2 px-3 h-[46px] bg-black/60 backdrop-blur-sm rounded-xl border border-white/10"
