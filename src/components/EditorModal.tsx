@@ -10,6 +10,7 @@
 // @ts-nocheck
 import React, { useState, useEffect, useRef } from 'react';
 import Icon from './Icon';
+import { WEAPON_OPTIONS } from '../data/recommendedWeapons';
 import { uploadImage } from '../lib/imageBed';
 import { prepareClipboardImage } from '../lib/imageCompression';
 import { fetchAuthorInfo } from '../utils/authorFetcher';
@@ -677,6 +678,49 @@ const EditorModal = ({
             })}
           </div>
         </div>
+          {mode === 'land' && newLineupData.agentName === '通用' && (
+            <div className="px-5 pb-5">
+              <div className="rounded-xl border border-[#f0c75e]/25 bg-[#1b1d1f] p-3">
+                <div className="mb-2 flex items-center justify-between">
+                  <span className="text-xs font-bold text-[#f0c75e]">推荐武器</span>
+                  <span className="text-[11px] text-gray-500">可多选，选中的会显示在点位详情里</span>
+                </div>
+                <div className="grid grid-cols-3 gap-2">
+                  {WEAPON_OPTIONS.map((weapon) => {
+                    const picked = (newLineupData.weaponIds || []).includes(weapon.id);
+                    return (
+                      <button
+                        key={weapon.id}
+                        type="button"
+                        onClick={() =>
+                          setNewLineupData((prev) => {
+                            const current = prev.weaponIds || [];
+                            return {
+                              ...prev,
+                              weaponIds: picked ? current.filter((id) => id !== weapon.id) : [...current, weapon.id],
+                            };
+                          })
+                        }
+                        className={`rounded-lg border p-2 text-left transition-colors ${
+                          picked ? 'border-[#f0c75e]/60 bg-[#f0c75e]/10' : 'border-white/10 bg-[#0f1923] hover:border-white/25'
+                        }`}
+                      >
+                        <img
+                          src={weapon.image}
+                          alt={weapon.name}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-10 w-full object-contain"
+                        />
+                        <div className="mt-1 text-[11px] font-bold text-white">{weapon.name}</div>
+                        <div className="text-[10px] text-gray-500 leading-tight">{weapon.trait}</div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          )}
         <div className="p-5 border-t border-[#1b1f2a] flex justify-end gap-3 bg-[#1f2326]/90">
           {onDelete && (
             <button

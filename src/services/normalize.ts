@@ -46,6 +46,7 @@ export const normalizeLineup = (raw: any, mapNameZhToEn: Record<string, string>)
     standId: pick(raw.stand_id, raw.standId) ?? null,
     landId: pick(raw.land_id, raw.landId) ?? null,
     isJump: !!pick(raw.is_jump, raw.isJump),
+    weaponIds: Array.isArray(pick(raw.weapon_ids, raw.weaponIds)) ? pick(raw.weapon_ids, raw.weaponIds) : [],
   };
 };
 
@@ -62,6 +63,7 @@ export const normalizePoint = (raw: any, mapNameZhToEn: Record<string, string>):
   pos: raw.pos,
   title: raw.title || '',
   label: raw.label ?? null,
+  weaponIds: Array.isArray(raw.weapon_ids) ? raw.weapon_ids : [],
   standImg: raw.stand_img ?? null,
   standDesc: raw.stand_desc ?? null,
   stand2Img: raw.stand2_img ?? null,

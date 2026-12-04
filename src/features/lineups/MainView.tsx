@@ -118,6 +118,8 @@ type MapProps = {
   snapLineups: BaseLineup[];
   onCreateFromPoint: (kind: 'stand' | 'land', pos: { lat: number; lng: number }, lineupIds: string[]) => void;
   pointMap: PointMapProps;
+  /** 首屏数据还没到位时显示骨架屏（布局与真实卡片同尺寸，避免跳动） */
+  isLoading: boolean;
 };
 
 type QuickActionsProps = {
@@ -285,6 +287,24 @@ const MainView: React.FC<Props> = ({ activeTab, clearSelection, pointPanel, left
           {...map.pointMap}
           focusBottomInset={pointPanel && !isDesktop ? Math.round(window.innerHeight * 0.46) : 0}
         />
+
+        {map.isLoading && (
+          <div className="absolute inset-0 z-20 pointer-events-none" aria-busy="true" aria-label="正在加载点位">
+            <div className="absolute right-0 top-0 bottom-0 w-[360px] max-w-[42%] border-l border-white/10 bg-[#151a20] p-3 space-y-3">
+              <div className="h-9 rounded-lg bg-white/10 animate-pulse" />
+              <div className="h-9 rounded-lg bg-white/5 animate-pulse" />
+              {[0, 1, 2, 3, 4].map((i) => (
+                <div key={i} className="flex items-center gap-3 rounded-lg bg-white/5 p-2 animate-pulse">
+                  <div className="h-14 w-14 rounded-md bg-white/10 shrink-0" />
+                  <div className="flex-1 space-y-2">
+                    <div className="h-3 w-2/3 rounded bg-white/10" />
+                    <div className="h-3 w-1/3 rounded bg-white/5" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* 手机 / 平板：点中站位或落点后，详情从底部弹出（只看不改，编辑请用电脑） */}
         {pointPanel && !isDesktop && activeTab === 'view' && (

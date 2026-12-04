@@ -55,12 +55,17 @@ export const useLineups = (mapNameZhToEn: Record<string, string>) => {
   const [pointsSupported, setPointsSupported] = useState<boolean | null>(null);
   /** 本轮会话是否已经用缓存预热过，避免每次刷新都覆盖用户当前状态 */
   const hydratedRef = useRef(false);
+  /** 首次数据尚未到位（无缓存）时为 true，用于首屏骨架屏 */
+  const [isLoading, setIsLoading] = useState(true);
 
   const fetchLineups = useCallback(
     async (userId: string | null) => {
-      if (!userId) return;
+      if (!userId) {
+        setIsLoading(false);
+        return;
+      }
 
-      // 1) 缓存先上屏：命中即渲染，不等网络
+      // 1) 缓存先上屏：命中即渲染，不等网络（同时说明首屏已有内容，不必再显示骨架）
       if (!hydratedRef.current) {
         hydratedRef.current = true;
         perfStart('refresh:cacheRead');
@@ -69,6 +74,7 @@ export const useLineups = (mapNameZhToEn: Record<string, string>) => {
           setLineups(cached.lineups);
           setPoints(cached.points);
           setPointsSupported(true);
+          setIsLoading(false);
           perfEnd('refresh:cacheRead', {
             lineups: cached.lineups.length,
             points: cached.points.length,
@@ -79,8 +85,9 @@ export const useLineups = (mapNameZhToEn: Record<string, string>) => {
         }
       }
 
-      // 2) 后台拉最新数据，回来后覆盖
-      perfStart('refresh:fetch');
+      // 2) 后台拉最新数据，回来后覆盖；失败时保留缓存，绝不清空已渲染内容
+      try {
+        perfStart('refresh:fetch');
       perfStart('refresh:lineups');
       const lineupsPromise = fetchLineupsApi(userId, mapNameZhToEn).then((list) => {
         perfEnd('refresh:lineups', { table: 'valorant_lineups', rows: list.length, ...(perfBytes('valorant_lineups') ?? {}) });
@@ -100,12 +107,18 @@ export const useLineups = (mapNameZhToEn: Record<string, string>) => {
       setPoints(pointResult.points);
       setPointsSupported(pointResult.supported);
 
-      perfStart('refresh:cacheWrite');
-      const cacheBytes = writeCache(userId, list, pointResult.points);
-      perfEnd('refresh:cacheWrite', { bytes: cacheBytes });
+        perfStart('refresh:cacheWrite');
+        const cacheBytes = writeCache(userId, list, pointResult.points);
+        perfEnd('refresh:cacheWrite', { bytes: cacheBytes });
+      } catch (e) {
+        // 请求失败：保留缓存与当前界面，只记录错误，不白屏
+        console.error('[lineups] 拉取最新点位失败，继续使用缓存', e);
+      } finally {
+        setIsLoading(false);
+      }
     },
     [mapNameZhToEn],
   );
 
-  return { lineups, setLineups, fetchLineups, points, setPoints, pointsSupported };
+  return { lineups, setLineups, fetchLineups, points, setPoints, pointsSupported, isLoading };
 };

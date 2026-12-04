@@ -112,38 +112,51 @@ type LinkExtra = {
   creatorId?: string | null;
 };
 
-/** 连线本身也是一条完整的点位记录，带上两端的位置和图文，旧功能可以照常读取 */
-export async function createLinkApi(stand: LineupPoint, land: LineupPoint, extra: LinkExtra): Promise<BaseLineup> {
+/**
+ * 连线本身也是一条完整的点位记录，带上两端的位置和图文，旧功能可以照常读取。
+ * payload 单独抽出来，便于本地先构造一条（乐观渲染）再后台写库。
+ */
+const linkPayload = (stand: LineupPoint, land: LineupPoint, extra: LinkExtra): LineupDbPayload => ({
+  title: extra.title,
+  map_name: stand.mapName,
+  agent_name: stand.agentName,
+  agent_icon: stand.agentIcon || null,
+  skill_icon: land.skillIcon || null,
+  side: stand.side,
+  ability_index: land.abilityIndex,
+  agent_pos: stand.pos,
+  skill_pos: land.pos,
+  stand_img: stand.standImg || '',
+  stand_desc: stand.standDesc || '',
+  stand2_img: stand.stand2Img || '',
+  stand2_desc: stand.stand2Desc || '',
+  aim_img: '',
+  aim_desc: '',
+  aim2_img: '',
+  aim2_desc: '',
+  land_img: land.landImg || '',
+  land_desc: land.landDesc || '',
+  source_link: '',
+  user_id: extra.userId,
+  creator_id: extra.creatorId || null,
+  stand_id: stand.id,
+  land_id: land.id,
+  is_jump: !!extra.isJump,
+  weapon_ids: land.weaponIds || [],
+  created_at: new Date().toISOString(),
+});
+
+/**
+ * 本地先构造一条连线（id 由前端生成），让地图立刻画出这条线；
+ * 真正的写库交给 createLinkApi，失败时再回滚。
+ */
+export function buildLocalLink(id: string, stand: LineupPoint, land: LineupPoint, extra: LinkExtra): BaseLineup {
   const now = new Date().toISOString();
-  const payload: LineupDbPayload = {
-    title: extra.title,
-    map_name: stand.mapName,
-    agent_name: stand.agentName,
-    agent_icon: stand.agentIcon || null,
-    skill_icon: land.skillIcon || null,
-    side: stand.side,
-    ability_index: land.abilityIndex,
-    agent_pos: stand.pos,
-    skill_pos: land.pos,
-    stand_img: stand.standImg || '',
-    stand_desc: stand.standDesc || '',
-    stand2_img: stand.stand2Img || '',
-    stand2_desc: stand.stand2Desc || '',
-    aim_img: '',
-    aim_desc: '',
-    aim2_img: '',
-    aim2_desc: '',
-    land_img: land.landImg || '',
-    land_desc: land.landDesc || '',
-    source_link: '',
-    user_id: extra.userId,
-    creator_id: extra.creatorId || null,
-    stand_id: stand.id,
-    land_id: land.id,
-    is_jump: !!extra.isJump,
-    created_at: now,
-  };
-  const { data, error } = await supabase.from(TABLE.lineups).insert(payload).select().single();
+  return normalizeLineup({ ...linkPayload(stand, land, extra), id, created_at: now, updated_at: now }, {});
+}
+
+export async function createLinkApi(stand: LineupPoint, land: LineupPoint, extra: LinkExtra): Promise<BaseLineup> {
+  const { data, error } = await supabase.from(TABLE.lineups).insert(linkPayload(stand, land, extra)).select().single();
   if (error) throw error;
   return normalizeLineup(data, {});
 }

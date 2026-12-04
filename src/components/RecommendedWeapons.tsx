@@ -2,53 +2,24 @@
  * RecommendedWeapons - 穿墙点位通用角色的「推荐武器」卡片
  *
  * 职责：
- * - 在点位详情（查看）与点位编辑面板中展示通用角色适用的三把高穿透武器。
+ * - 展示某个穿墙点位**已选中**的推荐武器（数据来自点位自身的 weaponIds）。
  * - 版式对齐 shunttou.games 详情页的「所有英雄通用 / 推荐武器」卡片。
- * - 仅当点位所属角色为「通用」时由调用方渲染。
+ * - 只读：选择由编辑面板完成；未选择任何武器时不渲染。
  */
 
 import React from 'react';
 import Icon from './Icon';
-
-export type RecommendedWeapon = {
-  /** 武器名 */
-  name: string;
-  /** 一句话特性说明 */
-  trait: string;
-  /** 本地图片路径 */
-  image: string;
-  /** 是否标为首选 */
-  primary?: boolean;
-};
-
-/** 穿墙点位推荐武器：三把穿透型武器，奥丁弹链最稳、戍卫中距离最准、战神近距离压制最强 */
-export const WALLBANG_WEAPONS: RecommendedWeapon[] = [
-  {
-    name: '奥丁',
-    trait: '高穿透 · 弹链压制，穿箱续航最好',
-    image: '/weapons/odin.png',
-    primary: true,
-  },
-  {
-    name: '戍卫',
-    trait: '高穿透 · 单发精准，中远距离稳定',
-    image: '/weapons/guardian.png',
-  },
-  {
-    name: '战神',
-    trait: '高穿透 · 速射近战，贴脸穿透效率高',
-    image: '/weapons/ares.png',
-  },
-];
+import { resolveWeapons } from '../data/recommendedWeapons';
 
 type Props = {
-  /** 是否显示（默认 true，调用方用角色名判断） */
-  visible?: boolean;
+  /** 点位已选中的武器 id 列表 */
+  weaponIds?: string[] | null;
   className?: string;
 };
 
-const RecommendedWeapons: React.FC<Props> = ({ visible = true, className = '' }) => {
-  if (!visible) return null;
+const RecommendedWeapons: React.FC<Props> = ({ weaponIds, className = '' }) => {
+  const weapons = resolveWeapons(weaponIds);
+  if (weapons.length === 0) return null;
 
   return (
     <section
@@ -66,9 +37,9 @@ const RecommendedWeapons: React.FC<Props> = ({ visible = true, className = '' })
       </div>
 
       <ul className="space-y-2">
-        {WALLBANG_WEAPONS.map((weapon) => (
+        {weapons.map((weapon) => (
           <li
-            key={weapon.name}
+            key={weapon.id}
             className="relative flex items-center gap-3 rounded-lg border border-white/10 bg-[#0f1923]/70 px-3 py-2"
           >
             <img
@@ -90,10 +61,6 @@ const RecommendedWeapons: React.FC<Props> = ({ visible = true, className = '' })
           </li>
         ))}
       </ul>
-
-      <p className="mt-2 text-[11px] leading-relaxed text-gray-500">
-        穿墙点位看重穿透后的伤害保留，以上三把为通用选择；具体点位按距离与连发习惯取用。
-      </p>
     </section>
   );
 };

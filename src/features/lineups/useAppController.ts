@@ -156,7 +156,7 @@ export function useAppController() {
   const handleApplyCustomUserId = () => { };
   const handleResetUserId = () => { };
   const handleConfirmUserAuth = async () => { };
-  const { lineups, setLineups, fetchLineups, points, setPoints, pointsSupported } = useLineups(mapNameZhToEn);
+  const { lineups, setLineups, fetchLineups, points, setPoints, pointsSupported, isLoading } = useLineups(mapNameZhToEn);
 
   // Restore Lineup from URL (Deep Link)
   const hasRestoredLineup = React.useRef(false);
@@ -604,6 +604,7 @@ export function useAppController() {
     openChangelog: () => modal.setIsChangelogOpen(true),
     mapIcon: getMapUrl(),
     mapCover: getMapCoverUrl(),
+    isLoading,
     lineups: activeTab === 'create' && pointsReady ? allMapLineups : mapLineups,
     selectedLineupId,
     onLineupSelect: setSelectedLineupId,
