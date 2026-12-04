@@ -60,7 +60,7 @@ const LeftPanel: React.FC<Props> = ({
 
   const filteredAgents = React.useMemo(() => {
     if (selectedRole === 'all') return agents;
-    return agents.filter(a => a.role === selectedRole);
+    return agents.filter(a => a.role === selectedRole || a.displayName === '通用');
   }, [agents, selectedRole]);
 
   const handleAgentClick = (agent: AgentData) => {

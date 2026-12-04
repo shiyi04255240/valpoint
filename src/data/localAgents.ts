@@ -11,6 +11,18 @@ import { AgentData, AgentRole } from '../types/lineup';
 
 export const LOCAL_AGENTS: AgentData[] = [
   {
+    "displayName": "通用",
+    "displayIcon": "/agents/universal.png",
+    "uuid": "b9e3b1f4-7c2a-4c58-9d61-0a1f2c3d4e5f",
+    "abilities": [
+      {
+        "slot": "Ability1",
+        "displayIcon": "/abilities/universal-wallbang.png",
+        "displayName": "穿墙点位"
+      }
+    ]
+  },
+  {
     "displayName": "盖可",
     "displayIcon": "/agents/盖可.png",
     "uuid": "e370fa57-4757-3604-3648-499e1f642d3f",

@@ -9,6 +9,7 @@
 
 import React, { useState } from 'react';
 import Icon from './Icon';
+import RecommendedWeapons from './RecommendedWeapons';
 import { KIND_NAME, pointDisplayName } from '../features/lineups/controllers/usePointController';
 import type { LinkedItem } from '../features/lineups/controllers/usePointController';
 import type { BaseLineup, LineupPoint } from '../types/lineup';
@@ -151,6 +152,8 @@ const PointDetailPanel: React.FC<Props> = ({
             )}
           </div>
         )}
+
+        {point.agentName === '通用' && <RecommendedWeapons className="mt-1" />}
 
         <div>
           <div className="flex items-baseline justify-between mb-2">

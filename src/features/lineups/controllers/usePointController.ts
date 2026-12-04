@@ -368,7 +368,8 @@ export function usePointController({
       const ok = editor.mode === 'link' ? await saveLink(editor.editingId || '') : await savePoint(editor.mode, editor.editingId);
       if (!ok) return;
       setEditor(null);
-      await refresh();
+      // 编辑器关闭后后台补齐数据即可，不必卡在「保存中」等两张全表重拉
+      void refresh().then(() => undefined);
     } catch (e) {
       console.error(e);
       setAlertMessage('保存失败，请重试');
@@ -388,12 +389,15 @@ export function usePointController({
       const baseTitle = `${pointDisplayName(stand)} → ${pointDisplayName(land)}`;
       const create = async () => {
         try {
-          await createLinkApi(stand, land, {
+          // 先拿到服务端返回的整行记录，立刻插进本地列表：连线要「点完就出现」，
+          // 不能等 refresh() 把两张全表重新拉一遍（那是两次大查询，慢的时候要好几秒）。
+          const created = await createLinkApi(stand, land, {
             userId,
             title: existing ? `${baseTitle} · ${existing + 1}` : baseTitle,
             creatorId: userCustomId,
           });
-          await refresh();
+          setLineups((prev) => (prev.some((l) => l.id === created.id) ? prev : [...prev, created]));
+          void refresh();
         } catch (e) {
           console.error(e);
           setAlertMessage('连线失败，请重试');
