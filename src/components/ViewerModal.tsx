@@ -58,6 +58,10 @@ const ViewerModal = ({
 
   const hasError = viewingLineup ? !!errorMarks[viewingLineup.id] : false;
 
+  /** 穿墙点位已选的推荐武器（没选就不显示，交给「暂无图片资料」兜底） */
+  const selectedWeaponIds = viewingLineup?.agentName === '通用' ? viewingLineup.weaponIds || [] : [];
+  const hasSelectedWeapons = selectedWeaponIds.length > 0;
+
   const modalSizeClass = isMobileLayout
     ? 'w-full h-full'
     : isTabletDesktop
@@ -344,9 +348,9 @@ const ViewerModal = ({
               ) : null,
             )}
           </div>
-          {viewingLineup.agentName === '通用' && (
+          {viewingLineup.agentName === '通用' && hasSelectedWeapons && (
             <div className="mt-4">
-              <RecommendedWeapons weaponIds={viewingLineup.weaponIds} />
+              <RecommendedWeapons weaponIds={selectedWeaponIds} />
             </div>
           )}
 
@@ -354,7 +358,8 @@ const ViewerModal = ({
             !viewingLineup.stand2Img &&
             !viewingLineup.aimImg &&
             !viewingLineup.aim2Img &&
-            !viewingLineup.landImg && (
+            !viewingLineup.landImg &&
+            !hasSelectedWeapons && (
               <div className="h-full flex items-center justify-center text-gray-500 text-sm">暂无图片资料</div>
             )}
         </div>
