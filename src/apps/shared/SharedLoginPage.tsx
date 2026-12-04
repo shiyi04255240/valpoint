@@ -502,7 +502,7 @@ function SharedLoginPage({ setAlertMessage, onBack }: SharedLoginPageProps) {
     };
 
     return (
-        <div className="flex h-screen w-screen bg-[#0f1923] overflow-hidden">
+        <div className="flex h-[100dvh] w-full bg-[#0f1923] overflow-hidden">
             <style>{`
                 input:-webkit-autofill,
                 input:-webkit-autofill:hover,

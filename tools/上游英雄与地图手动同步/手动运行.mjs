@@ -173,11 +173,23 @@ async function main() {
   const localMapNames = new Set(localMaps.map((m) => m.name));
   const newMaps = upMaps.filter((m) => !localMapNames.has(m.name));
 
+  // 上游地图 SVG 用中文文件名，本地统一存成 attack-ascent.svg / defense-abyss.svg
+  // （ASCII 文件名可以避开国产内核处理未编码中文/括号时的 bug）
+  const toLocalMapPath = (p) => {
+    const m = p.match(/^public\/maps\/(attack|defense)\/(?:攻方|守方)-.*\((.*)\)\.svg$/);
+    if (!m) return p;
+    return 'public/maps/' + m[1] + '/' + m[1] + '-' + m[2].toLowerCase() + '.svg';
+  };
+
   // 3. 地图资源（SVG/封面）：按内容比对，忽略行尾差异
-  const mapAssets = [...blobs.keys()].filter((p) => p.startsWith('public/maps/') && /\.(svg|webp|png)$/i.test(p));
+  // 封面（maps/covers/*.webp）在本地由 scripts/gen-map-covers.mjs 重压成 800x450 q70，
+  // 与上游原图逐字节必然不同，且不应被上游原图覆盖，所以不纳入同步比对。
+  const mapAssets = [...blobs.keys()].filter(
+    (p) => p.startsWith('public/maps/') && !p.startsWith('public/maps/covers/') && /\.(svg|png)$/i.test(p),
+  );
   const changedAssets = [];
   for (const p of mapAssets) {
-    const localPath = join(ROOT, p);
+    const localPath = join(ROOT, toLocalMapPath(p));
     if (!existsSync(localPath)) {
       changedAssets.push({ path: p, kind: 'missing' });
       continue;
@@ -323,7 +335,7 @@ async function main() {
 
   // 4.3 地图资源改动：覆盖前备份
   for (const asset of changedAssets) {
-    const dst = join(ROOT, asset.path);
+    const dst = join(ROOT, toLocalMapPath(asset.path));
     mkdirSync(dirname(dst), { recursive: true });
     if (existsSync(dst)) backup(asset.path);
     writeFileSync(dst, await fetchBlob(asset.path, blobs.get(asset.path)?.sha));
