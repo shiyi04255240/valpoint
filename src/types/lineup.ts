@@ -51,6 +51,8 @@ export type BaseLineup = {
   landId?: string | null;
   /** 是否需要跳投 */
   isJump?: boolean;
+  /** 穿墙点位选用的推荐武器 id 列表 */
+  weaponIds?: string[];
 };
 
 export type PointKind = 'stand' | 'land';
@@ -77,6 +79,8 @@ export type LineupPoint = {
   stand2Desc?: string | null;
   landImg?: string | null;
   landDesc?: string | null;
+  /** 穿墙点位选用的推荐武器 id 列表 */
+  weaponIds?: string[];
   createdAt?: string | null;
   updatedAt?: string | null;
 };
@@ -99,6 +103,7 @@ export type PointDbPayload = {
   stand2_desc?: string | null;
   land_img?: string | null;
   land_desc?: string | null;
+  weapon_ids?: string[];
 };
 
 /** 站位 / 落点编辑表单 */
@@ -115,6 +120,9 @@ export type PointForm = {
   landImg: string;
   landDesc: string;
   enableStand2: boolean;
+  weaponIds: string[];
+  /** 该点位所属角色名（编辑面板据此决定是否显示推荐武器选择） */
+  agentName?: string;
 };
 
 export type SharedLineup = BaseLineup & {
@@ -159,6 +167,10 @@ export type NewLineupForm = {
   enableStand2: boolean;
   enableAim2: boolean;
   isJump?: boolean;
+  /** 该点位所属角色名（编辑面板据此决定是否显示推荐武器选择） */
+  agentName?: string;
+  /** 穿墙点位选用的推荐武器 id 列表 */
+  weaponIds?: string[];
 };
 
 export type LineupDbPayload = {
@@ -193,4 +205,5 @@ export type LineupDbPayload = {
   stand_id?: string | null;
   land_id?: string | null;
   is_jump?: boolean;
+  weapon_ids?: string[];
 };

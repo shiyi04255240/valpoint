@@ -48,6 +48,8 @@ type Params = {
   snapLineups: BaseLineup[];
   onCreateFromPoint: (kind: 'stand' | 'land', pos: { lat: number; lng: number }, lineupIds: string[]) => void;
   pointMap: PointMapProps;
+  /** 首屏数据还没到位（用于骨架屏） */
+  isLoading: boolean;
   pointTools: PointToolProps;
   pointPanel: PointPanelProps | null;
   isActionMenuOpen: boolean;
@@ -137,6 +139,7 @@ export function buildMainViewProps(params: Params): React.ComponentProps<typeof 
       snapLineups: params.snapLineups,
       onCreateFromPoint: params.onCreateFromPoint,
       pointMap: params.pointMap,
+      isLoading: params.isLoading,
     },
     quickActions: {
       isOpen: params.isActionMenuOpen,

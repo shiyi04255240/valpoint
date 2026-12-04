@@ -346,7 +346,7 @@ const ViewerModal = ({
           </div>
           {viewingLineup.agentName === '通用' && (
             <div className="mt-4">
-              <RecommendedWeapons />
+              <RecommendedWeapons weaponIds={viewingLineup.weaponIds} />
             </div>
           )}
 

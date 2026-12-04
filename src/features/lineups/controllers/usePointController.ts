@@ -9,7 +9,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
-import { buildLocalPoint, createLinkApi, createPointWithIdApi, deletePointApi, updatePointApi } from '../../../services/points';
+import { buildLocalLink, buildLocalPoint, createLinkApi, createPointWithIdApi, deletePointApi, updatePointApi } from '../../../services/points';
 import { deleteLineupApi, updateLineupApi } from '../../../services/lineups';
 import { getAbilityIcon } from '../../../utils/abilityIcons';
 import { perfEnd, perfStart } from '../../../lib/perf';
@@ -88,6 +88,7 @@ const emptyPointForm = (kind: PointKind): PointForm => ({
   landImg: '',
   landDesc: '',
   enableStand2: false,
+  weaponIds: [],
 });
 
 const pointToForm = (p: LineupPoint): PointForm => ({
@@ -103,6 +104,8 @@ const pointToForm = (p: LineupPoint): PointForm => ({
   landImg: p.landImg || '',
   landDesc: p.landDesc || '',
   enableStand2: !!(p.stand2Img || p.stand2Desc),
+  weaponIds: p.weaponIds || [],
+  agentName: p.agentName,
 });
 
 const lineupToForm = (l: BaseLineup): NewLineupForm => ({
@@ -307,6 +310,7 @@ export function usePointController({
           label: form.label,
           land_img: form.landImg,
           land_desc: form.landDesc,
+          weapon_ids: form.weaponIds,
         };
 
     await updatePointApi(existing.id, fields, mapNameZhToEn);
@@ -388,19 +392,29 @@ export function usePointController({
       const existing = lineups.filter((l) => l.standId === stand.id && l.landId === land.id).length;
       const baseTitle = `${pointDisplayName(stand)} → ${pointDisplayName(land)}`;
       const create = async () => {
+        const title = existing ? `${baseTitle} · ${existing + 1}` : baseTitle;
+        const tempId =
+          typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+            ? `optimistic-${crypto.randomUUID()}`
+            : `optimistic-${Date.now()}`;
+        const optimistic = buildLocalLink(tempId, stand, land, { userId, title, creatorId: userCustomId });
+
+        // 先上屏：连线立刻画出来，写库放后台；写库失败就回滚这条线并提示
+        perfStart('link:optimisticInsert');
+        setLineups((prev) => (prev.some((l) => l.id === tempId) ? prev : [...prev, optimistic]));
+        perfEnd('link:optimisticInsert');
+
+        perfStart('link:createWrite');
         try {
-          // 先拿到服务端返回的整行记录，立刻插进本地列表：连线要「点完就出现」，
-          // 不能等 refresh() 把两张全表重新拉一遍（那是两次大查询，慢的时候要好几秒）。
-          const created = await createLinkApi(stand, land, {
-            userId,
-            title: existing ? `${baseTitle} · ${existing + 1}` : baseTitle,
-            creatorId: userCustomId,
-          });
-          setLineups((prev) => (prev.some((l) => l.id === created.id) ? prev : [...prev, created]));
+          const created = await createLinkApi(stand, land, { userId, title, creatorId: userCustomId });
+          perfEnd('link:createWrite', { ok: true });
+          setLineups((prev) => prev.map((l) => (l.id === tempId ? created : l)));
           void refresh();
         } catch (e) {
+          perfEnd('link:createWrite', { ok: false });
           console.error(e);
-          setAlertMessage('连线失败，请重试');
+          setLineups((prev) => prev.filter((l) => l.id !== tempId));
+          setAlertMessage('连线失败，已撤销，请重试');
         }
       };
       // 同一对站位和落点之间可以有多条连线（例如一条原地投、一条跳投），再加一条前先确认，避免误点

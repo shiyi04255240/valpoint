@@ -153,7 +153,7 @@ const PointDetailPanel: React.FC<Props> = ({
           </div>
         )}
 
-        {point.agentName === '通用' && <RecommendedWeapons className="mt-1" />}
+        {point.agentName === '通用' && <RecommendedWeapons weaponIds={point.weaponIds} className="mt-1" />}
 
         <div>
           <div className="flex items-baseline justify-between mb-2">
