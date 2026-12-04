@@ -63,7 +63,7 @@ const MapPickerModal: React.FC<MapPickerModalProps> = ({
                 className="group relative aspect-video rounded-xl overflow-hidden border-2 border-transparent hover:border-[#ff4655] cursor-pointer transition-all"
               >
                 {preview ? (
-                  <img src={preview} loading="lazy" className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" />
+                  <img src={preview} loading="lazy" decoding="async" className="w-full h-full object-cover bg-[#0f1923] transition-transform duration-300 group-hover:scale-110" />
                 ) : (
                   <div className="w-full h-full bg-[#0f1923] flex items-center justify-center text-gray-500 text-sm">无预览</div>
                 )}

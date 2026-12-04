@@ -77,7 +77,9 @@ function MobileMapPicker({
                                         <img
                                             src={coverUrl}
                                             alt={mapChineseName}
-                                            className="w-full h-full object-cover"
+                                            loading="lazy"
+                                            decoding="async"
+                                            className="w-full h-full object-cover bg-[#0f1923]"
                                             onError={(e) => {
                                                 (e.target as HTMLImageElement).src = map.displayIcon || '';
                                             }}
