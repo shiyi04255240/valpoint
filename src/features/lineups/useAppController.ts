@@ -7,7 +7,7 @@
  * - 处理订阅、清理或缓存等生命周期细节。
  */
 
-import React, { useState, useCallback, useMemo, useEffect } from 'react';
+import React, { useState, useCallback, useMemo, useEffect, useRef } from 'react';
 import { useEmailAuth } from '../../hooks/useEmailAuth';
 import { useLineups } from '../../hooks/useLineups';
 import { useLineupActions } from '../../hooks/useLineupActions';
@@ -17,6 +17,7 @@ import { useModalState } from '../../hooks/useModalState';
 import { usePinnedLineups } from '../../hooks/usePinnedLineups';
 import { useLineupDownload } from '../../hooks/useLineupDownload';
 import { AgentOption, BaseLineup, LibraryMode, SharedLineup, MapOption, LineupPosition } from '../../types/lineup';
+import { ImageBedConfig } from '../../types/imageBed';
 import { createEmptyLineup, fillFormFromPoint } from './lineupHelpers';
 import { useMapInfo } from './controllers/useMapInfo';
 import { useActionMenu } from './controllers/useActionMenu';
@@ -63,6 +64,9 @@ export function useAppController() {
   const [hiddenAbilityIndices, setHiddenAbilityIndices] = useState<Set<number>>(() => new Set());
 
   const { maps, agents, selectedMap, setSelectedMap, selectedAgent, setSelectedAgent } = useValorantData();
+
+  // 图片暂存上传（保存时统一传图床）需要读当前图床配置；useActionMenu 在本函数靠后声明，先用 ref 兜住
+  const imageBedConfigRef = useRef<ImageBedConfig | null>(null);
   const modal = useModalState();
   const { mapNameZhToEn, getMapDisplayName, getMapEnglishName, getMapUrl, getMapCoverUrl } = useMapInfo({
     selectedMap,
@@ -285,6 +289,7 @@ export function useAppController() {
     updateLineup,
     editingLineupId,
     lineups,
+    imageBedConfigRef,
   });
 
   // 新增/编辑时，地图上可点选复用的已有站位/落点（同地图、同特工、同攻防）
@@ -461,6 +466,8 @@ export function useAppController() {
     handleClearAll,
     setIsChangePasswordOpen: modal.setIsChangePasswordOpen,
   });
+
+  imageBedConfigRef.current = imageBedConfig;
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);

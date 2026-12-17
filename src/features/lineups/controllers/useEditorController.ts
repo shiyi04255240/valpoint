@@ -7,10 +7,27 @@
  * - 处理订阅、清理或缓存等生命周期细节。
  */
 
-import { useCallback } from 'react';
+import { useCallback, useEffect } from 'react';
 import { getAbilityIcon } from '../../../utils/abilityIcons';
 import { ActiveTab } from '../../../types/app';
 import { AgentOption, BaseLineup, LibraryMode, NewLineupForm, SharedLineup, LineupDbPayload } from '../../../types/lineup';
+import { ImageBedConfig } from '../../../types/imageBed';
+import { uploadImage, deleteUploadedImage } from '../../../lib/imageBed';
+import type { UploadResult } from '../../../lib/imageBed/types';
+import {
+  stageImageFile,
+  getStagedImage,
+  listStagedImageFields,
+  clearStagedImage,
+  clearAllStagedImages,
+  notifyStagedUploadFailed,
+} from '../../../lib/stagedImages';
+import {
+  readReticleSession,
+  clearReticleSession,
+  dataUrlToFile,
+  setReticleContext,
+} from '../../../lib/reticleRoundtrip';
 import { createEmptyLineup, toDbPayload, checkTitleExists } from '../lineupHelpers';
 
 type EditorParams = {
@@ -43,6 +60,15 @@ type EditorParams = {
   updateLineup: (id: string, payload: Partial<LineupDbPayload>) => Promise<void>;
   editingLineupId: string | null;
   lineups: BaseLineup[];
+  imageBedConfigRef: React.MutableRefObject<ImageBedConfig | null>;
+};
+
+const STAGED_FIELD_LABELS: Record<string, string> = {
+  stand: '站位图',
+  stand2: '站位图2',
+  aim: '瞄点图',
+  aim2: '瞄点图2',
+  land: '落点图',
 };
 
 export function useEditorController({
@@ -75,7 +101,58 @@ export function useEditorController({
   updateLineup,
   editingLineupId,
   lineups,
+  imageBedConfigRef,
 }: EditorParams) {
+  // 图片编辑器（/reticle）往返：登记当前草稿上下文，供 EditorModal 发起跳转时取快照
+  useEffect(() => {
+    setReticleContext({
+      selectedMap,
+      selectedAgent,
+      selectedSide,
+      selectedAbilityIndex,
+      editingLineupId,
+    });
+  }, [selectedMap, selectedAgent, selectedSide, selectedAbilityIndex, editingLineupId]);
+
+  // 从 /reticle 返回后：恢复草稿，并把被编辑的那张图替换成编辑器导出的图
+  useEffect(() => {
+    if (!userId) return;
+    const session = readReticleSession();
+    if (!session || !session.result) return;
+    const timer = window.setTimeout(() => {
+      try {
+        const restored: Record<string, unknown> = { ...session.draft.form };
+        for (const field of Object.keys(session.draft.images)) {
+          const dataUrl = field === session.field ? session.result!.imageDataUrl : session.draft.images[field];
+          const mime = session.result?.type || 'image/png';
+          const ext = mime.split('/')[1] || 'png';
+          const file = dataUrlToFile(dataUrl, `${field}-edited-${Date.now()}.${ext}`);
+          restored[`${field}Img`] = stageImageFile(field, file);
+        }
+        clearReticleSession();
+        setNewLineupData(restored as unknown as NewLineupForm);
+        setSelectedMap(session.draft.selectedMap as typeof selectedMap);
+        setSelectedAgent(session.draft.selectedAgent as AgentOption);
+        setSelectedSide(session.draft.selectedSide as typeof selectedSide);
+        setSelectedAbilityIndex(session.draft.selectedAbilityIndex);
+        setEditingLineupId(session.draft.editingLineupId);
+        setSelectedLineupId(null);
+        setViewingLineup(null);
+        setPlacingType(null);
+        setActiveTab('create');
+        setIsEditorOpen(true);
+        setAlertMessage('已从图片编辑器返回，编辑后的图片已替换');
+      } catch (e) {
+        console.error('[useEditorController] restore reticle session failed:', e);
+        clearReticleSession();
+        setAlertMessage('返回编辑失败，请重新选择图片');
+      }
+    }, 800);
+    return () => window.clearTimeout(timer);
+    // 只在用户态就绪时尝试恢复一次
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [userId]);
+
   const handleOpenEditor = () => {
     if (isGuest) {
       setAlertMessage('游客模式仅支持查看，填写密码进入登录模式后才能新增或编辑点位');
@@ -88,6 +165,7 @@ export function useEditorController({
   };
 
   const handleEditorClose = () => {
+    clearAllStagedImages();
     setIsEditorOpen(false);
     setEditingLineupId(null);
     setNewLineupData(createEmptyLineup());
@@ -162,12 +240,56 @@ export function useEditorController({
       return setAlertMessage('该特工下已有同名标题，请使用其他标题');
     }
 
+    // 保存时才把本地暂存的图片统一上传；中途失败回滚已上传的，草稿保留
+    const stagedFields = listStagedImageFields().filter((field) =>
+      Boolean((newLineupData as unknown as Record<string, unknown>)[`${field}Img`]),
+    );
+    const imageBedConfig = imageBedConfigRef.current;
+    const uploaded: Array<{ field: string; result: UploadResult }> = [];
+    const rollbackUploads = async () => {
+      for (const item of uploaded) {
+        try {
+          await deleteUploadedImage(item.result, imageBedConfig as ImageBedConfig);
+        } catch (rollbackError) {
+          console.error('[useEditorController] rollback uploaded image failed:', rollbackError);
+        }
+      }
+    };
+    if (stagedFields.length > 0) {
+      if (!imageBedConfig?.provider) {
+        setAlertMessage('请先配置图床再保存');
+        return;
+      }
+      setAlertMessage(`正在上传 ${stagedFields.length} 张图片…`);
+      for (const field of stagedFields) {
+        const item = getStagedImage(field);
+        if (!item) continue;
+        try {
+          const result = await uploadImage(item.file, imageBedConfig);
+          uploaded.push({ field, result });
+        } catch (uploadError) {
+          console.error('[useEditorController] staged upload failed:', field, uploadError);
+          await rollbackUploads();
+          notifyStagedUploadFailed([field]);
+          setAlertMessage(
+            `图片上传失败：${STAGED_FIELD_LABELS[field] || field} 上传失败，已回滚已上传的图片；草稿已保留，请重试保存`,
+          );
+          return;
+        }
+      }
+    }
+    const formWithUploaded: Record<string, unknown> = { ...newLineupData };
+    for (const item of uploaded) {
+      formWithUploaded[`${item.field}Img`] = item.result.url;
+    }
+
+    const mergedForm = formWithUploaded as NewLineupForm;
     const cleaned = {
-      ...newLineupData,
-      stand2Img: newLineupData.enableStand2 ? newLineupData.stand2Img : '',
-      stand2Desc: newLineupData.enableStand2 ? newLineupData.stand2Desc : '',
-      aim2Img: newLineupData.enableAim2 ? newLineupData.aim2Img : '',
-      aim2Desc: newLineupData.enableAim2 ? newLineupData.aim2Desc : '',
+      ...mergedForm,
+      stand2Img: mergedForm.enableStand2 ? mergedForm.stand2Img : '',
+      stand2Desc: mergedForm.enableStand2 ? mergedForm.stand2Desc : '',
+      aim2Img: mergedForm.enableAim2 ? mergedForm.aim2Img : '',
+      aim2Desc: mergedForm.enableAim2 ? mergedForm.aim2Desc : '',
     };
     const cleanedWithSource = cleaned.sourceLink.trim()
       ? { ...cleaned, sourceLink: cleaned.sourceLink.trim() }
@@ -211,6 +333,7 @@ export function useEditorController({
         await saveNewLineup({ ...toDbPayload(commonData, userId), created_at: new Date().toISOString() });
         setAlertMessage('保存成功');
       }
+      for (const field of stagedFields) clearStagedImage(field);
       setIsEditorOpen(false);
       setEditingLineupId(null);
       setNewLineupData(createEmptyLineup());
@@ -222,7 +345,8 @@ export function useEditorController({
       fetchLineups(userId);
     } catch (e) {
       console.error(e);
-      setAlertMessage('保存失败');
+      if (uploaded.length > 0) await rollbackUploads();
+      setAlertMessage(uploaded.length > 0 ? '保存失败，已回滚本次上传的图片；草稿已保留' : '保存失败');
     }
   }, [
     isGuest,

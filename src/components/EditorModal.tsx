@@ -15,6 +15,14 @@ import { uploadImage } from '../lib/imageBed';
 import { prepareClipboardImage } from '../lib/imageCompression';
 import { fetchAuthorInfo } from '../utils/authorFetcher';
 import { useEscapeClose } from '../hooks/useEscapeClose';
+import {
+  stageImageFile,
+  getStagedImage,
+  listStagedImageFields,
+  clearStagedImage,
+  STAGED_FAILED_EVENT,
+} from '../lib/stagedImages';
+import { writeReticleSession, getReticleContext, blobToDataUrl } from '../lib/reticleRoundtrip';
 
 const fields = [
   { k: 'stand', l: '站位图' },
@@ -72,6 +80,7 @@ const EditorModal = ({
   abilityOptions = [] as Array<{ index: number; icon: string | null; name: string; key: string }>,
   isSaving = false,
   onDelete = null as null | (() => void),
+  allowReticleEdit = false,
 }) => {
   if (!isEditorOpen) return null;
   const visibleFields = fields.filter((f) => FIELDS_BY_MODE[mode].includes(f.k));
@@ -86,6 +95,17 @@ const EditorModal = ({
   const fileInputRefs = useRef<Record<string, HTMLInputElement | null>>({});
   // 说明：粘贴上传需要知道"贴到哪一格"，用最后点过的那张图所在分区；没点过就落到第一格。
   const [activeImageField, setActiveImageField] = useState<string>('');
+  // 保存时批量上传失败的字段（草稿保留，标出来让用户重试）
+  const [failedFields, setFailedFields] = useState<string[]>([]);
+
+  useEffect(() => {
+    const onFailed = (event: Event) => {
+      const detail = (event as CustomEvent<string[]>).detail;
+      setFailedFields(Array.isArray(detail) ? detail : []);
+    };
+    window.addEventListener(STAGED_FAILED_EVENT, onFailed);
+    return () => window.removeEventListener(STAGED_FAILED_EVENT, onFailed);
+  }, []);
 
   useEffect(() => {
     const link = newLineupData.sourceLink?.trim();
@@ -230,9 +250,10 @@ const EditorModal = ({
 
       const fileForUpload = await prepareClipboardImage(blob, 'clipboard_' + Date.now(), imageProcessingSettings);
 
-      const result = await uploadImage(fileForUpload, imageBedConfig);
-
-      setNewLineupData({ ...newLineupData, [fieldKey + 'Img']: result.url });
+      // 保存时才上传：先本地暂存 + 本地预览
+      const localUrl = stageImageFile(fieldKey, fileForUpload);
+      setFailedFields((prev) => prev.filter((k) => k !== fieldKey));
+      setNewLineupData((prev) => ({ ...prev, [fieldKey + 'Img']: localUrl }));
     } catch (e) {
       console.error('[EditorModal] upload error:', e);
       if (e?.message?.includes('MISSING_CONFIG') || e?.message?.includes('Missing required config')) {
@@ -252,6 +273,7 @@ const EditorModal = ({
   };
 
   const handleClearImage = (fieldKey) => {
+    clearStagedImage(fieldKey);
     setNewLineupData({ ...newLineupData, [`${fieldKey}Img`]: '' });
   };
 
@@ -292,8 +314,10 @@ const EditorModal = ({
     try {
       setUploadingField(fieldKey);
       const fileForUpload = await prepareClipboardImage(file, file.name, imageProcessingSettings);
-      const result = await uploadImage(fileForUpload, imageBedConfig);
-      setNewLineupData({ ...newLineupData, [fieldKey + 'Img']: result.url });
+      // 保存时才上传：先本地暂存 + 本地预览
+      const localUrl = stageImageFile(fieldKey, fileForUpload);
+      setFailedFields((prev) => prev.filter((k) => k !== fieldKey));
+      setNewLineupData((prev) => ({ ...prev, [fieldKey + 'Img']: localUrl }));
     } catch (e) {
       console.error('[EditorModal] local upload error:', e);
       setAlertMessage?.(`上传失败: ${e?.message || '未知错误'}`);
@@ -306,6 +330,7 @@ const EditorModal = ({
     if (!field.toggleKey) return;
     const enabled = newLineupData[field.toggleKey];
     if (enabled) {
+      clearStagedImage(field.k);
       setNewLineupData({
         ...newLineupData,
         [field.toggleKey]: false,
@@ -314,6 +339,51 @@ const EditorModal = ({
       });
     } else {
       setNewLineupData({ ...newLineupData, [field.toggleKey]: true });
+    }
+  };
+
+  const handleStartReticleEdit = async (fieldKey: string) => {
+    const staged = getStagedImage(fieldKey);
+    const ctx = getReticleContext();
+    if (!staged || !ctx) {
+      setAlertMessage?.('当前无法打开图片编辑器，请刷新页面后重试');
+      return;
+    }
+    try {
+      const imageDataUrl = await blobToDataUrl(staged.file);
+      const images: Record<string, string> = {};
+      for (const key of listStagedImageFields()) {
+        const item = getStagedImage(key);
+        if (!item) continue;
+        images[key] = key === fieldKey ? imageDataUrl : await blobToDataUrl(item.file);
+      }
+      const form: Record<string, unknown> = {};
+      for (const [k, v] of Object.entries(newLineupData)) {
+        if (v === null || typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean' || Array.isArray(v)) {
+          form[k] = v;
+        }
+      }
+      writeReticleSession({
+        version: 1,
+        field: fieldKey,
+        returnUrl: window.location.pathname + window.location.search,
+        imageDataUrl,
+        draft: {
+          form,
+          images,
+          selectedMap: ctx.selectedMap,
+          selectedAgent: ctx.selectedAgent,
+          selectedSide: ctx.selectedSide,
+          selectedAbilityIndex: ctx.selectedAbilityIndex,
+          editingLineupId: ctx.editingLineupId,
+        },
+        result: null,
+      });
+      const reticleUrl = window.location.hostname === 'valpoint.pages.dev' ? '/reticle' : '/reticle.html';
+      window.location.href = reticleUrl;
+    } catch (e) {
+      console.error('[EditorModal] open reticle failed:', e);
+      setAlertMessage?.('打开图片编辑器失败，请重试');
     }
   };
 
@@ -666,6 +736,21 @@ const EditorModal = ({
                           className="w-full h-full object-cover"
                           onError={(e) => ((e.target as HTMLImageElement).style.display = 'none')}
                         />
+                        {allowReticleEdit && getStagedImage(field.k)?.objectUrl === newLineupData[`${field.k}Img`] && (
+                          <button
+                            type="button"
+                            onClick={() => handleStartReticleEdit(field.k)}
+                            className="absolute bottom-2 right-2 px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-black/70 hover:bg-black/85 border border-white/20 flex items-center gap-1"
+                          >
+                            <Icon name="Scissors" size={13} />
+                            编辑图片
+                          </button>
+                        )}
+                        {failedFields.includes(field.k) && (
+                          <div className="absolute top-0 left-0 right-0 px-2 py-1 text-[11px] font-semibold text-white bg-red-600/90">
+                            上传失败，草稿已保留，请重试保存
+                          </div>
+                        )}
                       </div>
                     ) : (
                       <div className="h-40 flex items-center justify-center text-xs text-gray-600 border border-dashed border-[#2a323d] rounded-lg bg-[#0f1923]">

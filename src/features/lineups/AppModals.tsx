@@ -340,6 +340,7 @@ const AppModals: React.FC<Props> = ({
         imageBedConfig={imageBedConfig}
         setAlertMessage={setAlertMessage}
         imageProcessingSettings={imageProcessingSettings}
+        allowReticleEdit
       />
 
       {pointModals && pointEditor && (

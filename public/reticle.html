@@ -203,6 +203,9 @@
                 class="bg-white/5 hover:bg-white/10 text-gray-300 rounded-lg border border-white/10 transition-all flex items-center justify-center gap-2 px-3 py-1.5 text-xs font-medium h-8 hover:border-white/20 disabled:opacity-50 disabled:cursor-not-allowed">
                 <i class="fas fa-copy"></i> <span class="hidden sm:inline">复制</span>
             </button>
+            <button id="save-return-btn-header" class="hidden bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg border border-white/10 transition-all flex items-center justify-center gap-2 px-4 py-1.5 text-xs font-bold tracking-wide h-8">
+                <i class="fas fa-reply"></i> <span>保存并返回</span>
+            </button>
             <button id="download-btn-header"
                 class="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white rounded-lg shadow-[0_4px_12px_rgba(220,38,38,0.3)] border border-white/10 transition-all transform active:scale-95 flex items-center justify-center gap-2 px-4 py-1.5 text-xs font-bold tracking-wide disabled:opacity-50 disabled:cursor-not-allowed h-8">
                 <i class="fas fa-download"></i> <span class="hidden sm:inline">保存</span>
@@ -471,6 +474,7 @@
             uploadBtn: document.getElementById('upload-btn-header'),
             pasteBtn: document.getElementById('paste-btn-header'),
             downloadBtn: document.getElementById('download-btn-header'),
+            saveReturnBtn: document.getElementById('save-return-btn-header'),
             copyBtn: document.getElementById('copy-btn-header'),
 
             canvasBox: document.getElementById('canvas-box'),
@@ -548,6 +552,7 @@
             });
 
             els.downloadBtn.addEventListener('click', downloadImage);
+            els.saveReturnBtn.addEventListener('click', saveAndReturn);
             els.downloadBtn.disabled = true;
             els.copyBtn.addEventListener('click', copyImage);
             els.copyBtn.disabled = true;
@@ -605,6 +610,9 @@
                     render();
                 }
             });
+
+            // 从点位编辑页跳转过来时，自动带入待编辑图片并显示「保存并返回」
+            tryRestoreReticleSession();
         }
 
         // --- Logic ---
@@ -1738,6 +1746,62 @@
             } catch (err) {
                 alert('复制到剪贴板失败：' + err.message);
             }
+        }
+
+        // ---- 点位编辑页（/reticle）往返：带入图片 + 保存并返回 ----
+        const RETICLE_SESSION_KEY = 'vp_reticle_session_v1';
+
+        function getReticleSession() {
+            try {
+                const raw = localStorage.getItem(RETICLE_SESSION_KEY);
+                if (!raw) return null;
+                const s = JSON.parse(raw);
+                return s && s.version === 1 && s.draft ? s : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function reticleDataUrlToBlob(dataUrl) {
+            const parts = String(dataUrl).split(',');
+            const m = /data:([^;]+)/.exec(parts[0] || '');
+            const mime = m ? m[1] : 'image/png';
+            const bin = atob(parts[1] || '');
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
+            return new Blob([bytes], { type: mime });
+        }
+
+        function tryRestoreReticleSession() {
+            const session = getReticleSession();
+            if (!session || !session.imageDataUrl) return;
+            if (els.saveReturnBtn) els.saveReturnBtn.classList.remove('hidden');
+            try {
+                const blob = reticleDataUrlToBlob(session.imageDataUrl);
+                const ext = blob.type.split('/')[1] || 'png';
+                const file = new File([blob], session.field + '.' + ext, { type: blob.type });
+                loadImageFromFile(file);
+            } catch (e) {
+                console.error('[reticle] restore session image failed', e);
+            }
+        }
+
+        function saveAndReturn() {
+            const session = getReticleSession();
+            if (!session) return;
+            const result = buildExportCanvas();
+            if (!result) return;
+            const { exportCanvas, quality } = result;
+            const exportType = getExportType();
+            const dataURL = exportCanvas.toDataURL(exportType, quality);
+            session.result = { imageDataUrl: dataURL, name: getExportName(exportType), type: exportType };
+            try {
+                localStorage.setItem(RETICLE_SESSION_KEY, JSON.stringify(session));
+            } catch (e) {
+                alert('保存失败：本地存储空间不足，请降低导出尺寸/质量后再试');
+                return;
+            }
+            window.location.href = session.returnUrl || '/';
         }
 
         init();
