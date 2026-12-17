@@ -8,14 +8,14 @@
  */
 
 import { unzipSync, strFromU8 } from 'fflate';
-import { uploadImage } from './imageBed';
+import { uploadImage, isImageBedConfigComplete } from './imageBed';
 import { ImageBedConfig } from '../types/imageBed';
 import { LineupDbPayload, LineupPosition, LineupSide, BaseLineup } from '../types/lineup';
 import { generateUniqueTitle } from '../features/lineups/lineupHelpers';
 
 type LineupImageField = 'stand_img' | 'stand2_img' | 'aim_img' | 'aim2_img' | 'land_img';
 
-type LineupJsonPayload = {
+export type LineupJsonPayload = {
     id: string;
     user_id: string | null;
     title: string;
@@ -60,11 +60,22 @@ export type ImportResult = {
     failedImages: LineupImageField[];
 };
 
+/** 包来源：上游主网站导出的包（user_id/creator_id 为空，author_uid=VALPOINT），或本站导出的包 */
+export type PackageOrigin = 'upstream' | 'site';
+
+/** 判断包是上游主网站的还是本站导出的：本站包带 user_id/creator_id，上游包 author_uid 为 VALPOINT */
+export const detectPackageOrigin = (payload: LineupJsonPayload): PackageOrigin => {
+    if (payload.user_id || payload.creator_id) return 'site';
+    if (payload.author_uid === 'VALPOINT') return 'upstream';
+    return typeof payload.title === 'string' && payload.title.includes(' → ') ? 'site' : 'upstream';
+};
+
 export type ZipMetadata = {
     title: string;
     mapName: string;
     agentName: string;
     side: string;
+    origin: PackageOrigin;
 };
 
 
@@ -86,6 +97,7 @@ export const parseZipMetadata = async (zipFile: File): Promise<ZipMetadata> => {
         mapName: jsonPayload.map_name,
         agentName: jsonPayload.agent_name,
         side: jsonPayload.side,
+        origin: detectPackageOrigin(jsonPayload),
     };
 };
 
@@ -97,19 +109,7 @@ const imageSlots: { field: LineupImageField; fileName: string }[] = [
     { field: 'land_img', fileName: '技能落点图.webp' },
 ];
 
-const isValidImageBedConfig = (config: ImageBedConfig): boolean => {
-    if (!config?.provider) return false;
-    if (config.provider === 'aliyun') {
-        return !!(config.accessKeyId && config.accessKeySecret && config.bucket && config.area);
-    }
-    if (config.provider === 'tencent') {
-        return !!(config.secretId && config.secretKey && config.bucket && config.area);
-    }
-    if (config.provider === 'qiniu') {
-        return !!(config.accessKey && config.accessKeySecret && config.bucket && config.url);
-    }
-    return false;
-};
+const isValidImageBedConfig = (config: ImageBedConfig): boolean => isImageBedConfigComplete(config);
 
 export const importLineupFromZip = async (
     zipFile: File,

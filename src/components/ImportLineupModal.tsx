@@ -10,6 +10,8 @@
 import React, { useState, useRef, useCallback } from 'react';
 import Icon from './Icon';
 import { importLineupFromZip, ImportProgress, ImportResult, parseZipMetadata, ZipMetadata } from '../lib/lineupImport';
+import { importUpstreamPackageFromZip } from '../lib/upstreamLineupImport';
+import { isImageBedConfigComplete } from '../lib/imageBed';
 import { ImageBedConfig } from '../types/imageBed';
 import { LineupDbPayload, BaseLineup } from '../types/lineup';
 import { useEscapeClose } from '../hooks/useEscapeClose';
@@ -48,6 +50,7 @@ const ImportLineupModal: React.FC<Props> = ({
     const [pendingFiles, setPendingFiles] = useState<PendingFile[]>([]);
     const [progress, setProgress] = useState<{ current: number; total: number; status: string } | null>(null);
     const [isImporting, setIsImporting] = useState(false);
+    const [importSource, setImportSource] = useState<'auto' | 'upstream' | 'site'>('auto');
     const fileInputRef = useRef<HTMLInputElement>(null);
 
     const handleFilesSelect = useCallback(async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -106,19 +109,33 @@ const ImportLineupModal: React.FC<Props> = ({
 
         let successCount = 0;
         let failCount = 0;
+        let lastError = '';
 
         for (let i = 0; i < validFiles.length; i++) {
             const { file, metadata } = validFiles[i];
             setProgress({ current: i + 1, total: validFiles.length, status: `正在导入: ${metadata?.title || file.name}` });
+            const origin = importSource === 'auto' ? (metadata?.origin ?? 'site') : importSource;
 
             try {
-                const result: ImportResult = await importLineupFromZip(file, imageBedConfig, userId, lineups);
+                if (origin === 'upstream') {
+                    const result = await importUpstreamPackageFromZip(file, imageBedConfig, userId, lineups);
 
-                if (result.success && result.payload) {
-                    await onImportSuccess(result.payload);
-                    successCount++;
+                    if (result.success) {
+                        successCount++;
+                    } else {
+                        failCount++;
+                        lastError = result.errorMessage || lastError;
+                    }
                 } else {
-                    failCount++;
+                    const result: ImportResult = await importLineupFromZip(file, imageBedConfig, userId, lineups);
+
+                    if (result.success && result.payload) {
+                        await onImportSuccess(result.payload);
+                        successCount++;
+                    } else {
+                        failCount++;
+                        lastError = result.errorMessage || lastError;
+                    }
                 }
             } catch (error) {
                 console.error('Import failed:', error);
@@ -134,11 +151,11 @@ const ImportLineupModal: React.FC<Props> = ({
         if (failCount === 0) {
             setAlertMessage(`成功导入 ${successCount} 个点位`);
         } else {
-            setAlertMessage(`成功 ${successCount} 个，失败 ${failCount} 个`);
+            setAlertMessage(`成功 ${successCount} 个，失败 ${failCount} 个${lastError ? `（${lastError}）` : ''}`);
         }
 
         onClose();
-    }, [userId, pendingFiles, imageBedConfig, onImportSuccess, fetchLineups, setAlertMessage, onClose]);
+    }, [userId, pendingFiles, imageBedConfig, onImportSuccess, importSource, fetchLineups, setAlertMessage, onClose]);
 
     const handleClose = () => {
         if (isImporting) return;
@@ -151,11 +168,7 @@ const ImportLineupModal: React.FC<Props> = ({
 
     if (!isOpen) return null;
 
-    const isConfigured = imageBedConfig?.provider && (
-        (imageBedConfig.provider === 'aliyun' && imageBedConfig.accessKeyId && imageBedConfig.accessKeySecret) ||
-        (imageBedConfig.provider === 'tencent' && imageBedConfig.secretId && imageBedConfig.secretKey) ||
-        (imageBedConfig.provider === 'qiniu' && imageBedConfig.accessKey && imageBedConfig.accessKeySecret)
-    );
+    const isConfigured = isImageBedConfigComplete(imageBedConfig);
 
     const validFilesCount = pendingFiles.filter(p => p.metadata && !p.error).length;
 
@@ -212,6 +225,19 @@ const ImportLineupModal: React.FC<Props> = ({
                         </div>
                     ) : (
                         <>
+                            <div className="flex flex-col gap-1.5">
+                                <label className="text-xs text-gray-400">点位包来源</label>
+                                <select
+                                    value={importSource}
+                                    onChange={(e) => setImportSource(e.target.value as 'auto' | 'upstream' | 'site')}
+                                    disabled={isImporting}
+                                    className="w-full px-3 py-2 rounded-lg bg-[#12161b] border border-white/10 text-sm text-gray-200 focus:outline-none focus:border-[#ff4655]/60"
+                                >
+                                    <option value="auto">自动识别（推荐）</option>
+                                    <option value="upstream">上游主网站点位包 → 生成站位 + 落点 + 连线</option>
+                                    <option value="site">本站点位包 → 按原有方式导入一条连线记录</option>
+                                </select>
+                            </div>
                             {pendingFiles.length > 0 && (
                                 <div className="space-y-2">
                                     {pendingFiles.map((item, index) => (
@@ -226,7 +252,9 @@ const ImportLineupModal: React.FC<Props> = ({
                                             <div className="flex-1 min-w-0">
                                                 <p className="text-sm text-white truncate">{item.metadata?.title || item.file.name}</p>
                                                 <p className="text-xs text-gray-500 truncate">
-                                                    {item.error || (item.metadata ? `${item.metadata.mapName} · ${item.metadata.agentName}` : item.file.name)}
+                                                    {item.error || (item.metadata
+                                                        ? `${item.metadata.mapName} · ${item.metadata.agentName} · ${((importSource === 'auto' ? item.metadata.origin : importSource) === 'upstream' ? '上游包' : '本站包')}`
+                                                        : item.file.name)}
                                                 </p>
                                             </div>
                                             <button
