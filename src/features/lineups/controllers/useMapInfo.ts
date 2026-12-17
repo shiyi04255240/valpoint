@@ -9,8 +9,7 @@
 
 import { useMemo } from 'react';
 import { CUSTOM_MAP_URLS, MAP_TRANSLATIONS } from '../../../constants/maps';
-import { ActiveTab } from '../../../types/app';
-import { MapOption, SharedLineup } from '../../../types/lineup';
+import { MapOption } from '../../../types/lineup';
 
 type MapSide = 'all' | 'attack' | 'defense';
 

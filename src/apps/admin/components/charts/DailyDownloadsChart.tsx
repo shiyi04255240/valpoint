@@ -6,7 +6,7 @@
  * - 统一展示上传到个人库与共享库的日趋势。
  */
 
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   CartesianGrid,
   Legend,

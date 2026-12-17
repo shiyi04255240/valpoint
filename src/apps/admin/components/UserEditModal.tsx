@@ -11,7 +11,7 @@ import React, { useState, useEffect } from 'react';
 import ReactDOM from 'react-dom';
 import Icon from '../../../components/Icon';
 import { updateAvatarCache } from '../../../components/UserAvatar';
-import { AGENT_AVATARS, getAvatarByEmail } from '../../../utils/avatarUtils';
+import { getAvatarByEmail } from '../../../utils/avatarUtils';
 import { loadPlayerCardAvatars, PlayerCardAvatar } from '../../../utils/playerCardAvatars';
 import { useEscapeClose } from '../../../hooks/useEscapeClose';
 

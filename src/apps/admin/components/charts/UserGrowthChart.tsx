@@ -7,7 +7,7 @@
  * - 组合子组件并提供可配置项。
  */
 
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
     LineChart,
     Line,
@@ -18,7 +18,7 @@ import {
     ResponsiveContainer,
     Legend
 } from 'recharts';
-import { fetchUserGrowthTrends, fetchLineupGrowthTrends, UserTrend } from '../../../../services/adminStatsService';
+import { fetchUserGrowthTrends, fetchLineupGrowthTrends } from '../../../../services/adminStatsService';
 import { format, parseISO } from 'date-fns';
 
 interface CombinedTrend {

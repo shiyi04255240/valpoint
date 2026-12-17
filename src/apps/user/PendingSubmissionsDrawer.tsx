@@ -7,7 +7,6 @@
  * - 组合子组件并提供可配置项。
  */
 
-import React, { useState, useEffect } from 'react';
 import Icon from '../../components/Icon';
 import PendingSubmissionsTab from '../shared/PendingSubmissionsTab';
 import { useEscapeClose } from '../../hooks/useEscapeClose';

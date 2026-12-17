@@ -26,7 +26,7 @@ import AuthModal from '../../components/AuthModal';
 import ChangelogModal from '../../components/ChangelogModal';
 import ImportLineupModal from '../../components/ImportLineupModal';
 import BatchDownloadModal from './components/BatchDownloadModal';
-import { BaseLineup, SharedLineup, MapOption, LineupSide, NewLineupForm, LineupDbPayload } from '../../types/lineup';
+import { BaseLineup, MapOption, LineupSide, NewLineupForm, LineupDbPayload } from '../../types/lineup';
 import { ImageBedConfig } from '../../types/imageBed';
 import { ImageProcessingSettings } from '../../types/imageProcessing';
 import { LightboxImage } from '../../types/ui';

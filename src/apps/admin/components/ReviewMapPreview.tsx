@@ -7,7 +7,7 @@
  * - 组合子组件并提供可配置项。
  */
 
-import React, { useEffect, useRef, useState, useCallback, useMemo } from 'react';
+import React, { useRef, useState, useCallback, useMemo } from 'react';
 import Icon from '../../../components/Icon';
 import { LineupSubmission } from '../../../types/submission';
 import { CUSTOM_MAP_URLS, MAP_TRANSLATIONS } from '../../../constants/maps';

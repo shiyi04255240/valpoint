@@ -7,7 +7,6 @@
  * - 将地图/英雄选择操作回传给父组件。
  */
 
-import React from 'react';
 import type { AgentOption, MapOption } from '../types/lineup';
 
 type Props = {

@@ -7,7 +7,7 @@
  * - 整合数据来源与子组件的交互。
  */
 
-import React, { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { User } from '@supabase/supabase-js';
 import LeafletMap from '../../components/LeafletMap';
 import LeftPanel from '../../components/LeftPanel';
@@ -53,7 +53,7 @@ interface SharedMainViewProps {
 
 function SharedMainView({ user, onSignOut, setAlertMessage, setViewingImage, onRequestLogin }: SharedMainViewProps) {
     const controller = useSharedController({ user, setAlertMessage, setViewingImage, onRequestLogin });
-    const { updateProfile, resetPassword } = useEmailAuth();
+    useEmailAuth();
     const { profile } = useUserProfile(); // 说明：读取用户 custom_id。
     const [activeTab, setActiveTab] = useState<'view' | 'submit' | 'pending'>('view');
     const [isSubmitModalOpen, setIsSubmitModalOpen] = useState(false);
@@ -72,7 +72,6 @@ function SharedMainView({ user, onSignOut, setAlertMessage, setViewingImage, onR
     const [isMobileAgentPickerOpen, setIsMobileAgentPickerOpen] = useState(false);
     const [isMobileMapPickerOpen, setIsMobileMapPickerOpen] = useState(false);
     const [isMobileLineupListOpen, setIsMobileLineupListOpen] = useState(false);
-    const [isMobileUserMenuOpen, setIsMobileUserMenuOpen] = useState(false); // 说明：用户菜单状态。
     const [isTabletRightPanelOpen, setIsTabletRightPanelOpen] = useState(false);
 
     const [isQuickActionsOpen, setIsQuickActionsOpen] = useState(false);
@@ -132,7 +131,7 @@ function SharedMainView({ user, onSignOut, setAlertMessage, setViewingImage, onR
         }
     }, [isTabletHybrid]);
 
-    const [previousTab, setPreviousTab] = useState<'view' | 'pending'>('view');
+    const [, setPreviousTab] = useState<'view' | 'pending'>('view');
 
     const handleSubmitModalClose = () => {
         setIsSubmitModalOpen(false);

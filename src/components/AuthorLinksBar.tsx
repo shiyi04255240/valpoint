@@ -24,7 +24,7 @@ type AuthorLinksBarProps = {
 };
 
 const AuthorLinksBar: React.FC<AuthorLinksBarProps> = ({ compact = false }) => {
-    const [links, setLinks] = useState<AuthorLinks>(defaultAuthorLinks);
+    const [, setLinks] = useState<AuthorLinks>(defaultAuthorLinks);
     const [qrModal, setQrModal] = useState<QRModalType>(null);
     const [donateTab, setDonateTab] = useState<'wechat' | 'alipay'>('wechat');
 
@@ -57,7 +57,6 @@ const AuthorLinksBar: React.FC<AuthorLinksBarProps> = ({ compact = false }) => {
     const buttonClass = compact
         ? "flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all border backdrop-blur-md whitespace-nowrap shrink-0"
         : "flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold transition-all border backdrop-blur-md whitespace-nowrap shrink-0";
-    const defaultStyle = "bg-black/40 border-white/10 text-gray-300 hover:bg-white/10 hover:text-white hover:border-white/20";
 
     return (
         <>

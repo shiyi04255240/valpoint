@@ -7,8 +7,7 @@
  * - 处理订阅、清理或缓存等生命周期细节。
  */
 
-import { useState, useCallback } from 'react';
-import { supabase } from '../supabaseClient';
+import { useCallback } from 'react';
 import { upsertShared } from '../services/shared';
 import { findLineupByClone } from '../services/lineups';
 import { applyTransferredImagesApi } from '../services/points';

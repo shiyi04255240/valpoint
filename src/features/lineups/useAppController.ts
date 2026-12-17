@@ -16,7 +16,7 @@ import { useLineupFiltering } from '../../hooks/useLineupFiltering';
 import { useModalState } from '../../hooks/useModalState';
 import { usePinnedLineups } from '../../hooks/usePinnedLineups';
 import { useLineupDownload } from '../../hooks/useLineupDownload';
-import { AgentOption, BaseLineup, LibraryMode, SharedLineup, MapOption, LineupPosition } from '../../types/lineup';
+import { AgentOption, BaseLineup, MapOption, LineupPosition } from '../../types/lineup';
 import { ImageBedConfig } from '../../types/imageBed';
 import { createEmptyLineup, fillFormFromPoint } from './lineupHelpers';
 import { useMapInfo } from './controllers/useMapInfo';
@@ -28,7 +28,6 @@ import { useShareController } from './controllers/useShareController';
 import { useViewController } from './controllers/useViewController';
 import { buildMainViewProps } from './controllers/useMainViewProps';
 import { buildModalProps } from './controllers/useModalProps';
-import { buildUiProps } from './controllers/useUiProps';
 import { useAppState } from './controllers/useAppState';
 import { usePointController } from './controllers/usePointController';
 import { assignStandColors, selectPointsForCreate, selectPointsForView } from '../../utils/lineupGraph';
@@ -140,18 +139,15 @@ export function useAppController() {
 
   const { user, signOut } = useEmailAuth();
   const userId = user?.id || null;
-  const { profile, isLoading: profileLoading } = useUserProfile();
+  const { profile } = useUserProfile();
 
 
 
   const [isProfileModalOpen, setIsProfileModalOpen] = React.useState(false);
-  const userMode = 'login' as const;
   const isGuest = false;
   const isAuthModalOpen = false;
   const setIsAuthModalOpen = () => { };
-  const pendingUserId = '';
   const setPendingUserId = () => { };
-  const customUserIdInput = user?.user_metadata?.custom_id || '';
   const setCustomUserIdInput = () => { };
   const passwordInput = '';
   const setPasswordInput = () => { };
@@ -486,7 +482,7 @@ export function useAppController() {
     }
   }, [isImageConfigOpen, returnUrl]);
 
-  const { onSaveShared, isSavingShared, pendingTransfers } = useShareController({
+  const { pendingTransfers } = useShareController({
     lineups,
     userId,
     isGuest,
@@ -798,21 +794,6 @@ export function useAppController() {
     handleBatchDownload,
     totalMapLineups: allMapLineups.length,
     totalAgentLineups: selectedAgent ? allMapLineups.filter(l => l.agentName === selectedAgent.displayName).length : 0,
-  });
-
-  const { alertProps, lightboxProps } = buildUiProps({
-    alertMessage: modal.alertMessage,
-    alertActionLabel: modal.alertActionLabel,
-    alertAction: modal.alertAction,
-    alertSecondaryLabel: modal.alertSecondaryLabel,
-    alertSecondaryAction: modal.alertSecondaryAction,
-    setAlertMessage: modal.setAlertMessage,
-    setAlertActionLabel: modal.setAlertActionLabel,
-    setAlertAction: modal.setAlertAction,
-    setAlertSecondaryLabel: modal.setAlertSecondaryLabel,
-    setAlertSecondaryAction: modal.setAlertSecondaryAction,
-    viewingImage: modal.viewingImage,
-    setViewingImage: modal.setViewingImage,
   });
 
   return {

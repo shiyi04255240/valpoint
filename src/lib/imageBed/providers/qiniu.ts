@@ -12,7 +12,6 @@ import CryptoJS from 'crypto-js';
 import { ImageBedProviderDefinition, UploadOptions, TransferOptions, UploadResult } from '../types';
 import { ImageBedConfig } from '../../../types/imageBed';
 import {
-  ensureHttps,
   buildSecureObjectKey,
   inferExtensionFromFile,
   downloadImageBlob,

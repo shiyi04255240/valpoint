@@ -5,7 +5,7 @@
  * - 渲染近30天地图热度分布（上传/下载）图表。
  */
 
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Bar,
   BarChart,

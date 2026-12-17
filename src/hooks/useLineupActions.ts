@@ -7,7 +7,6 @@
  * - 处理订阅、清理或缓存等生命周期细节。
  */
 
-import { useCallback } from 'react';
 import { saveLineupApi, updateLineupApi, deleteLineupApi, clearLineupsApi, clearLineupsByAgentApi } from '../services/lineups';
 import { LineupDbPayload, BaseLineup } from '../types/lineup';
 

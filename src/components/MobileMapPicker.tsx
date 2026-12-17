@@ -7,7 +7,6 @@
  * - 组合子组件并提供可配置项。
  */
 
-import React from 'react';
 import Icon from './Icon';
 import { MapOption } from '../types/lineup';
 import { translateMapName, POOL_STATUS_CONFIG } from '../constants/maps';

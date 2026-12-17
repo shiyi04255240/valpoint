@@ -8,7 +8,7 @@
  */
 
 import { ActiveTab } from '../../../types/app';
-import { AgentOption, BaseLineup, MapOption, NewLineupForm, SharedLineup } from '../../../types/lineup';
+import { AgentOption, BaseLineup, MapOption, NewLineupForm } from '../../../types/lineup';
 import { createEmptyLineup } from '../lineupHelpers';
 
 type Params = {

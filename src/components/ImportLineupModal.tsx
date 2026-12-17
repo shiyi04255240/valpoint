@@ -9,7 +9,7 @@
 
 import React, { useState, useRef, useCallback } from 'react';
 import Icon from './Icon';
-import { importLineupFromZip, ImportProgress, ImportResult, parseZipMetadata, ZipMetadata } from '../lib/lineupImport';
+import { importLineupFromZip, ImportResult, parseZipMetadata, ZipMetadata } from '../lib/lineupImport';
 import { importUpstreamPackageFromZip } from '../lib/upstreamLineupImport';
 import { isImageBedConfigComplete } from '../lib/imageBed';
 import { ImageBedConfig } from '../types/imageBed';

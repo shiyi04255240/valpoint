@@ -7,7 +7,7 @@
  * - 处理订阅、清理或缓存等生命周期细节。
  */
 
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { ImageProcessingSettings, defaultImageProcessingSettings } from '../types/imageProcessing';
 
 const STORAGE_KEY = 'valpoint_image_processing';

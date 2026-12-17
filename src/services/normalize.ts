@@ -7,7 +7,6 @@
  * - 向上层提供稳定的服务 API。
  */
 
-import { MAP_TRANSLATIONS } from '../constants/maps';
 import { BaseLineup, LineupPoint } from '../types/lineup';
 
 export const normalizeLineup = (raw: any, mapNameZhToEn: Record<string, string>): BaseLineup => {

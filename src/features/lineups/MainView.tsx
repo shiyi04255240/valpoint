@@ -27,7 +27,7 @@ import LeftPanel from '../../components/LeftPanel';
 import RightPanel from '../../components/RightPanel';
 import PointDetailPanel from '../../components/PointDetailPanel';
 import ICPFooter from '../../components/ICPFooter';
-import { BaseLineup, SharedLineup, AgentOption, MapOption, NewLineupForm, LibraryMode, LineupPoint, LineupPosition } from '../../types/lineup';
+import { BaseLineup, AgentOption, MapOption, NewLineupForm, LineupPoint, LineupPosition } from '../../types/lineup';
 import { ActiveTab } from '../../types/app';
 import type { LightboxImage } from '../../types/ui';
 import type { LinkedItem, PointTool } from './controllers/usePointController';
@@ -192,7 +192,6 @@ const MainView: React.FC<Props> = ({ activeTab, clearSelection, pointPanel, left
   const [isMobileAgentPickerOpen, setIsMobileAgentPickerOpen] = useState(false);
   const [isMobileMapPickerOpen, setIsMobileMapPickerOpen] = useState(false);
   const [isMobileLineupListOpen, setIsMobileLineupListOpen] = useState(false);
-  const [isMobileUserMenuOpen, setIsMobileUserMenuOpen] = useState(false); // 说明：用户菜单状态。
   const [isTabletRightPanelOpen, setIsTabletRightPanelOpen] = useState(false);
 
   // 说明：移动端「按技能筛选」的取消勾选状态由控制器持有（地图点位与列表共用同一份），

@@ -32,7 +32,7 @@ export const useLineupDownload = ({ lineups, setAlertMessage }: Params) => {
       }
 
       if (user) {
-        const { allowed, limit, remaining } = await checkDailyDownloadLimit(user.id);
+        const { allowed, limit } = await checkDailyDownloadLimit(user.id);
         if (!allowed) {
           setAlertMessage(`今日下载次数已达上限 (${limit}次)，请明天再试`);
           return;

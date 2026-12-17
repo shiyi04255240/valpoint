@@ -9,7 +9,7 @@
 
 import { useMemo } from 'react';
 import { MAP_TRANSLATIONS } from '../constants/maps';
-import { BaseLineup, SharedLineup, LineupSide } from '../types/lineup';
+import { BaseLineup, LineupSide } from '../types/lineup';
 
 type UseLineupFilteringParams = {
   lineups: BaseLineup[];

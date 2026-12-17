@@ -10,7 +10,6 @@
 import React, { useState, useRef, useCallback, useEffect } from 'react';
 import Icon from '../../../components/Icon';
 import { parseZipMetadata, adminUploadLineup, AdminUploadProgress } from '../../../lib/adminUpload';
-import { useEmailAuth } from '../../../hooks/useEmailAuth';
 import { adminSupabase } from '../../../supabaseClient';
 import { ImageBedConfig } from '../../../types/imageBed';
 import { MAP_TRANSLATIONS } from '../../../constants/maps';
@@ -35,7 +34,6 @@ interface LineupUploadPageProps {
 }
 
 const MAX_FILES = 50;
-const SYSTEM_SETTINGS_ID = '00000000-0000-0000-0000-000000000001';
 
 const LineupUploadPage: React.FC<LineupUploadPageProps> = ({ setAlertMessage }) => {
     const [pendingFiles, setPendingFiles] = useState<PendingUpload[]>([]);

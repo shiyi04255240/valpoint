@@ -16,7 +16,6 @@ export interface PlayerCardAvatar {
 let cachedCards: PlayerCardAvatar[] | null = null;
 let loadingPromise: Promise<PlayerCardAvatar[]> | null = null;
 
-const OSS_BASE_URL = import.meta.env.VITE_OSS_PLAYERCARDS_BASE_URL || '';
 
 const LOCAL_JSON_PATH = '/data/playercards_cn.json';
 

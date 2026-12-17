@@ -10,7 +10,7 @@
 import { useCallback, useEffect } from 'react';
 import { getAbilityIcon } from '../../../utils/abilityIcons';
 import { ActiveTab } from '../../../types/app';
-import { AgentOption, BaseLineup, LibraryMode, NewLineupForm, SharedLineup, LineupDbPayload } from '../../../types/lineup';
+import { AgentOption, BaseLineup, NewLineupForm, LineupDbPayload } from '../../../types/lineup';
 import { ImageBedConfig } from '../../../types/imageBed';
 import { uploadImage, deleteUploadedImage } from '../../../lib/imageBed';
 import type { UploadResult } from '../../../lib/imageBed/types';

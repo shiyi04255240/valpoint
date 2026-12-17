@@ -10,7 +10,7 @@
 import React from 'react';
 import AppModals from '../AppModals';
 import type { PointModalsProps } from '../AppModals';
-import { MapOption, NewLineupForm, SharedLineup, BaseLineup, LibraryMode, LineupDbPayload } from '../../../types/lineup';
+import { MapOption, NewLineupForm, BaseLineup, LineupDbPayload } from '../../../types/lineup';
 import { ImageBedConfig } from '../../../types/imageBed';
 import { ImageProcessingSettings } from '../../../types/imageProcessing';
 import { LightboxImage } from '../../../types/ui';

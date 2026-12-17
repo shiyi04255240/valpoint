@@ -7,7 +7,7 @@
  * - 向上层提供稳定的服务 API。
  */
 
-import { supabase, shareSupabase, adminSupabase } from '../supabaseClient';
+import { adminSupabase } from '../supabaseClient';
 import { LineupSubmission } from '../types/submission';
 import { ImageBedConfig } from '../types/imageBed';
 import { transferImage } from './imageBed';

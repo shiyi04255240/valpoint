@@ -52,7 +52,7 @@ function AdminApp() {
             return null;
         }
     });
-    const [alertMessage, setAlertMessage] = useState<string | null>(null);
+    const [, setAlertMessage] = useState<string | null>(null);
 
     React.useEffect(() => {
         localStorage.setItem('valpoint_admin_page', currentPage);

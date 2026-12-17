@@ -7,7 +7,7 @@
  * - 组合子组件并提供可配置项。
  */
 
-import React, { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 
 import '../../index.css';
 import 'leaflet/dist/leaflet.css';

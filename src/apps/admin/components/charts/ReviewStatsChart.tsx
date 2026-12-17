@@ -6,7 +6,7 @@
  * - 以 user_profiles 的 custom_id/nickname/email 作为展示名，便于管理员识别用户。
  */
 
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Bar,
   BarChart,

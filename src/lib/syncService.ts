@@ -42,7 +42,7 @@ export const syncLineupsToShared = async (
     onProgress?: (current: number, total: number) => void,
 ): Promise<SyncResult> => {
     try {
-        const { userId, scope, mapName, agentName, adminEmail } = options;
+        const { userId, scope, mapName, agentName } = options;
 
         let query = supabase
             .from(TABLE.lineups)

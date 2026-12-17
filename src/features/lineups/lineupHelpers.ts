@@ -7,7 +7,7 @@
  * - 为上层功能提供支撑。
  */
 
-import { LineupDbPayload, MapOption, AgentOption, NewLineupForm, LineupSide, LineupPosition, AgentData, BaseLineup } from '../../types/lineup';
+import { LineupDbPayload, MapOption, AgentOption, NewLineupForm, LineupSide, LineupPosition, BaseLineup } from '../../types/lineup';
 
 export const checkTitleExists = (
   title: string,

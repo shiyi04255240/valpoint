@@ -7,8 +7,8 @@
  * - 与表单校验或数据提交逻辑联动。
  */
 
-import React, { useState } from 'react';
-import { X, Plus, Check, Trash2, Globe, Server, Info, ChevronUp, ChevronDown, Pencil, AlertTriangle, ExternalLink } from 'lucide-react';
+import { useState } from 'react';
+import { X, Plus, Check, Trash2, Globe, Info, ChevronUp, ChevronDown, Pencil, ExternalLink } from 'lucide-react';
 import { Subscription, fetchManifest } from '../logic/subscription';
 import AlertModal from '../../../components/AlertModal';
 import { useEscapeClose } from '../../../hooks/useEscapeClose';

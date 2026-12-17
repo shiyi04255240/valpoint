@@ -7,7 +7,7 @@
  * - 整合数据来源与子组件的交互。
  */
 
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import Icon, { IconName } from '../../../components/Icon';
 
 import UserGrowthChart from '../components/charts/UserGrowthChart';

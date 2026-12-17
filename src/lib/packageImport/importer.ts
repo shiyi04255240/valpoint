@@ -123,7 +123,6 @@ export const importPointPackage = async (
 
   const uploaded: UploadedRef[] = [];
   const urls: Partial<Record<ImageSlot, string>> = {};
-  const uploadErrors: string[] = [];
 
   try {
     for (let i = 0; i < IMAGE_SLOTS.length; i += 1) {

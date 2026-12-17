@@ -9,7 +9,7 @@
 
 import { unzipSync, strFromU8 } from 'fflate';
 import { supabase } from '../supabaseClient';
-import { SubmissionFormData, SubmissionProgress, SubmissionResult, LineupSubmission } from '../types/submission';
+import { SubmissionProgress, SubmissionResult, LineupSubmission } from '../types/submission';
 
 interface ParsedZipData {
     jsonPayload: any;
@@ -116,7 +116,7 @@ export const submitLineup = async (
     onProgress?: (progress: SubmissionProgress) => void,
 ): Promise<SubmissionResult> => {
     try {
-        const { allowed, remaining } = await checkDailySubmissionLimit(userId);
+        const { allowed } = await checkDailySubmissionLimit(userId);
         if (!allowed) {
             return {
                 success: false,

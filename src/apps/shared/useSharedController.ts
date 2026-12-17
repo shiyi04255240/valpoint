@@ -22,7 +22,6 @@ import { supabase as mainSupabase, supabaseUrl as mainSupabaseUrl, supabaseAnonK
 import { getSubscriptionList } from './logic/subscription';
 import { migrateLineupImages } from '../../services/imageMigrationService';
 import { ImageBedConfig } from '../../types/imageBed';
-import { getSystemSettings } from '../../lib/systemSettings';
 import { saveLineupApi, findLineupByClone } from '../../services/lineups';
 import { LineupDbPayload } from '../../types/lineup';
 
@@ -304,7 +303,7 @@ export function useSharedController({ user, setAlertMessage, setViewingImage, on
 
         if (isDownloading) return;
 
-        const { allowed, limit, remaining } = await checkDailyDownloadLimit(user.id);
+        const { allowed, limit } = await checkDailyDownloadLimit(user.id);
         if (!allowed) {
             setAlertMessage(`今日下载次数已达上限 (${limit}次)，请明天再试`);
             return;

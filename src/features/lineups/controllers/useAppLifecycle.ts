@@ -9,7 +9,7 @@
 
 import { useEffect } from 'react';
 import { ActiveTab } from '../../../types/app';
-import { BaseLineup, LibraryMode, NewLineupForm, SharedLineup } from '../../../types/lineup';
+import { BaseLineup, NewLineupForm } from '../../../types/lineup';
 import { createEmptyLineup } from '../lineupHelpers';
 
 type Params = {

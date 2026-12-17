@@ -12,7 +12,7 @@ import { User } from '@supabase/supabase-js';
 import MainView from '../MainView';
 import type { PointMapProps, PointPanelProps, PointToolProps } from '../MainView';
 import { ActiveTab } from '../../../types/app';
-import { AgentOption, BaseLineup, LibraryMode, MapOption, NewLineupForm, SharedLineup } from '../../../types/lineup';
+import { AgentOption, BaseLineup, MapOption, NewLineupForm } from '../../../types/lineup';
 
 type Params = {
   activeTab: ActiveTab;

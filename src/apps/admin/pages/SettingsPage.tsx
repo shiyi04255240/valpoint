@@ -7,12 +7,12 @@
  * - 整合数据来源与子组件的交互。
  */
 
-import React, { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect } from 'react';
 import Icon from '../../../components/Icon';
 import AlertModal from '../../../components/AlertModal';
 import { getSystemSettings, updateSystemSettings } from '../../../lib/systemSettings';
 import { ImageBedConfig } from '../../../types/imageBed';
-import { defaultImageBedConfig, imageBedProviderMap } from '../../../lib/imageBed';
+import { defaultImageBedConfig } from '../../../lib/imageBed';
 import { getAdminList, addAdmin, removeAdmin, AdminUser } from '../../../lib/adminService';
 import ImageBedConfigForm from '../../../components/ImageBedConfigForm';
 import { AuthorLinks, defaultAuthorLinks } from '../../../types/authorLinks';

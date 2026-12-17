@@ -7,7 +7,7 @@
  * - 处理订阅、清理或缓存等生命周期细节。
  */
 
-import { useState, useCallback } from 'react';
+import { useState } from 'react';
 import { LightboxImage } from '../types/ui';
 
 export function useModalState() {
