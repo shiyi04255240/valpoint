@@ -22,7 +22,7 @@ import {
   clearStagedImage,
   STAGED_FAILED_EVENT,
 } from '../lib/stagedImages';
-import { writeReticleSession, getReticleContext, blobToDataUrl } from '../lib/reticleRoundtrip';
+import { writeReticleSession, getReticleContext, blobToDataUrl, getReticleEditorUrl } from '../lib/reticleRoundtrip';
 
 const fields = [
   { k: 'stand', l: '站位图' },
@@ -345,25 +345,36 @@ const EditorModal = ({
   const handleStartReticleEdit = async (fieldKey: string) => {
     const staged = getStagedImage(fieldKey);
     const ctx = getReticleContext();
-    if (!staged || !ctx) {
-      setAlertMessage?.('当前无法打开图片编辑器，请刷新页面后重试');
+    const currentImg = newLineupData[`${fieldKey}Img`];
+    if (!currentImg || !ctx) {
+      setAlertMessage?.('当前区域还没有图片，请先上传或粘贴图片');
       return;
     }
     try {
-      const imageDataUrl = await blobToDataUrl(staged.file);
+      let imageDataUrl: string;
+      if (staged && staged.objectUrl === currentImg) {
+        // 刚选/粘贴、还没上传的暂存图
+        imageDataUrl = await blobToDataUrl(staged.file);
+      } else if (currentImg.startsWith('data:')) {
+        imageDataUrl = currentImg;
+      } else {
+        // 已保存的图片（外链 / 图床 URL）：取回原图再送进编辑器
+        const resp = await fetch(currentImg);
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        imageDataUrl = await blobToDataUrl(await resp.blob());
+      }
       const images: Record<string, string> = {};
       for (const key of listStagedImageFields()) {
         const item = getStagedImage(key);
         if (!item) continue;
         images[key] = key === fieldKey ? imageDataUrl : await blobToDataUrl(item.file);
       }
-      const form: Record<string, unknown> = {};
-      for (const [k, v] of Object.entries(newLineupData)) {
-        if (v === null || typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean' || Array.isArray(v)) {
-          form[k] = v;
-        }
-      }
-      writeReticleSession({
+      // 当前要编辑的这一格也记进 images（可能是已上传的 URL，不在暂存区里）
+      images[fieldKey] = imageDataUrl;
+      // 整份草稿深拷贝（含 pos / agentPos / skillPos 等对象字段与数组），回来才能完整恢复
+      const form: Record<string, unknown> = JSON.parse(JSON.stringify(newLineupData));
+      const isPointEditor = mode !== 'lineup';
+      await writeReticleSession({
         version: 1,
         field: fieldKey,
         returnUrl: window.location.pathname + window.location.search,
@@ -376,14 +387,17 @@ const EditorModal = ({
           selectedSide: ctx.selectedSide,
           selectedAbilityIndex: ctx.selectedAbilityIndex,
           editingLineupId: ctx.editingLineupId,
+          editorKind: isPointEditor ? 'point' : 'lineup',
+          pointMode: isPointEditor ? (mode as 'link' | 'stand' | 'land') : undefined,
+          pointEditingId: isPointEditor ? editingLineupId ?? null : undefined,
+          activeTab: (ctx as { activeTab?: 'view' | 'create' | 'shared' }).activeTab,
         },
         result: null,
       });
-      const reticleUrl = window.location.hostname === 'valpoint.pages.dev' ? '/reticle' : '/reticle.html';
-      window.location.href = reticleUrl;
+      window.location.href = getReticleEditorUrl();
     } catch (e) {
       console.error('[EditorModal] open reticle failed:', e);
-      setAlertMessage?.('打开图片编辑器失败，请重试');
+      setAlertMessage?.('读取当前图片失败，无法打开图片编辑器（请确认图片可访问后重试）');
     }
   };
 
@@ -704,6 +718,15 @@ const EditorModal = ({
                           >
                             <Icon name="Eraser" size={14} />
                             清除
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleStartReticleEdit(field.k)}
+                            title="把这张图送进图片编辑器处理，保存后带回替换"
+                            className="h-10 flex-1 px-2 py-2 rounded-lg border border-[#2a323d] bg-[#0f1923] text-xs font-semibold text-gray-200 hover:border-[#ff4655]/60 hover:text-white transition-colors flex items-center justify-center gap-1 whitespace-nowrap"
+                          >
+                            <Icon name="Scissors" size={14} />
+                            编辑器
                           </button>
                         </div>
                         <div className="text-[11px] text-gray-500 leading-4">

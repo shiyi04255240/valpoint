@@ -27,6 +27,8 @@ import {
   clearReticleSession,
   dataUrlToFile,
   setReticleContext,
+  resolveReticleResultImage,
+  resolveReticleImage,
 } from '../../../lib/reticleRoundtrip';
 import { createEmptyLineup, toDbPayload, checkTitleExists } from '../lineupHelpers';
 
@@ -111,19 +113,30 @@ export function useEditorController({
       selectedSide,
       selectedAbilityIndex,
       editingLineupId,
+      activeTab,
     });
-  }, [selectedMap, selectedAgent, selectedSide, selectedAbilityIndex, editingLineupId]);
+  }, [selectedMap, selectedAgent, selectedSide, selectedAbilityIndex, editingLineupId, activeTab]);
 
   // 从 /reticle 返回后：恢复草稿，并把被编辑的那张图替换成编辑器导出的图
   useEffect(() => {
     if (!userId) return;
     const session = readReticleSession();
     if (!session || !session.result) return;
-    const timer = window.setTimeout(() => {
+    // 点位（站位/落点/连线）编辑器发起的往返由 usePointController 负责恢复
+    if (session.draft.editorKind === 'point') return;
+    let cancelled = false;
+    const timer = window.setTimeout(async () => {
       try {
+        // 导出图可能在 IndexedDB 里（localStorage 配额不够时）
+        const editedDataUrl = await resolveReticleResultImage(session);
+        if (cancelled || !editedDataUrl) return;
         const restored: Record<string, unknown> = { ...session.draft.form };
         for (const field of Object.keys(session.draft.images)) {
-          const dataUrl = field === session.field ? session.result!.imageDataUrl : session.draft.images[field];
+          const dataUrl =
+            field === session.field
+              ? editedDataUrl
+              : await resolveReticleImage(session.draft.images[field]);
+          if (!dataUrl) continue;
           const mime = session.result?.type || 'image/png';
           const ext = mime.split('/')[1] || 'png';
           const file = dataUrlToFile(dataUrl, `${field}-edited-${Date.now()}.${ext}`);
@@ -148,7 +161,10 @@ export function useEditorController({
         setAlertMessage('返回编辑失败，请重新选择图片');
       }
     }, 800);
-    return () => window.clearTimeout(timer);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
     // 只在用户态就绪时尝试恢复一次
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userId]);

@@ -1776,14 +1776,63 @@
             const session = getReticleSession();
             if (!session || !session.imageDataUrl) return;
             if (els.saveReturnBtn) els.saveReturnBtn.classList.remove('hidden');
-            try {
-                const blob = reticleDataUrlToBlob(session.imageDataUrl);
-                const ext = blob.type.split('/')[1] || 'png';
-                const file = new File([blob], session.field + '.' + ext, { type: blob.type });
-                loadImageFromFile(file);
-            } catch (e) {
-                console.error('[reticle] restore session image failed', e);
+            var loadSessionDataUrl = function (dataUrl) {
+                try {
+                    const blob = reticleDataUrlToBlob(dataUrl);
+                    const ext = blob.type.split('/')[1] || 'png';
+                    const file = new File([blob], session.field + '.' + ext, { type: blob.type });
+                    loadImageFromFile(file);
+                } catch (e) {
+                    console.error('[reticle] restore session image failed', e);
+                }
+            };
+            // 会话太大时，应用把待编辑图片挪进了 IndexedDB（@@idb:<key> 占位）
+            if (session.imageDataUrl.indexOf('@@idb:') === 0) {
+                reticleIdbGet(session.imageDataUrl.slice(6)).then(function (v) {
+                    if (v) loadSessionDataUrl(v);
+                }).catch(function (e) {
+                    console.error('[reticle] restore idb session image failed', e);
+                });
+                return;
             }
+            loadSessionDataUrl(session.imageDataUrl);
+        }
+
+        function reticleIdbGet(key) {
+            return new Promise(function (resolve, reject) {
+                var req = indexedDB.open('vp_reticle_roundtrip', 1);
+                req.onupgradeneeded = function () {
+                    var db = req.result;
+                    if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
+                };
+                req.onerror = function () { reject(req.error); };
+                req.onsuccess = function () {
+                    var db = req.result;
+                    var tx = db.transaction('kv', 'readonly');
+                    var rq = tx.objectStore('kv').get(key);
+                    rq.onsuccess = function () { db.close(); resolve(rq.result || null); };
+                    rq.onerror = function () { db.close(); reject(rq.error); };
+                };
+            });
+        }
+
+        // 超大图：导出结果超过 localStorage 配额时改存 IndexedDB（应用侧读取并还原）
+        function reticleIdbPut(dataUrl) {
+            return new Promise(function (resolve, reject) {
+                var req = indexedDB.open('vp_reticle_roundtrip', 1);
+                req.onupgradeneeded = function () {
+                    var db = req.result;
+                    if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
+                };
+                req.onerror = function () { reject(req.error); };
+                req.onsuccess = function () {
+                    var db = req.result;
+                    var tx = db.transaction('kv', 'readwrite');
+                    tx.objectStore('kv').put(dataUrl, 'result');
+                    tx.oncomplete = function () { db.close(); resolve(); };
+                    tx.onerror = function () { db.close(); reject(tx.error); };
+                };
+            });
         }
 
         function saveAndReturn() {
@@ -1795,13 +1844,28 @@
             const exportType = getExportType();
             const dataURL = exportCanvas.toDataURL(exportType, quality);
             session.result = { imageDataUrl: dataURL, name: getExportName(exportType), type: exportType };
+            // 导出结果和原始图同时放进 localStorage 会超出 ~5MB 配额（实测 1080p PNG 合计 6.3MB）导致保存失败：
+            // 原图此时已不再需要（返回后只用 result 替换该字段），清空以给导出结果腾空间
+            session.imageDataUrl = '';
+            if (session.draft && session.draft.images) session.draft.images[session.field] = '';
             try {
                 localStorage.setItem(RETICLE_SESSION_KEY, JSON.stringify(session));
-            } catch (e) {
-                alert('保存失败：本地存储空间不足，请降低导出尺寸/质量后再试');
+                window.location.href = session.returnUrl || '/';
                 return;
+            } catch (e) {
+                // 仍然放不下（例如原图 + 导出图合计超配额）→ 改把导出图存 IndexedDB
             }
-            window.location.href = session.returnUrl || '/';
+            reticleIdbPut(dataURL).then(function () {
+                session.result = { imageDataUrl: '', name: getExportName(exportType), type: exportType, idb: true };
+                try {
+                    localStorage.setItem(RETICLE_SESSION_KEY, JSON.stringify(session));
+                    window.location.href = session.returnUrl || '/';
+                } catch (err) {
+                    alert('保存失败：本地存储空间不足，请降低导出尺寸/质量后再试');
+                }
+            }).catch(function () {
+                alert('保存失败：本地存储空间不足，请降低导出尺寸/质量后再试');
+            });
         }
 
         init();

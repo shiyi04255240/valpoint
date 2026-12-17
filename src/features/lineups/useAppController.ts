@@ -347,6 +347,8 @@ export function useAppController() {
     handleTabSwitch,
     setSelectedSide,
     setSelectedAgent,
+    setSelectedMap,
+    setSelectedAbilityIndex,
   });
 
   const pointScope = useMemo(() => {

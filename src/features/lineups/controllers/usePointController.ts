@@ -14,6 +14,8 @@ import { deleteLineupApi, updateLineupApi } from '../../../services/lineups';
 import { getAbilityIcon } from '../../../utils/abilityIcons';
 import { perfEnd, perfStart } from '../../../lib/perf';
 import { createEmptyLineup } from '../lineupHelpers';
+import { stageImageFile } from '../../../lib/stagedImages';
+import { readReticleSession, clearReticleSession, dataUrlToFile, resolveReticleResultImage, resolveReticleImage } from '../../../lib/reticleRoundtrip';
 import type { ActiveTab } from '../../../types/app';
 import type {
   AgentOption,
@@ -68,6 +70,8 @@ type Params = {
   handleTabSwitch: (tab: ActiveTab) => void;
   setSelectedSide: (side: 'all' | LineupSide) => void;
   setSelectedAgent: (agent: AgentOption | null) => void;
+  setSelectedMap: Dispatch<SetStateAction<MapOption | null>>;
+  setSelectedAbilityIndex: Dispatch<SetStateAction<number | null>>;
 };
 
 export const KIND_NAME: Record<PointKind, string> = { stand: '站位', land: '落点' };
@@ -157,6 +161,8 @@ export function usePointController({
   handleTabSwitch,
   setSelectedSide,
   setSelectedAgent,
+  setSelectedMap,
+  setSelectedAbilityIndex,
 }: Params) {
   const [tool, setToolState] = useState<PointTool | null>(null);
   const [linkSourceId, setLinkSourceId] = useState<string | null>(null);
@@ -168,6 +174,66 @@ export function usePointController({
   const [isSaving, setIsSaving] = useState(false);
 
   const pointById = useMemo(() => Object.fromEntries(points.map((p) => [p.id, p])), [points]);
+
+  // 从图片编辑器（/reticle）保存并返回后：恢复站位/落点/连线的编辑弹窗，并把对应图片替换成编辑器导出的图
+  useEffect(() => {
+    if (!userId) return;
+    const session = readReticleSession();
+    if (!session || !session.result) return;
+    if (session.draft.editorKind !== 'point') return;
+    const mode = session.draft.pointMode;
+    const editingId = session.draft.pointEditingId ?? null;
+    if (mode !== 'link' && mode !== 'stand' && mode !== 'land') return;
+    // 等数据加载到能查到这条点位/连线再恢复，否则后续保存会找不到记录
+    const ready = editingId
+      ? mode === 'link'
+        ? lineups.some((l) => l.id === editingId)
+        : points.some((p) => p.id === editingId)
+      : true;
+    if (!ready) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        // 导出图可能存放在 IndexedDB 里（localStorage 配额不够时）
+        const editedDataUrl = await resolveReticleResultImage(session);
+        if (cancelled || !editedDataUrl) return;
+        const restored: Record<string, unknown> = { ...(session.draft.form || {}) };
+        for (const field of Object.keys(session.draft.images || {})) {
+          const dataUrl =
+            field === session.field
+              ? editedDataUrl
+              : await resolveReticleImage(session.draft.images[field]);
+          if (!dataUrl) continue;
+          const mime =
+            field === session.field
+              ? session.result?.type || 'image/png'
+              : /^data:([^;]+)/.exec(dataUrl)?.[1] || 'image/png';
+          const ext = mime.split('/')[1] || 'png';
+          const file = dataUrlToFile(dataUrl, `${field}-edited-${Date.now()}.${ext}`);
+          restored[`${field}Img`] = stageImageFile(field, file);
+        }
+        clearReticleSession();
+        handleTabSwitch(session.draft.activeTab === 'view' ? 'view' : 'create');
+        setSelectedMap(session.draft.selectedMap as MapOption | null);
+        setSelectedAgent(session.draft.selectedAgent as AgentOption | null);
+        setSelectedSide(session.draft.selectedSide as 'all' | LineupSide);
+        setSelectedAbilityIndex(session.draft.selectedAbilityIndex);
+        if (mode === 'link') setLinkForm(restored as unknown as NewLineupForm);
+        else setPointForm(restored as unknown as PointForm);
+        setEditor({ mode, editingId });
+        setAlertMessage('已从图片编辑器返回，编辑后的图片已替换');
+      } catch (e) {
+        console.error('[usePointController] restore reticle session failed:', e);
+        clearReticleSession();
+        setAlertMessage('返回编辑失败，请重新选择图片');
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+    // 依赖 points/lineups：数据加载完成后才能恢复
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [userId, points, lineups]);
 
   // 离开新增页时收起工具；离开查看页时关闭详情
   useEffect(() => {
