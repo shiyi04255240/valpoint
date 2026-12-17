@@ -29,6 +29,7 @@ const NAV_ITEMS: { id: AdminPage; label: string; icon: IconName }[] = [
     { id: 'upload', label: '上传点位', icon: 'Upload' },
     { id: 'review', label: '审核投稿', icon: 'ClipboardCheck' },
     { id: 'shared', label: '点位管理', icon: 'Share2' },
+    { id: 'package-import', label: '点位包导入', icon: 'Download' },
     { id: 'settings', label: '系统设置', icon: 'Settings' },
 ];
 
@@ -219,4 +220,3 @@ function AdminLayout({ currentPage, onPageChange, onLogout, adminInfo, setAlertM
 }
 
 export default AdminLayout;
-

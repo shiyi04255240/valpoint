@@ -45,4 +45,9 @@ export type ImageBedProviderDefinition = {
   defaultConfig: ImageBedConfig;
   upload: (file: File | Blob, config: ImageBedConfig, options?: UploadOptions) => Promise<UploadResult>;
   transferImage: (sourceUrl: string, config: ImageBedConfig, options?: TransferOptions) => Promise<string>;
+  /**
+   * 可选：删除已上传的图片（导入失败回滚时使用）。
+   * 不实现该字段的图床在回滚时只会记录「未能删除」，不会影响主流程。
+   */
+  remove?: (result: UploadResult, config: ImageBedConfig) => Promise<void>;
 };

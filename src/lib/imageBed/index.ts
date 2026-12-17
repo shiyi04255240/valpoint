@@ -71,3 +71,21 @@ export const transferImage = async (
   }
   return definition.transferImage(sourceUrl, config, options);
 };
+
+/**
+ * 删除一次上传产生的对象（失败回滚用）。
+ * 图床未实现删除时抛出明确错误，由调用方决定是否把 URL 列为「未清理」。
+ */
+export const deleteUploadedImage = async (
+  result: UploadResult,
+  config: ImageBedConfig,
+): Promise<void> => {
+  const definition = imageBedProviderMap[config.provider];
+  if (!definition) {
+    throw new Error(`UNSUPPORTED_PROVIDER: ${config.provider}`);
+  }
+  if (!definition.remove) {
+    throw new Error(`IMAGE_BED_DELETE_UNSUPPORTED: ${config.provider} 不支持删除对象`);
+  }
+  await definition.remove(result, config);
+};
