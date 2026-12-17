@@ -7,7 +7,7 @@
  * - 为上层功能提供支撑。
  */
 
-import * as qiniu from 'qiniu-js';
+// qiniu-js 只在真正用七牛上传时才加载
 import CryptoJS from 'crypto-js';
 import { ImageBedProviderDefinition, UploadOptions, TransferOptions, UploadResult } from '../types';
 import { ImageBedConfig } from '../../../types/imageBed';
@@ -90,6 +90,7 @@ const uploadBlobToQiniu = async (
   console.log('[qiniu] generating upload token', { bucket, objectKey });
 
   const token = generateUploadToken(accessKey, secretKey, bucket, objectKey);
+  const qiniu = await import('qiniu-js');
 
   const putExtra = {
     fname: objectKey,

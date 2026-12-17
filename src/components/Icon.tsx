@@ -1,24 +1,131 @@
 /**
- * Icon - Icon
+ * Icon - 图标映射
  *
- * 职责：
- * - 渲染Icon相关的界面结构与样式。
- * - 处理用户交互与状态变更并触发回调。
- * - 组合子组件并提供可配置项。
+ * 只显式引入项目用到的 lucide 图标（原先 import * 会把整个 lucide-react 打进共享块）。
+ * 新增图标时把名字加到 import 与 ICONS 里；若漏了，Icon 会渲染为空（与原来同名缺失时一致）。
  */
-
 // @ts-nocheck
 import React from 'react';
-import * as lucideIcons from 'lucide-react';
+import {
+  Activity, AlertCircle, AlertTriangle, ArrowLeft, ArrowUp, ArrowUpRight, Ban, BookOpen, Calendar, Camera,
+  Check, CheckCircle, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, ClipboardCheck, Clock, Cloud,
+  Cloudy, Copy, Crosshair, Crown, Download, Eraser, ExternalLink, Eye, EyeOff, FileArchive,
+  FileImage, FileText, Filter, FolderOpen, Github, Globe, Heart, History, Image, ImageOff,
+  Inbox, Info, Key, Layers, LayoutDashboard, LayoutGrid, Link, List, Loader, Loader2,
+  LocateFixed, Lock, LogIn, LogOut, Mail, Map, MapPin, Maximize2, Menu, MessageCircle,
+  Pencil, Pin, Play, Plus, RefreshCw, RotateCcw, Save, Search, Send, Settings,
+  Settings2, Share2, Shield, ShieldX, SlidersHorizontal, Spline, Split, Sunset, Sword, Target,
+  ToggleLeft, Trash2, TrendingDown, TrendingUp, Type, Unlink, Upload, UploadCloud, User, UserCog,
+  UserMinus, UserPlus, Users, Wallet, X, XCircle,
+} from 'lucide-react';
 
-export type IconName = keyof typeof lucideIcons;
+const ICONS = {
+  Activity,
+  AlertCircle,
+  AlertTriangle,
+  ArrowLeft,
+  ArrowUp,
+  ArrowUpRight,
+  Ban,
+  BookOpen,
+  Calendar,
+  Camera,
+  Check,
+  CheckCircle,
+  CheckCircle2,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  ClipboardCheck,
+  Clock,
+  Cloud,
+  Cloudy,
+  Copy,
+  Crosshair,
+  Crown,
+  Download,
+  Eraser,
+  ExternalLink,
+  Eye,
+  EyeOff,
+  FileArchive,
+  FileImage,
+  FileText,
+  Filter,
+  FolderOpen,
+  Github,
+  Globe,
+  Heart,
+  History,
+  Image,
+  ImageOff,
+  Inbox,
+  Info,
+  Key,
+  Layers,
+  LayoutDashboard,
+  LayoutGrid,
+  Link,
+  List,
+  Loader,
+  Loader2,
+  LocateFixed,
+  Lock,
+  LogIn,
+  LogOut,
+  Mail,
+  Map,
+  MapPin,
+  Maximize2,
+  Menu,
+  MessageCircle,
+  Pencil,
+  Pin,
+  Play,
+  Plus,
+  RefreshCw,
+  RotateCcw,
+  Save,
+  Search,
+  Send,
+  Settings,
+  Settings2,
+  Share2,
+  Shield,
+  ShieldX,
+  SlidersHorizontal,
+  Spline,
+  Split,
+  Sunset,
+  Sword,
+  Target,
+  ToggleLeft,
+  Trash2,
+  TrendingDown,
+  TrendingUp,
+  Type,
+  Unlink,
+  Upload,
+  UploadCloud,
+  User,
+  UserCog,
+  UserMinus,
+  UserPlus,
+  Users,
+  Wallet,
+  X,
+  XCircle,
+};
+
+export type IconName = keyof typeof ICONS;
 
 const Icon: React.FC<{ name: IconName; size?: number; className?: string }> = ({
   name,
   size = 18,
   className = '',
 }) => {
-  const Lucide = lucideIcons[name];
+  const Lucide = ICONS[name];
   if (!Lucide) return null;
   return <Lucide size={size} className={className} />;
 };

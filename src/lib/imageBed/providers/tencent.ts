@@ -7,7 +7,8 @@
  * - 为上层功能提供支撑。
  */
 
-import COS from 'cos-js-sdk-v5';
+// cos-js-sdk-v5 体积大，只在真正用腾讯云上传时才加载
+import type COS from 'cos-js-sdk-v5';
 import { ImageBedProviderDefinition, UploadOptions, TransferOptions, UploadResult } from '../types';
 import { ImageBedConfig } from '../../../types/imageBed';
 import {
@@ -17,12 +18,13 @@ import {
   downloadImageBlob,
 } from '../utils';
 
-const createCosClient = (config: ImageBedConfig) => {
+const createCosClient = async (config: ImageBedConfig) => {
   const { secretId, secretKey } = config;
   if (!secretId || !secretKey) {
     throw new Error('Missing required config: secretId and secretKey are required');
   }
-  return new COS({
+  const { default: CosClient } = await import('cos-js-sdk-v5');
+  return new CosClient({
     SecretId: secretId,
     SecretKey: secretKey,
   });
@@ -110,7 +112,7 @@ const uploadBlobToCos = async (
     throw new Error('Missing required config: bucket, appId and area (Region) are required');
   }
 
-  const cos = createCosClient(config);
+  const cos = await createCosClient(config);
   const objectKey = buildObjectKey(config.path, options.extensionHint);
 
   const fullBucket = bucket.includes(appId) ? bucket : `${bucket}-${appId}`;

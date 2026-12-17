@@ -15,7 +15,8 @@ import { getSystemSettings } from '../../../lib/systemSettings';
 import { ImageBedConfig } from '../../../types/imageBed';
 import ReviewMapPreview from '../components/ReviewMapPreview';
 import { MAP_TRANSLATIONS } from '../../../constants/maps';
-import Lightbox from '../../../components/Lightbox';
+// Lightbox 只在打开大图时使用：动态 import，避免把查看器（及其依赖）带进首屏
+const Lightbox = React.lazy(() => import('../../../components/Lightbox'));
 import { LightboxImage } from '../../../types/ui';
 import { useEscapeClose } from '../../../hooks/useEscapeClose';
 
@@ -322,7 +323,11 @@ function LineupReviewPage() {
                 )}
             </div>
 
-            <Lightbox viewingImage={viewingImage} setViewingImage={setViewingImage} />
+            {viewingImage && (
+                <React.Suspense fallback={null}>
+                    <Lightbox viewingImage={viewingImage} setViewingImage={setViewingImage} />
+                </React.Suspense>
+            )}
 
             {showRejectModal && (
                 <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">

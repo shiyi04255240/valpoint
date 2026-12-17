@@ -13,7 +13,8 @@ import 'leaflet/dist/leaflet.css';
 import { useEmailAuth } from '../../hooks/useEmailAuth';
 import SharedLoginPage from './SharedLoginPage';
 import SharedMainView from './SharedMainView';
-import Lightbox from '../../components/Lightbox';
+// Lightbox 只在打开大图时使用：动态 import，避免把查看器（及其依赖）带进首屏
+const Lightbox = React.lazy(() => import('../../components/Lightbox'));
 import AlertModal from '../../components/AlertModal';
 import ResetPasswordModal from './ResetPasswordModal';
 import { LightboxImage } from '../../types/ui';
@@ -100,10 +101,14 @@ function SharedApp() {
                 setViewingImage={setViewingImage}
                 onRequestLogin={() => setShowLoginModal(true)}
             />
-            <Lightbox
-                viewingImage={viewingImage}
-                setViewingImage={setViewingImage}
-            />
+            {viewingImage && (
+                <React.Suspense fallback={null}>
+                    <Lightbox
+                        viewingImage={viewingImage}
+                        setViewingImage={setViewingImage}
+                    />
+                </React.Suspense>
+            )}
             <AlertModal
                 message={alertMessage}
                 onClose={() => setAlertMessage(null)}

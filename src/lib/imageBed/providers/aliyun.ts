@@ -7,7 +7,8 @@
  * - 为上层功能提供支撑。
  */
 
-import OSS from 'ali-oss';
+// ali-oss 体积大，只在真正用阿里云上传时才加载
+import type OSS from 'ali-oss';
 import { ImageBedProviderDefinition, UploadOptions, TransferOptions, UploadResult } from '../types';
 import { ImageBedConfig } from '../../../types/imageBed';
 import {
@@ -23,13 +24,14 @@ const buildObjectKey = (basePath: string | undefined, extension?: string) => {
   return buildSecureObjectKey(basePath, extension);
 };
 
-const createOssClient = (config: ImageBedConfig) => {
+const createOssClient = async (config: ImageBedConfig) => {
   const region = config.region || config.area;
   const { accessKeyId, accessKeySecret, bucket } = config;
   if (!accessKeyId || !accessKeySecret || !bucket || !region) {
     throw new Error('MISSING_CONFIG');
   }
-  return new OSS({
+  const { default: OSSClient } = await import('ali-oss');
+  return new OSSClient({
     accessKeyId,
     accessKeySecret,
     bucket,
@@ -84,7 +86,7 @@ const uploadBlobToOss = async (
   config: ImageBedConfig,
   options: UploadOptions = {},
 ): Promise<UploadResult> => {
-  const client = createOssClient(config);
+  const client = await createOssClient(config);
   const objectKey = buildObjectKey(config.basePath || config.path, options.extensionHint);
   const result = await uploadWithRetry(client, objectKey, blob, options.onProgress);
   const finalKey = (result as any).name || objectKey;

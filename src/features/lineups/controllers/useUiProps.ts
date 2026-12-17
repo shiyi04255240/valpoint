@@ -8,7 +8,8 @@
  */
 
 import AlertModal from '../../../components/AlertModal';
-import Lightbox from '../../../components/Lightbox';
+// 只用 Lightbox 的 props 类型：type-only import，避免把 Lightbox 模块拉进静态依赖图
+import type Lightbox from '../../../components/Lightbox';
 import { LightboxImage } from '../../../types/ui';
 
 type Params = {

@@ -20,7 +20,8 @@ import ChangePasswordModal from '../../components/ChangePasswordModal';
 import ImageProcessingModal from '../../components/ImageProcessingModal';
 import EditorModal from '../../components/EditorModal';
 import ViewerModal from '../../components/ViewerModal';
-import Lightbox from '../../components/Lightbox';
+// Lightbox 只在打开大图时使用：动态 import，避免把查看器（及其依赖）带进首屏
+const Lightbox = React.lazy(() => import('../../components/Lightbox'));
 import AuthModal from '../../components/AuthModal';
 import ChangelogModal from '../../components/ChangelogModal';
 import ImportLineupModal from '../../components/ImportLineupModal';
@@ -388,7 +389,11 @@ const AppModals: React.FC<Props> = ({
         showErrorMarking={true}
       />
 
-      <Lightbox viewingImage={viewingImage} setViewingImage={setViewingImage} />
+      {viewingImage && (
+        <React.Suspense fallback={null}>
+          <Lightbox viewingImage={viewingImage} setViewingImage={setViewingImage} />
+        </React.Suspense>
+      )}
 
       <ChangelogModal isOpen={isChangelogOpen} onClose={onChangelogClose} />
 
