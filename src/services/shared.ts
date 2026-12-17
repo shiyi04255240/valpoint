@@ -10,22 +10,7 @@
 import { shareSupabase } from '../supabaseClient';
 import { TABLE } from './tables';
 import { normalizeLineup } from './normalize';
-import { BaseLineup, SharedLineup } from '../types/lineup';
-
-export async function fetchSharedById(id: string, mapNameZhToEn: Record<string, string>): Promise<SharedLineup | null> {
-  const { data: sharedData, error: sharedError } = await shareSupabase
-    .from(TABLE.shared)
-    .select('*')
-    .eq('id', id)
-    .single();
-
-  if (sharedError || !sharedData) {
-    return null;
-  }
-
-  const normalized = normalizeLineup(sharedData, mapNameZhToEn);
-  return { ...normalized, id: sharedData.id, sourceId: sharedData.source_id };
-}
+import { BaseLineup } from '../types/lineup';
 
 import { SupabaseClient } from '@supabase/supabase-js';
 

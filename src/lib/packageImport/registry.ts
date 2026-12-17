@@ -93,13 +93,3 @@ export const detectAdapter = (raw: unknown): AdapterMatch | null => {
   if (!matches.length) return null;
   return matches[0].score >= ADAPTER_ACCEPT_SCORE ? matches[0] : null;
 };
-
-export const adapterFromMapping = (
-  raw: unknown,
-  mapping: FieldMapping,
-  meta: { id: string; label: string; kind: 'profile' | 'ai' },
-): PointSourceAdapter => ({
-  ...meta,
-  sniff: () => 0,
-  parse: () => applyMapping(raw, mapping),
-});

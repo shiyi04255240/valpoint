@@ -27,19 +27,6 @@ export async function getPendingSubmissions(): Promise<LineupSubmission[]> {
     return data || [];
 }
 
-export async function getAllSubmissions(): Promise<LineupSubmission[]> {
-    const { data, error } = await adminSupabase
-        .from('lineup_submissions')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-    if (error) {
-        console.error('获取投稿列表失败:', error);
-        return [];
-    }
-    return data || [];
-}
-
 const IMAGE_FIELDS = ['stand_img', 'stand2_img', 'aim_img', 'aim2_img', 'land_img'] as const;
 
 async function migrateImagesToOss(

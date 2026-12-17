@@ -35,9 +35,6 @@ export const perfEnd = (name: string, extra?: Record<string, unknown>): number |
   return ms;
 };
 
-/** 取某段最近一次耗时（毫秒），没有返回 null */
-export const perfLast = (name: string): number | null => marks.get(name)?.at ?? null;
-
 /**
  * 读某次请求的响应体字节数（来自 Resource Timing，不需要改请求）。
  * 返回 `{ bytes, transferBytes }`，拿不到时返回 null。

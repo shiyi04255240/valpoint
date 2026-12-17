@@ -51,12 +51,6 @@ const linkedFieldsFromPoint = (point: LineupPoint): Partial<LineupDbPayload> =>
       land_desc: point.landDesc || '',
     };
 
-export async function createPointApi(payload: PointDbPayload, mapNameZhToEn: Record<string, string>): Promise<LineupPoint> {
-  const { data, error } = await supabase.from(TABLE.points).insert(payload).select().single();
-  if (error) throw error;
-  return normalizePoint(data, mapNameZhToEn);
-}
-
 /** 先在本地构造点位对象（id 由前端生成），让界面立刻渲染，写请求交给调用方在后台完成 */
 export function buildLocalPoint(
   payload: PointDbPayload & { id: string },
