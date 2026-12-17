@@ -69,6 +69,24 @@ const transferImage = async (
   return processed;
 };
 
+/** 删除一次上传的 R2 对象（仅用于导入失败时回滚本会话新上传的图片） */
+const remove = async (result: UploadResult): Promise<void> => {
+  let response: Response;
+  try {
+    response = await fetch(UPLOAD_ENDPOINT, {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ key: result.objectKey }),
+    });
+  } catch (error) {
+    throw new Error(`R2_PROXY_NETWORK_ERROR: 无法连接 ${UPLOAD_ENDPOINT}（${(error as Error)?.message || '网络错误'}）`);
+  }
+  if (!response.ok) {
+    const payload = (await response.json().catch(() => ({}))) as { error?: string };
+    throw new Error(`R2_PROXY_DELETE_ERROR: ${response.status} ${payload.error || '删除失败'}`);
+  }
+};
+
 export const r2ProxyDefinition: ImageBedProviderDefinition = {
   provider: 'r2proxy',
   label: 'Cloudflare R2（站点代理·推荐）',
@@ -88,4 +106,5 @@ export const r2ProxyDefinition: ImageBedProviderDefinition = {
   },
   upload,
   transferImage,
+  remove,
 };

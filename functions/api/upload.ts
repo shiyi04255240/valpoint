@@ -128,3 +128,50 @@ export const onRequestPost = async ({ request, env }: PagesContext): Promise<Res
   const base = env.R2_PUBLIC_BASE.replace(/\/+$/, '');
   return json({ url: `${base}/${key}`, key, size: file.size });
 };
+/** 删除对象（导入失败回滚用）：只接受本站页面发起的 DELETE，body 为 {"key":"..."} */
+export const onRequestDelete = async ({ request, env }: PagesContext): Promise<Response> => {
+  const missing = ['R2_ACCOUNT_ID', 'R2_ACCESS_KEY_ID', 'R2_SECRET_ACCESS_KEY', 'R2_BUCKET'].filter(
+    (name) => !env[name as keyof Env],
+  );
+  if (missing.length > 0) {
+    return json({ error: `服务端缺少环境变量：${missing.join(', ')}` }, 500);
+  }
+
+  if (!isSameOrigin(request)) {
+    return json({ error: '来源不允许' }, 403);
+  }
+
+  let body: { key?: string };
+  try {
+    body = (await request.json()) as { key?: string };
+  } catch {
+    return json({ error: '请求体必须是 JSON' }, 400);
+  }
+  const key = typeof body.key === 'string' ? body.key : '';
+  if (!isSafeKey(key)) {
+    return json({ error: 'key 不合法' }, 400);
+  }
+
+  const client = new AwsClient({
+    accessKeyId: env.R2_ACCESS_KEY_ID,
+    secretAccessKey: env.R2_SECRET_ACCESS_KEY,
+    service: 's3',
+    region: 'auto',
+  });
+  const endpoint = `https://${env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com/${env.R2_BUCKET}/${key
+    .split('/')
+    .map(encodeURIComponent)
+    .join('/')}`;
+
+  let response: Response;
+  try {
+    response = await client.fetch(endpoint, { method: 'DELETE' });
+  } catch (error) {
+    return json({ error: `无法连接 R2：${(error as Error)?.message || '网络错误'}` }, 502);
+  }
+  if (!response.ok && response.status !== 404) {
+    const detail = await response.text().catch(() => '');
+    return json({ error: `R2 返回 ${response.status} ${detail.slice(0, 200)}`.trim() }, 502);
+  }
+  return json({ ok: true, key });
+};

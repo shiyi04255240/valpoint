@@ -20,8 +20,9 @@ import SettingsPage from './pages/SettingsPage';
 import LineupReviewPage from './pages/LineupReviewPage';
 import SharedManagePage from './pages/SharedManagePage';
 import AdminLoginPage from './pages/AdminLoginPage';
+import PackageImportPage from './pages/PackageImportPage';
 
-export type AdminPage = 'dashboard' | 'users' | 'logs' | 'upload' | 'review' | 'shared' | 'settings';
+export type AdminPage = 'dashboard' | 'users' | 'logs' | 'upload' | 'review' | 'shared' | 'settings' | 'package-import';
 
 export interface AdminInfo {
     account: string;
@@ -36,7 +37,7 @@ function AdminApp() {
     const [currentPage, setCurrentPage] = useState<AdminPage>(() => {
         try {
             const storedPage = localStorage.getItem('valpoint_admin_page');
-            if (storedPage && ['dashboard', 'users', 'logs', 'upload', 'review', 'shared', 'settings'].includes(storedPage)) {
+            if (storedPage && ['dashboard', 'users', 'logs', 'upload', 'review', 'shared', 'settings', 'package-import'].includes(storedPage)) {
                 return storedPage as AdminPage;
             }
         } catch (e) {
@@ -95,6 +96,8 @@ function AdminApp() {
                 return <SharedManagePage />;
             case 'settings':
                 return <SettingsPage isSuperAdmin={adminInfo?.isSuperAdmin ?? false} />;
+            case 'package-import':
+                return <PackageImportPage />;
             default:
                 return <DashboardPage />;
         }

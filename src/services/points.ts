@@ -203,3 +203,41 @@ export async function applyTransferredImagesApi(lineup: BaseLineup, oldUrls: Ima
     if (Object.keys(patch).length) await updatePointApi(pointId, patch, {});
   }
 }
+
+export type ImportedPointPackage = {
+  stand: PointDbPayload;
+  land: PointDbPayload;
+  link: LineupDbPayload;
+};
+
+/**
+ * 上游点位包导入落库：先插入站位、落点两个点位，再用它们的 id 建一条连线。
+ * 连线本身冗余保存两端坐标与图文（含瞄点图 / 瞄点说明），因此直接整条 insert。
+ * 任何一步失败都会把本次已插入的点位删掉，避免留下半截数据。
+ */
+export async function saveImportedPointPackageApi(
+  pkg: ImportedPointPackage,
+): Promise<{ standId: string; landId: string; lineupId: string }> {
+  const standRes = await supabase.from(TABLE.points).insert(pkg.stand).select('id').single();
+  if (standRes.error) throw standRes.error;
+  const standId = standRes.data.id as string;
+
+  const landRes = await supabase.from(TABLE.points).insert(pkg.land).select('id').single();
+  if (landRes.error) {
+    await supabase.from(TABLE.points).delete().eq('id', standId);
+    throw landRes.error;
+  }
+  const landId = landRes.data.id as string;
+
+  const linkRes = await supabase
+    .from(TABLE.lineups)
+    .insert({ ...pkg.link, stand_id: standId, land_id: landId })
+    .select('id')
+    .single();
+  if (linkRes.error) {
+    await supabase.from(TABLE.points).delete().in('id', [standId, landId]);
+    throw linkRes.error;
+  }
+
+  return { standId, landId, lineupId: linkRes.data.id as string };
+}
