@@ -1,10 +1,10 @@
 {
   "铁臂": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/01_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/01_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/01_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/01_x.png"
+      "Ability1": "/abilities/skills/01_c.png?v=6b7b8c33",
+      "Ability2": "/abilities/skills/01_q.png?v=bfb6aa24",
+      "Grenade": "/abilities/skills/01_e.png?v=84ea9545",
+      "Ultimate": "/abilities/skills/01_x.png?v=5e6cf506"
     },
     "titles": {
       "Ability1": "剧震余波",
@@ -15,10 +15,10 @@
   },
   "Breach": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/01_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/01_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/01_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/01_x.png"
+      "Ability1": "/abilities/skills/01_c.png?v=6b7b8c33",
+      "Ability2": "/abilities/skills/01_q.png?v=bfb6aa24",
+      "Grenade": "/abilities/skills/01_e.png?v=84ea9545",
+      "Ultimate": "/abilities/skills/01_x.png?v=5e6cf506"
     },
     "titles": {
       "Ability1": "剧震余波",
@@ -29,10 +29,10 @@
   },
   "捷风": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/02_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/02_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/02_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/02_x.png"
+      "Ability1": "/abilities/skills/02_c.png?v=3299e12b",
+      "Ability2": "/abilities/skills/02_q.png?v=b94207df",
+      "Grenade": "/abilities/skills/02_e.png?v=9e57a5c8",
+      "Ultimate": "/abilities/skills/02_x.png?v=2627105e"
     },
     "titles": {
       "Ability1": "瞬云",
@@ -43,10 +43,10 @@
   },
   "Jett": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/02_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/02_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/02_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/02_x.png"
+      "Ability1": "/abilities/skills/02_c.png?v=3299e12b",
+      "Ability2": "/abilities/skills/02_q.png?v=b94207df",
+      "Grenade": "/abilities/skills/02_e.png?v=9e57a5c8",
+      "Ultimate": "/abilities/skills/02_x.png?v=2627105e"
     },
     "titles": {
       "Ability1": "瞬云",
@@ -57,10 +57,10 @@
   },
   "雷兹": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/03_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/03_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/03_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/03_x.png"
+      "Ability1": "/abilities/skills/03_c.png?v=5efb302f",
+      "Ability2": "/abilities/skills/03_q.png?v=1df05022",
+      "Grenade": "/abilities/skills/03_e.png?v=61f8f187",
+      "Ultimate": "/abilities/skills/03_x.png?v=e497503d"
     },
     "titles": {
       "Ability1": "花车巡游",
@@ -71,10 +71,10 @@
   },
   "Raze": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/03_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/03_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/03_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/03_x.png"
+      "Ability1": "/abilities/skills/03_c.png?v=5efb302f",
+      "Ability2": "/abilities/skills/03_q.png?v=1df05022",
+      "Grenade": "/abilities/skills/03_e.png?v=61f8f187",
+      "Ultimate": "/abilities/skills/03_x.png?v=e497503d"
     },
     "titles": {
       "Ability1": "花车巡游",
@@ -85,10 +85,10 @@
   },
   "幽影": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/04_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/04_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/04_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/04_x.png"
+      "Ability1": "/abilities/skills/04_c.png?v=85de5b3d",
+      "Ability2": "/abilities/skills/04_q.png?v=df9687bc",
+      "Grenade": "/abilities/skills/04_e.png?v=bdc58b20",
+      "Ultimate": "/abilities/skills/04_x.png?v=0f65b575"
     },
     "titles": {
       "Ability1": "践影",
@@ -99,10 +99,10 @@
   },
   "Omen": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/04_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/04_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/04_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/04_x.png"
+      "Ability1": "/abilities/skills/04_c.png?v=85de5b3d",
+      "Ability2": "/abilities/skills/04_q.png?v=df9687bc",
+      "Grenade": "/abilities/skills/04_e.png?v=bdc58b20",
+      "Ultimate": "/abilities/skills/04_x.png?v=0f65b575"
     },
     "titles": {
       "Ability1": "践影",
@@ -113,10 +113,10 @@
   },
   "炼狱": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/05_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/05_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/05_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/05_x.png"
+      "Ability1": "/abilities/skills/05_c.png?v=d7097d1a",
+      "Ability2": "/abilities/skills/05_q.png?v=1a969fe0",
+      "Grenade": "/abilities/skills/05_e.png?v=29b10dc9",
+      "Ultimate": "/abilities/skills/05_x.png?v=e8fab2a6"
     },
     "titles": {
       "Ability1": "振奋信标",
@@ -127,10 +127,10 @@
   },
   "Brimstone": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/05_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/05_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/05_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/05_x.png"
+      "Ability1": "/abilities/skills/05_c.png?v=d7097d1a",
+      "Ability2": "/abilities/skills/05_q.png?v=1a969fe0",
+      "Grenade": "/abilities/skills/05_e.png?v=29b10dc9",
+      "Ultimate": "/abilities/skills/05_x.png?v=e8fab2a6"
     },
     "titles": {
       "Ability1": "振奋信标",
@@ -141,10 +141,10 @@
   },
   "不死鸟": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/06_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/06_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/06_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/06_x.png"
+      "Ability1": "/abilities/skills/06_c.png?v=8fd526cb",
+      "Ability2": "/abilities/skills/06_q.png?v=cc4244d0",
+      "Grenade": "/abilities/skills/06_e.png?v=8772cc9b",
+      "Ultimate": "/abilities/skills/06_x.png?v=fcb73639"
     },
     "titles": {
       "Ability1": "火冒三丈",
@@ -155,10 +155,10 @@
   },
   "Phoenix": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/06_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/06_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/06_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/06_x.png"
+      "Ability1": "/abilities/skills/06_c.png?v=8fd526cb",
+      "Ability2": "/abilities/skills/06_q.png?v=cc4244d0",
+      "Grenade": "/abilities/skills/06_e.png?v=8772cc9b",
+      "Ultimate": "/abilities/skills/06_x.png?v=fcb73639"
     },
     "titles": {
       "Ability1": "火冒三丈",
@@ -169,10 +169,10 @@
   },
   "贤者": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/07_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/07_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/07_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/07_x.png"
+      "Ability1": "/abilities/skills/07_c.png?v=6592fefe",
+      "Ability2": "/abilities/skills/07_q.png?v=f32df6ff",
+      "Grenade": "/abilities/skills/07_e.png?v=5d9e6ecf",
+      "Ultimate": "/abilities/skills/07_x.png?v=ca84139e"
     },
     "titles": {
       "Ability1": "玉城",
@@ -183,10 +183,10 @@
   },
   "Sage": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/07_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/07_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/07_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/07_x.png"
+      "Ability1": "/abilities/skills/07_c.png?v=6592fefe",
+      "Ability2": "/abilities/skills/07_q.png?v=f32df6ff",
+      "Grenade": "/abilities/skills/07_e.png?v=5d9e6ecf",
+      "Ultimate": "/abilities/skills/07_x.png?v=ca84139e"
     },
     "titles": {
       "Ability1": "玉城",
@@ -197,10 +197,10 @@
   },
   "猎枭": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/08_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/08_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/08_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/08_x.png"
+      "Ability1": "/abilities/skills/08_c.png?v=d6801614",
+      "Ability2": "/abilities/skills/08_q.png?v=445b414c",
+      "Grenade": "/abilities/skills/08_e.png?v=b9206403",
+      "Ultimate": "/abilities/skills/08_x.png?v=c9e06894"
     },
     "titles": {
       "Ability1": "枭型无人机",
@@ -211,10 +211,10 @@
   },
   "Sova": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/08_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/08_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/08_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/08_x.png"
+      "Ability1": "/abilities/skills/08_c.png?v=d6801614",
+      "Ability2": "/abilities/skills/08_q.png?v=445b414c",
+      "Grenade": "/abilities/skills/08_e.png?v=b9206403",
+      "Ultimate": "/abilities/skills/08_x.png?v=c9e06894"
     },
     "titles": {
       "Ability1": "枭型无人机",
@@ -225,10 +225,10 @@
   },
   "蝰蛇": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/09_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/09_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/09_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/09_x.png"
+      "Ability1": "/abilities/skills/09_c.png?v=19e7e6e4",
+      "Ability2": "/abilities/skills/09_q.png?v=63f28736",
+      "Grenade": "/abilities/skills/09_e.png?v=439bec2c",
+      "Ultimate": "/abilities/skills/09_x.png?v=a7dcfe05"
     },
     "titles": {
       "Ability1": "蛇吻",
@@ -239,10 +239,10 @@
   },
   "Viper": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/09_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/09_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/09_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/09_x.png"
+      "Ability1": "/abilities/skills/09_c.png?v=19e7e6e4",
+      "Ability2": "/abilities/skills/09_q.png?v=63f28736",
+      "Grenade": "/abilities/skills/09_e.png?v=439bec2c",
+      "Ultimate": "/abilities/skills/09_x.png?v=a7dcfe05"
     },
     "titles": {
       "Ability1": "蛇吻",
@@ -253,10 +253,10 @@
   },
   "零": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/10_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/10_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/10_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/10_x.png"
+      "Ability1": "/abilities/skills/10_c.png?v=db874d5d",
+      "Ability2": "/abilities/skills/10_q.png?v=d5025099",
+      "Grenade": "/abilities/skills/10_e.png?v=2f41d3c7",
+      "Ultimate": "/abilities/skills/10_x.png?v=989a854b"
     },
     "titles": {
       "Ability1": "震慑绊线",
@@ -267,10 +267,10 @@
   },
   "Cypher": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/10_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/10_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/10_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/10_x.png"
+      "Ability1": "/abilities/skills/10_c.png?v=db874d5d",
+      "Ability2": "/abilities/skills/10_q.png?v=d5025099",
+      "Grenade": "/abilities/skills/10_e.png?v=2f41d3c7",
+      "Ultimate": "/abilities/skills/10_x.png?v=989a854b"
     },
     "titles": {
       "Ability1": "震慑绊线",
@@ -281,10 +281,10 @@
   },
   "芮娜": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/11_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/11_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/11_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/11_x.png"
+      "Ability1": "/abilities/skills/11_c.png?v=442bae6d",
+      "Ability2": "/abilities/skills/11_q.png?v=46f928df",
+      "Grenade": "/abilities/skills/11_e.png?v=59b34da2",
+      "Ultimate": "/abilities/skills/11_x.png?v=a66cbb33"
     },
     "titles": {
       "Ability1": "睥睨",
@@ -295,10 +295,10 @@
   },
   "Reyna": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/11_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/11_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/11_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/11_x.png"
+      "Ability1": "/abilities/skills/11_c.png?v=442bae6d",
+      "Ability2": "/abilities/skills/11_q.png?v=46f928df",
+      "Grenade": "/abilities/skills/11_e.png?v=59b34da2",
+      "Ultimate": "/abilities/skills/11_x.png?v=a66cbb33"
     },
     "titles": {
       "Ability1": "睥睨",
@@ -309,10 +309,10 @@
   },
   "奇乐": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/12_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/12_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/12_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/12_x.png"
+      "Ability1": "/abilities/skills/12_c.png?v=6d0ab924",
+      "Ability2": "/abilities/skills/12_q.png?v=a3895c88",
+      "Grenade": "/abilities/skills/12_e.png?v=d6a41b93",
+      "Ultimate": "/abilities/skills/12_x.png?v=88998684"
     },
     "titles": {
       "Ability1": "纳米蜂群",
@@ -323,10 +323,10 @@
   },
   "Killjoy": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/12_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/12_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/12_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/12_x.png"
+      "Ability1": "/abilities/skills/12_c.png?v=6d0ab924",
+      "Ability2": "/abilities/skills/12_q.png?v=a3895c88",
+      "Grenade": "/abilities/skills/12_e.png?v=d6a41b93",
+      "Ultimate": "/abilities/skills/12_x.png?v=88998684"
     },
     "titles": {
       "Ability1": "纳米蜂群",
@@ -337,10 +337,10 @@
   },
   "斯凯": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/13_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/13_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/13_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/13_x.png"
+      "Ability1": "/abilities/skills/13_c.png?v=cee4917c",
+      "Ability2": "/abilities/skills/13_q.png?v=bded9dc0",
+      "Grenade": "/abilities/skills/13_e.png?v=5f4d982b",
+      "Ultimate": "/abilities/skills/13_x.png?v=d94b3c10"
     },
     "titles": {
       "Ability1": "愈生之息",
@@ -351,10 +351,10 @@
   },
   "Skye": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/13_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/13_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/13_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/13_x.png"
+      "Ability1": "/abilities/skills/13_c.png?v=cee4917c",
+      "Ability2": "/abilities/skills/13_q.png?v=bded9dc0",
+      "Grenade": "/abilities/skills/13_e.png?v=5f4d982b",
+      "Ultimate": "/abilities/skills/13_x.png?v=d94b3c10"
     },
     "titles": {
       "Ability1": "愈生之息",
@@ -365,10 +365,10 @@
   },
   "夜露": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/14_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/14_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/14_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/14_x.png"
+      "Ability1": "/abilities/skills/14_c.png?v=b692ba56",
+      "Ability2": "/abilities/skills/14_q.png?v=19ab7c2b",
+      "Grenade": "/abilities/skills/14_e.png?v=c02e027a",
+      "Ultimate": "/abilities/skills/14_x.png?v=d588473b"
     },
     "titles": {
       "Ability1": "出其不意",
@@ -379,10 +379,10 @@
   },
   "Yoru": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/14_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/14_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/14_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/14_x.png"
+      "Ability1": "/abilities/skills/14_c.png?v=b692ba56",
+      "Ability2": "/abilities/skills/14_q.png?v=19ab7c2b",
+      "Grenade": "/abilities/skills/14_e.png?v=c02e027a",
+      "Ultimate": "/abilities/skills/14_x.png?v=d588473b"
     },
     "titles": {
       "Ability1": "出其不意",
@@ -393,10 +393,10 @@
   },
   "星礈": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/15_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/15_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/15_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/15_x.png"
+      "Ability1": "/abilities/skills/15_c.png?v=faaf6fce",
+      "Ability2": "/abilities/skills/15_q.png?v=bc0516f1",
+      "Grenade": "/abilities/skills/15_e.png?v=8d16ed0c",
+      "Ultimate": "/abilities/skills/15_x.png?v=a3c5210b"
     },
     "titles": {
       "Ability1": "重力之阱",
@@ -407,10 +407,10 @@
   },
   "Astra": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/15_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/15_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/15_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/15_x.png"
+      "Ability1": "/abilities/skills/15_c.png?v=faaf6fce",
+      "Ability2": "/abilities/skills/15_q.png?v=bc0516f1",
+      "Grenade": "/abilities/skills/15_e.png?v=8d16ed0c",
+      "Ultimate": "/abilities/skills/15_x.png?v=a3c5210b"
     },
     "titles": {
       "Ability1": "重力之阱",
@@ -421,10 +421,10 @@
   },
   "K/O": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/16_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/16_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/16_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/16_x.png"
+      "Ability1": "/abilities/skills/16_c.png?v=ee22be33",
+      "Ability2": "/abilities/skills/16_q.png?v=0dd22f87",
+      "Grenade": "/abilities/skills/16_e.png?v=3b0c84fa",
+      "Ultimate": "/abilities/skills/16_x.png?v=861945ea"
     },
     "titles": {
       "Ability1": "碎片溢出",
@@ -435,10 +435,10 @@
   },
   "KAY/O": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/16_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/16_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/16_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/16_x.png"
+      "Ability1": "/abilities/skills/16_c.png?v=ee22be33",
+      "Ability2": "/abilities/skills/16_q.png?v=0dd22f87",
+      "Grenade": "/abilities/skills/16_e.png?v=3b0c84fa",
+      "Ultimate": "/abilities/skills/16_x.png?v=861945ea"
     },
     "titles": {
       "Ability1": "碎片溢出",
@@ -449,10 +449,10 @@
   },
   "尚勃勒": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/17_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/17_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/17_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/17_x.png"
+      "Ability1": "/abilities/skills/17_c.png?v=3226159a",
+      "Ability2": "/abilities/skills/17_q.png?v=ff8193e9",
+      "Grenade": "/abilities/skills/17_e.png?v=4d896fa5",
+      "Ultimate": "/abilities/skills/17_x.png?v=de71aee5"
     },
     "titles": {
       "Ability1": "贵宾限行",
@@ -463,10 +463,10 @@
   },
   "Chamber": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/17_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/17_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/17_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/17_x.png"
+      "Ability1": "/abilities/skills/17_c.png?v=3226159a",
+      "Ability2": "/abilities/skills/17_q.png?v=ff8193e9",
+      "Grenade": "/abilities/skills/17_e.png?v=4d896fa5",
+      "Ultimate": "/abilities/skills/17_x.png?v=de71aee5"
     },
     "titles": {
       "Ability1": "贵宾限行",
@@ -477,10 +477,10 @@
   },
   "霓虹": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/18_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/18_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/18_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/18_x.png"
+      "Ability1": "/abilities/skills/18_c.png?v=cd248b07",
+      "Ability2": "/abilities/skills/18_q.png?v=2358ae91",
+      "Grenade": "/abilities/skills/18_e.png?v=f17cdf2c",
+      "Ultimate": "/abilities/skills/18_x.png?v=987e8691"
     },
     "titles": {
       "Ability1": "高速通道",
@@ -491,10 +491,10 @@
   },
   "Neon": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/18_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/18_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/18_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/18_x.png"
+      "Ability1": "/abilities/skills/18_c.png?v=cd248b07",
+      "Ability2": "/abilities/skills/18_q.png?v=2358ae91",
+      "Grenade": "/abilities/skills/18_e.png?v=f17cdf2c",
+      "Ultimate": "/abilities/skills/18_x.png?v=987e8691"
     },
     "titles": {
       "Ability1": "高速通道",
@@ -505,10 +505,10 @@
   },
   "黑梦": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/19_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/19_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/19_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/19_x.png"
+      "Ability1": "/abilities/skills/19_c.png?v=e25e450b",
+      "Ability2": "/abilities/skills/19_q.png?v=2489a550",
+      "Grenade": "/abilities/skills/19_e.png?v=d09fe6eb",
+      "Ultimate": "/abilities/skills/19_x.png?v=03d79d5d"
     },
     "titles": {
       "Ability1": "黯兽",
@@ -519,10 +519,10 @@
   },
   "Fade": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/19_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/19_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/19_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/19_x.png"
+      "Ability1": "/abilities/skills/19_c.png?v=e25e450b",
+      "Ability2": "/abilities/skills/19_q.png?v=2489a550",
+      "Grenade": "/abilities/skills/19_e.png?v=d09fe6eb",
+      "Ultimate": "/abilities/skills/19_x.png?v=03d79d5d"
     },
     "titles": {
       "Ability1": "黯兽",
@@ -533,10 +533,10 @@
   },
   "海神": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/20_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/20_e.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/20_q.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/20_x.png"
+      "Ability1": "/abilities/skills/20_c.png?v=58b5fc25",
+      "Ability2": "/abilities/skills/20_e.png?v=fbff8f08",
+      "Grenade": "/abilities/skills/20_q.png?v=ca80c27d",
+      "Ultimate": "/abilities/skills/20_x.png?v=14119c2b"
     },
     "titles": {
       "Ability1": "乱涌",
@@ -547,10 +547,10 @@
   },
   "Harbor": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/20_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/20_e.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/20_q.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/20_x.png"
+      "Ability1": "/abilities/skills/20_c.png?v=58b5fc25",
+      "Ability2": "/abilities/skills/20_e.png?v=fbff8f08",
+      "Grenade": "/abilities/skills/20_q.png?v=ca80c27d",
+      "Ultimate": "/abilities/skills/20_x.png?v=14119c2b"
     },
     "titles": {
       "Ability1": "乱涌",
@@ -561,10 +561,10 @@
   },
   "盖可": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/21_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/21_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/21_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/21_x.png"
+      "Ability1": "/abilities/skills/21_c.png?v=1f688a67",
+      "Ability2": "/abilities/skills/21_q.png?v=ee99ab80",
+      "Grenade": "/abilities/skills/21_e.png?v=31c14178",
+      "Ultimate": "/abilities/skills/21_x.png?v=9d578690"
     },
     "titles": {
       "Ability1": "嗨爆全场",
@@ -575,10 +575,10 @@
   },
   "Gekko": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/21_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/21_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/21_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/21_x.png"
+      "Ability1": "/abilities/skills/21_c.png?v=1f688a67",
+      "Ability2": "/abilities/skills/21_q.png?v=ee99ab80",
+      "Grenade": "/abilities/skills/21_e.png?v=31c14178",
+      "Ultimate": "/abilities/skills/21_x.png?v=9d578690"
     },
     "titles": {
       "Ability1": "嗨爆全场",
@@ -589,10 +589,10 @@
   },
   "钢锁": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/22_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/22_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/22_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/22_x.png"
+      "Ability1": "/abilities/skills/22_c.png?v=78afefec",
+      "Ability2": "/abilities/skills/22_q.png?v=2a6432b7",
+      "Grenade": "/abilities/skills/22_e.png?v=9b732ef5",
+      "Ultimate": "/abilities/skills/22_x.png?v=43acd011"
     },
     "titles": {
       "Ability1": "阻域屏障",
@@ -603,10 +603,10 @@
   },
   "Deadlock": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/22_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/22_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/22_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/22_x.png"
+      "Ability1": "/abilities/skills/22_c.png?v=78afefec",
+      "Ability2": "/abilities/skills/22_q.png?v=2a6432b7",
+      "Grenade": "/abilities/skills/22_e.png?v=9b732ef5",
+      "Ultimate": "/abilities/skills/22_x.png?v=43acd011"
     },
     "titles": {
       "Ability1": "阻域屏障",
@@ -617,10 +617,10 @@
   },
   "壹决": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/23_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/23_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/23_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/23_x.png"
+      "Ability1": "/abilities/skills/23_c.png?v=17ffcddd",
+      "Ability2": "/abilities/skills/23_q.png?v=6da809e3",
+      "Grenade": "/abilities/skills/23_e.png?v=976e6637",
+      "Ultimate": "/abilities/skills/23_x.png?v=75874309"
     },
     "titles": {
       "Ability1": "绝对屏障",
@@ -631,10 +631,10 @@
   },
   "Iso": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/23_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/23_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/23_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/23_x.png"
+      "Ability1": "/abilities/skills/23_c.png?v=17ffcddd",
+      "Ability2": "/abilities/skills/23_q.png?v=6da809e3",
+      "Grenade": "/abilities/skills/23_e.png?v=976e6637",
+      "Ultimate": "/abilities/skills/23_x.png?v=75874309"
     },
     "titles": {
       "Ability1": "绝对屏障",
@@ -645,10 +645,10 @@
   },
   "暮蝶": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/24_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/24_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/24_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/24_x.png"
+      "Ability1": "/abilities/skills/24_c.png?v=c7b674c4",
+      "Ability2": "/abilities/skills/24_q.png?v=aa559753",
+      "Grenade": "/abilities/skills/24_e.png?v=53fa3287",
+      "Ultimate": "/abilities/skills/24_x.png?v=5a6b5df2"
     },
     "titles": {
       "Ability1": "虹吸",
@@ -659,10 +659,10 @@
   },
   "Clove": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/24_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/24_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/24_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/24_x.png"
+      "Ability1": "/abilities/skills/24_c.png?v=c7b674c4",
+      "Ability2": "/abilities/skills/24_q.png?v=aa559753",
+      "Grenade": "/abilities/skills/24_e.png?v=53fa3287",
+      "Ultimate": "/abilities/skills/24_x.png?v=5a6b5df2"
     },
     "titles": {
       "Ability1": "虹吸",
@@ -673,10 +673,10 @@
   },
   "维斯": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/25_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/25_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/25_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/25_x.png"
+      "Ability1": "/abilities/skills/25_c.png?v=f734417a",
+      "Ability2": "/abilities/skills/25_q.png?v=784df336",
+      "Grenade": "/abilities/skills/25_e.png?v=121ae5c8",
+      "Ultimate": "/abilities/skills/25_x.png?v=38d43e47"
     },
     "titles": {
       "Ability1": "剃刀藤蔓",
@@ -687,10 +687,10 @@
   },
   "Vyse": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/25_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/25_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/25_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/25_x.png"
+      "Ability1": "/abilities/skills/25_c.png?v=f734417a",
+      "Ability2": "/abilities/skills/25_q.png?v=784df336",
+      "Grenade": "/abilities/skills/25_e.png?v=121ae5c8",
+      "Ultimate": "/abilities/skills/25_x.png?v=38d43e47"
     },
     "titles": {
       "Ability1": "剃刀藤蔓",
@@ -701,10 +701,10 @@
   },
   "钛狐": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/26_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/26_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/26_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/26_x.png"
+      "Ability1": "/abilities/skills/26_c.png?v=9336ec25",
+      "Ability2": "/abilities/skills/26_q.png?v=0e32781d",
+      "Grenade": "/abilities/skills/26_e.png?v=81b6f444",
+      "Ultimate": "/abilities/skills/26_x.png?v=3f340ed3"
     },
     "titles": {
       "Ability1": "潜袭爬虫",
@@ -715,10 +715,10 @@
   },
   "Tejo": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/26_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/26_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/26_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/26_x.png"
+      "Ability1": "/abilities/skills/26_c.png?v=9336ec25",
+      "Ability2": "/abilities/skills/26_q.png?v=0e32781d",
+      "Grenade": "/abilities/skills/26_e.png?v=81b6f444",
+      "Ultimate": "/abilities/skills/26_x.png?v=3f340ed3"
     },
     "titles": {
       "Ability1": "潜袭爬虫",
@@ -729,10 +729,10 @@
   },
   "幻棱": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/27_q.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/27_e.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/27_c.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/27_x.png"
+      "Ability1": "/abilities/skills/27_q.png?v=0499f5f6",
+      "Ability2": "/abilities/skills/27_e.png?v=3b677d4c",
+      "Grenade": "/abilities/skills/27_c.png?v=9396b371",
+      "Ultimate": "/abilities/skills/27_x.png?v=cfc593ff"
     },
     "titles": {
       "Ability1": "光棱闪爆",
@@ -743,10 +743,10 @@
   },
   "Waylay": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/27_q.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/27_e.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/27_c.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/27_x.png"
+      "Ability1": "/abilities/skills/27_q.png?v=0499f5f6",
+      "Ability2": "/abilities/skills/27_e.png?v=3b677d4c",
+      "Grenade": "/abilities/skills/27_c.png?v=9396b371",
+      "Ultimate": "/abilities/skills/27_x.png?v=cfc593ff"
     },
     "titles": {
       "Ability1": "光棱闪爆",
@@ -757,10 +757,10 @@
   },
   "禁灭": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/28_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/28_e.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/28_q.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/28_x.png"
+      "Ability1": "/abilities/skills/28_c.png?v=2009827f",
+      "Ability2": "/abilities/skills/28_e.png?v=be85a7b1",
+      "Grenade": "/abilities/skills/28_q.png?v=739232a0",
+      "Ultimate": "/abilities/skills/28_x.png?v=39b31576"
     },
     "titles": {
       "Ability1": "涡流折跃",
@@ -771,10 +771,10 @@
   },
   "Veto": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/28_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/28_e.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/28_q.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/28_x.png"
+      "Ability1": "/abilities/skills/28_c.png?v=2009827f",
+      "Ability2": "/abilities/skills/28_e.png?v=be85a7b1",
+      "Grenade": "/abilities/skills/28_q.png?v=739232a0",
+      "Ultimate": "/abilities/skills/28_x.png?v=39b31576"
     },
     "titles": {
       "Ability1": "涡流折跃",
@@ -785,10 +785,10 @@
   },
   "迷核": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/29_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/29_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/29_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/29_x.png"
+      "Ability1": "/abilities/skills/29_c.png?v=2a0acbbf",
+      "Ability2": "/abilities/skills/29_q.png?v=5bd74e1f",
+      "Grenade": "/abilities/skills/29_e.png?v=cc552e18",
+      "Ultimate": "/abilities/skills/29_x.png?v=3c0ed3ab"
     },
     "titles": {
       "Ability1": "电音脉冲",
@@ -799,10 +799,10 @@
   },
   "Miks": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/29_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/29_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/29_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/29_x.png"
+      "Ability1": "/abilities/skills/29_c.png?v=2a0acbbf",
+      "Ability2": "/abilities/skills/29_q.png?v=5bd74e1f",
+      "Grenade": "/abilities/skills/29_e.png?v=cc552e18",
+      "Ultimate": "/abilities/skills/29_x.png?v=3c0ed3ab"
     },
     "titles": {
       "Ability1": "电音脉冲",
@@ -813,10 +813,10 @@
   },
   "遐思": {
     "iconUrl": {
-      "Ability1": "https://game.gtimg.cn/images/val/agamezlk/agentskill/30_c.png",
-      "Ability2": "https://game.gtimg.cn/images/val/agamezlk/agentskill/30_q.png",
-      "Grenade": "https://game.gtimg.cn/images/val/agamezlk/agentskill/30_e.png",
-      "Ultimate": "https://game.gtimg.cn/images/val/agamezlk/agentskill/30_x.png"
+      "Ability1": "/abilities/skills/30_c.png?v=47f147fa",
+      "Ability2": "/abilities/skills/30_q.png?v=a2b8f94c",
+      "Grenade": "/abilities/skills/30_e.png?v=9e2aa107",
+      "Ultimate": "/abilities/skills/30_x.png?v=1f87293d"
     },
     "titles": {
       "Ability1": "身随念动",

@@ -14,7 +14,10 @@
     "docs:preview": "vitepress preview docs",
     "release": "node scripts/auto_tag.js",
     "release:preview": "node scripts/auto_tag.js --preview",
-    "build:esa": "npm run build && node scripts/generate-env-config.js"
+    "build:esa": "npm run build && node scripts/generate-env-config.js",
+    "assets:inventory": "node scripts/assets/manage.mjs inventory --write",
+    "assets:sync-icons": "node scripts/assets/manage.mjs sync-icons",
+    "assets:verify": "node scripts/assets/manage.mjs verify"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.47.2",

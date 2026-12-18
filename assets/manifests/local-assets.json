@@ -1,0 +1,2990 @@
+{
+  "schemaVersion": 1,
+  "libraryVersion": "30051effca15",
+  "generator": "scripts/assets/manage.mjs",
+  "reference": {
+    "repo": "https://github.com/xiongaox/ValPoint",
+    "checked": "main 树与当前仓库逐项比对：地图 SVG、30 个英雄头像和 122 个旧技能图标字节一致；封面是本仓库按 800x450 WebP 重编码的版本"
+  },
+  "visualSpec": {
+    "pageBackground": "#0f1923",
+    "markerBackground": "#1f2326",
+    "popupBackground": "#1f2326",
+    "accent": "#ff4655",
+    "mapSvg": {
+      "viewBox": "0 0 1100 1000",
+      "format": "svg",
+      "background": "transparent"
+    },
+    "mapCover": {
+      "width": 800,
+      "height": 450,
+      "format": "webp",
+      "background": "opaque"
+    },
+    "agentAvatar": {
+      "width": 256,
+      "height": 256,
+      "format": "png",
+      "alpha": true,
+      "note": "透明底方形头像；页面圆角和深灰底由 UI 添加，不烘焙进图片"
+    },
+    "skillIcon": {
+      "format": "png",
+      "alpha": true,
+      "note": "透明底浅灰/白色技能字形；源尺寸不统一，未人工复核前不强行重采样"
+    }
+  },
+  "sources": [
+    {
+      "id": "xiongaox-valpoint",
+      "url": "https://github.com/xiongaox/ValPoint",
+      "role": "当前视觉基准参考；地图 SVG、头像和旧技能文件与其 main 字节一致（本仓库另有通用头像/技能文件）",
+      "license": "仓库元数据为 MIT；素材本身的再分发授权未确认"
+    },
+    {
+      "id": "official-public-content-catalog",
+      "url": "https://valorant.dyn.riotcdn.net/x/content-catalog/PublicContentCatalog-release-08.09.zip",
+      "role": "官方发布渠道候选；包内为 PNG/JSON，需清洗后才能作为本库素材",
+      "license": "官方文档写明 public content free to use；素材适用范围以官方条款为准"
+    },
+    {
+      "id": "official-val-content-v1",
+      "url": "https://developer.riotgames.com/apis#val-content-v1",
+      "role": "官方 API 候选；匿名请求返回 401，需要 API key，字段覆盖未确认",
+      "license": "受 Riot API 条款约束；未确认再分发权限"
+    },
+    {
+      "id": "valorant-api",
+      "url": "https://valorant-api.com/",
+      "role": "第三方公开 API 候选；已确认有 30 个角色头像和技能图标字段；地图字段不含战术 SVG",
+      "license": "第三方非官方项目，许可与素材再分发权限未确认"
+    },
+    {
+      "id": "valorant-dragon",
+      "url": "https://github.com/noxelisdev/Valorant_DDragon",
+      "role": "第三方镜像候选；含 Characters/Maps/Abilities PNG；体积大、原始文件链接不稳定",
+      "license": "仓库未声明 license；素材权利未确认"
+    },
+    {
+      "id": "valorant-gs",
+      "url": "https://valorant.gs/",
+      "role": "社区地图标注候选；有 27 张地图 minimap 与 callouts 数据，供版式/标注研究",
+      "license": "站点条款声明素材版权归 Riot、仅作 reference；要求署名且不要批量再发布"
+    }
+  ],
+  "assets": {
+    "mapSvgs": [
+      {
+        "path": "public/maps/attack/attack-abyss.svg",
+        "bytes": 18198,
+        "sha256": "14398313391f62e3ea521e00ae57d69e2e104b21f243fe6a906a57ec32d4b102",
+        "id": "attack-abyss",
+        "url": "/maps/attack/attack-abyss.svg",
+        "side": "attack"
+      },
+      {
+        "path": "public/maps/attack/attack-ascent.svg",
+        "bytes": 15745,
+        "sha256": "366a884ff8a8723972e817cec38347d7bb057169358240f84f794bc938533119",
+        "id": "attack-ascent",
+        "url": "/maps/attack/attack-ascent.svg",
+        "side": "attack"
+      },
+      {
+        "path": "public/maps/attack/attack-bind.svg",
+        "bytes": 19891,
+        "sha256": "6a8a06daeeb07ca16d158b3ceee06be323b755760f191b26f071322639473773",
+        "id": "attack-bind",
+        "url": "/maps/attack/attack-bind.svg",
+        "side": "attack"
+      },
+      {
+        "path": "public/maps/attack/attack-breeze.svg",
+        "bytes": 18157,
+        "sha256": "d7dbd13982dd8d09c080944bce9e9afa7943258d228fec627ea250bd63881bd3",
+        "id": "attack-breeze",
+        "url": "/maps/attack/attack-breeze.svg",
+        "side": "attack"
+      },
+      {
+        "path": "public/maps/attack/attack-corrode.svg",
+        "bytes": 13994,
+        "sha256": "cbe8725c4f26f2264fce078c26969ac77c9160657666d72fc217f657e4e1b5e0",
+        "id": "attack-corrode",
+        "url": "/maps/attack/attack-corrode.svg",
+        "side": "attack"
+      },
+      {
+        "path": "public/maps/attack/attack-fracture.svg",
+        "bytes": 17376,
+        "sha256": "734833b530033edf50412119285cc6610151e1e9062d2fc07996bc22780b0a91",
+        "id": "attack-fracture",
+        "url": "/maps/attack/attack-fracture.svg",
+        "side": "attack"
+      },
+      {
+        "path": "public/maps/attack/attack-haven.svg",
+        "bytes": 16828,
+        "sha256": "02598a06d9f31c7539211078207ba09f53c4a479d484d138069ee3258510a463",
+        "id": "attack-haven",
+        "url": "/maps/attack/attack-haven.svg",
+        "side": "attack"
+      },
+      {
+        "path": "public/maps/attack/attack-icebox.svg",
+        "bytes": 22234,
+        "sha256": "edbb36f917a19ea8792918a70b7986208b3c4e0a49f3c3f230805fc0a7f2305d",
+        "id": "attack-icebox",
+        "url": "/maps/attack/attack-icebox.svg",
+        "side": "attack"
+      },
+      {
+        "path": "public/maps/attack/attack-lotus.svg",
+        "bytes": 104636,
+        "sha256": "3749f894f4f0fe8ae3a84afa463718cdd5ca7ceb098d693b1d8cff54d3beed93",
+        "id": "attack-lotus",
+        "url": "/maps/attack/attack-lotus.svg",
+        "side": "attack"
+      },
+      {
+        "path": "public/maps/attack/attack-pearl.svg",
+        "bytes": 16020,
+        "sha256": "43761e57bee57f3145bb5bc76a7e3bb4b01936d330c5e52219904018c2100857",
+        "id": "attack-pearl",
+        "url": "/maps/attack/attack-pearl.svg",
+        "side": "attack"
+      },
+      {
+        "path": "public/maps/attack/attack-split.svg",
+        "bytes": 16186,
+        "sha256": "ae235ce6bb1ea5a0488f015a7aa7627381c13bce6836b22b0b96d18ac781fd96",
+        "id": "attack-split",
+        "url": "/maps/attack/attack-split.svg",
+        "side": "attack"
+      },
+      {
+        "path": "public/maps/attack/attack-summit.svg",
+        "bytes": 14178,
+        "sha256": "b5485fca0ce525e3e1d82fb269533cb6b24c3371cf12e5af9f8e46104ed56cb0",
+        "id": "attack-summit",
+        "url": "/maps/attack/attack-summit.svg",
+        "side": "attack"
+      },
+      {
+        "path": "public/maps/attack/attack-sunset.svg",
+        "bytes": 13933,
+        "sha256": "fba3c77d3c5c5367ae5d097f294c06eadbb2e37722df19021681f4163a2235da",
+        "id": "attack-sunset",
+        "url": "/maps/attack/attack-sunset.svg",
+        "side": "attack"
+      },
+      {
+        "path": "public/maps/defense/defense-abyss.svg",
+        "bytes": 18267,
+        "sha256": "3a555f66e8188f92c2d5311dc6a5ac4a376c341d5d8652ab14a2c1d444497a0e",
+        "id": "defense-abyss",
+        "url": "/maps/defense/defense-abyss.svg",
+        "side": "defense"
+      },
+      {
+        "path": "public/maps/defense/defense-ascent.svg",
+        "bytes": 15734,
+        "sha256": "1b52631652795693a680aba0f0c34472132f0ebca50ca2d6c286da4cbb5ce8cd",
+        "id": "defense-ascent",
+        "url": "/maps/defense/defense-ascent.svg",
+        "side": "defense"
+      },
+      {
+        "path": "public/maps/defense/defense-bind.svg",
+        "bytes": 19938,
+        "sha256": "148a526142c4d6ccfee474d2b56e940905c9deca0b95a9ba08cf0b79f13f9f1d",
+        "id": "defense-bind",
+        "url": "/maps/defense/defense-bind.svg",
+        "side": "defense"
+      },
+      {
+        "path": "public/maps/defense/defense-breeze.svg",
+        "bytes": 18149,
+        "sha256": "fff185139a98c7052f2e9083e595480ffa89846c3b995e6760fc404ddae5747c",
+        "id": "defense-breeze",
+        "url": "/maps/defense/defense-breeze.svg",
+        "side": "defense"
+      },
+      {
+        "path": "public/maps/defense/defense-corrode.svg",
+        "bytes": 14209,
+        "sha256": "5101812b4fe8f7f0d6226228d95aa6b81d227e07651cffe9c81088931e01817b",
+        "id": "defense-corrode",
+        "url": "/maps/defense/defense-corrode.svg",
+        "side": "defense"
+      },
+      {
+        "path": "public/maps/defense/defense-fracture.svg",
+        "bytes": 17322,
+        "sha256": "580ab326466eb3e4790c5576edf2d0c91a8327b5c5464dd68bec80727b703254",
+        "id": "defense-fracture",
+        "url": "/maps/defense/defense-fracture.svg",
+        "side": "defense"
+      },
+      {
+        "path": "public/maps/defense/defense-haven.svg",
+        "bytes": 16831,
+        "sha256": "d3ccc4d6aff79644aceff788294f7d8e2230e0bcd2bc53c70960790ab6b5ffd8",
+        "id": "defense-haven",
+        "url": "/maps/defense/defense-haven.svg",
+        "side": "defense"
+      },
+      {
+        "path": "public/maps/defense/defense-icebox.svg",
+        "bytes": 22214,
+        "sha256": "f77c9c36384cfc5d0bdb8600b5efdf54a2b2ffc70b09f994157a24ceaa0c60a0",
+        "id": "defense-icebox",
+        "url": "/maps/defense/defense-icebox.svg",
+        "side": "defense"
+      },
+      {
+        "path": "public/maps/defense/defense-lotus.svg",
+        "bytes": 104548,
+        "sha256": "81355e72add53d55499067f17ca74450e6f93a62daca3e737baeb9966c2d4509",
+        "id": "defense-lotus",
+        "url": "/maps/defense/defense-lotus.svg",
+        "side": "defense"
+      },
+      {
+        "path": "public/maps/defense/defense-pearl.svg",
+        "bytes": 16011,
+        "sha256": "b04a1c35a2f4744b48574533d4e3ab91a4086318df4655e28a1e289801f30a94",
+        "id": "defense-pearl",
+        "url": "/maps/defense/defense-pearl.svg",
+        "side": "defense"
+      },
+      {
+        "path": "public/maps/defense/defense-split.svg",
+        "bytes": 16216,
+        "sha256": "2b383f44fc3435771a5c37aea990acc589190d2a5223a167575147150dc5aa29",
+        "id": "defense-split",
+        "url": "/maps/defense/defense-split.svg",
+        "side": "defense"
+      },
+      {
+        "path": "public/maps/defense/defense-summit.svg",
+        "bytes": 14235,
+        "sha256": "f71139b86c333d5d35332561d4ec2950c989b169063ad4fcb8807c2282641384",
+        "id": "defense-summit",
+        "url": "/maps/defense/defense-summit.svg",
+        "side": "defense"
+      },
+      {
+        "path": "public/maps/defense/defense-sunset.svg",
+        "bytes": 13877,
+        "sha256": "b3c9aa48bd6d6b96cf08792d7091fbbe544877f1061539cff25eede1294cc771",
+        "id": "defense-sunset",
+        "url": "/maps/defense/defense-sunset.svg",
+        "side": "defense"
+      }
+    ],
+    "mapCovers": [
+      {
+        "path": "public/maps/covers/亚海悬城.webp",
+        "bytes": 29702,
+        "sha256": "16ea9bc62896570f75e746e32e316724bbe2aaf4f56faebb34777cbc14001d78",
+        "id": "亚海悬城",
+        "url": "/maps/covers/亚海悬城.webp"
+      },
+      {
+        "path": "public/maps/covers/天枢云阙.webp",
+        "bytes": 25996,
+        "sha256": "93689cf08f73109529714b830a2db0af301fb3d5493a9e5c64c2cb5d474b3769",
+        "id": "天枢云阙",
+        "url": "/maps/covers/天枢云阙.webp"
+      },
+      {
+        "path": "public/maps/covers/幽邃地窟.webp",
+        "bytes": 22428,
+        "sha256": "1065fb6aa3bbb9c39e61515c458cc984a27a739ac372df8ecf528ac973f6d6b9",
+        "id": "幽邃地窟",
+        "url": "/maps/covers/幽邃地窟.webp"
+      },
+      {
+        "path": "public/maps/covers/微风岛屿.webp",
+        "bytes": 30800,
+        "sha256": "feaf116383230f4a04b90e22136228d3b37c338788de2adecd6b6727cef2436f",
+        "id": "微风岛屿",
+        "url": "/maps/covers/微风岛屿.webp"
+      },
+      {
+        "path": "public/maps/covers/日落之城.webp",
+        "bytes": 42994,
+        "sha256": "3cb58f7d94f69988d03c95dde0d3e41ae050c06fa9c6bfc801aa8c29fdd85c73",
+        "id": "日落之城",
+        "url": "/maps/covers/日落之城.webp"
+      },
+      {
+        "path": "public/maps/covers/森寒冬港.webp",
+        "bytes": 32522,
+        "sha256": "e0923ebcc686194eaaa92f3cc90bd71b5ef4defb593965a1d92bc5dd9da34e8a",
+        "id": "森寒冬港",
+        "url": "/maps/covers/森寒冬港.webp"
+      },
+      {
+        "path": "public/maps/covers/深海明珠.webp",
+        "bytes": 31142,
+        "sha256": "e2a159b2a0d9ef04c001128f2a928a2c16660fe5b77ef573fdb59592e9587923",
+        "id": "深海明珠",
+        "url": "/maps/covers/深海明珠.webp"
+      },
+      {
+        "path": "public/maps/covers/源工重镇.webp",
+        "bytes": 25776,
+        "sha256": "f43abe08ae91e3b58b641a5e15e26f0e7d37cfff43b7767eaa6a0f6977c49075",
+        "id": "源工重镇",
+        "url": "/maps/covers/源工重镇.webp"
+      },
+      {
+        "path": "public/maps/covers/盐海矿镇.webp",
+        "bytes": 28110,
+        "sha256": "2b856f00b7e5cbbe16560f3bac79b771dfdbe5987b6c9d46851c0e5eaea81bbd",
+        "id": "盐海矿镇",
+        "url": "/maps/covers/盐海矿镇.webp"
+      },
+      {
+        "path": "public/maps/covers/莲华古城.webp",
+        "bytes": 35306,
+        "sha256": "3a22e4f23f0c69a1547406f7f28ce33c6fb11d4bb81fe9c3746cd4cc81c7a371",
+        "id": "莲华古城",
+        "url": "/maps/covers/莲华古城.webp"
+      },
+      {
+        "path": "public/maps/covers/裂变峡谷.webp",
+        "bytes": 23800,
+        "sha256": "a401b0a4f0d9b7390b78551bca6ac75ffde083538e1f38b3d1edca6d383e491c",
+        "id": "裂变峡谷",
+        "url": "/maps/covers/裂变峡谷.webp"
+      },
+      {
+        "path": "public/maps/covers/隐世修所.webp",
+        "bytes": 41526,
+        "sha256": "4149c6a46302080563aaa6f31e03c920644cde2c92b6472e739e808b0002ba2c",
+        "id": "隐世修所",
+        "url": "/maps/covers/隐世修所.webp"
+      },
+      {
+        "path": "public/maps/covers/霓虹町.webp",
+        "bytes": 31976,
+        "sha256": "23cfe4e6473997e83daa5722eb68676bdaf6c469050e7b8fe4cf5ca0ae742783",
+        "id": "霓虹町",
+        "url": "/maps/covers/霓虹町.webp"
+      }
+    ],
+    "agentAvatars": [
+      {
+        "path": "public/agents/KO.png",
+        "bytes": 54339,
+        "sha256": "ce97d12169c8091a7d4b7ca8d7299e91bc06f2a1009c1ebf80edd65d868dc225",
+        "id": "KO",
+        "url": "/agents/KO.png",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "path": "public/agents/universal.png",
+        "bytes": 13231,
+        "sha256": "ee447d35f1311caeccd6c659c8fbedecd078f8c98c77b533f917c8d46c0c56f0",
+        "id": "universal",
+        "url": "/agents/universal.png",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "path": "public/agents/不死鸟.png",
+        "bytes": 50539,
+        "sha256": "38838d6ae84c4172ef41096a63aea04f3ac646bd6752f2d373931923a99a5263",
+        "id": "不死鸟",
+        "url": "/agents/不死鸟.png",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "path": "public/agents/壹决.png",
+        "bytes": 45995,
+        "sha256": "1ba9520cab24ca51240c3d2ac3518055f3ac678473fe9151958a7d4894e890b6",
+        "id": "壹决",
+        "url": "/agents/壹决.png",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "path": "public/agents/夜露.png",
+        "bytes": 57022,
+        "sha256": "7294bf37b37ebf44d0d3aa49f5a322e2c7a1368ff33853b6bcf5eed56e75d93d",
+        "id": "夜露",
+        "url": "/agents/夜露.png",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "path": "public/agents/奇乐.png",
+        "bytes": 50611,
+        "sha256": "d3afaff260b57da44250452c961de0f06ca4fc5edddde0625970ec436fada483",
+        "id": "奇乐",
+        "url": "/agents/奇乐.png",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "path": "public/agents/尚勃勒.png",
+        "bytes": 46617,
+        "sha256": "1005a895b0009558823f89f24f949ddc030a24adffc4268b2a6aa440060f920d",
+        "id": "尚勃勒",
+        "url": "/agents/尚勃勒.png",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "path": "public/agents/幻棱.png",
+        "bytes": 52096,
+        "sha256": "428cbd3f7aafd1bacbc4a7d0ef416e540122b5d9b4a17977645492a5dfd12032",
+        "id": "幻棱",
+        "url": "/agents/幻棱.png",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "path": "public/agents/幽影.png",
+        "bytes": 52732,
+        "sha256": "9df78ae8b4d3b97525db59f3be8ced2f94660fa530c349d749a2035ff62630b3",
+        "id": "幽影",
+        "url": "/agents/幽影.png",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "path": "public/agents/捷风.png",
+        "bytes": 50824,
+        "sha256": "92f8c4f8cf69bb2b7300496a6b688f31db9a580f32d39b5f59c0b0e29a7fe8b4",
+        "id": "捷风",
+        "url": "/agents/捷风.png",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "path": "public/agents/斯凯.png",
+        "bytes": 50521,
+        "sha256": "3bef06898f625532db558d9c712dd4c944e474befc9a291c7cc1dcacdeb30d27",
+        "id": "斯凯",
+        "url": "/agents/斯凯.png",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "path": "public/agents/星礈.png",
+        "bytes": 51281,
+        "sha256": "08c627c7a1d70a5c787584dc8b5dae894bcf1f35327eb136e93de6dbdb813598",
+        "id": "星礈",
+        "url": "/agents/星礈.png",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "path": "public/agents/暮蝶.png",
+        "bytes": 52204,
+        "sha256": "f97833cda9e8b4ddb77c27face759b9e11184aecc3d5cb05a625bf1fa8c3cd73",
+        "id": "暮蝶",
+        "url": "/agents/暮蝶.png",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "path": "public/agents/海神.png",
+        "bytes": 53060,
+        "sha256": "923252b3b437b03531494748a5958230a79c1ef4f5e5dacc58ba5ce844af6307",
+        "id": "海神",
+        "url": "/agents/海神.png",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "path": "public/agents/炼狱.png",
+        "bytes": 50228,
+        "sha256": "5cd6046d79da507fa93d4d00504808ac31bb95d9a8a55c5f5ab94236a496916a",
+        "id": "炼狱",
+        "url": "/agents/炼狱.png",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "path": "public/agents/猎枭.png",
+        "bytes": 54746,
+        "sha256": "44e935efb75a5158df8bb7050eed4cd1df664991e4c9cf0c87f2351c52072c04",
+        "id": "猎枭",
+        "url": "/agents/猎枭.png",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "path": "public/agents/盖可.png",
+        "bytes": 43199,
+        "sha256": "0281d479fd3064c306270b29f25a76b8fe96b2826442465bf04e4baf3c2cb329",
+        "id": "盖可",
+        "url": "/agents/盖可.png",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "path": "public/agents/禁灭.png",
+        "bytes": 39865,
+        "sha256": "2df5a45c6ac7a30863df7374cc3dbc1b0e2305e2b61711b884ff2cd4eeeb60d3",
+        "id": "禁灭",
+        "url": "/agents/禁灭.png",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "path": "public/agents/维斯.png",
+        "bytes": 48892,
+        "sha256": "8d87b0e19cc2e52ff5d03b1649390a5c058876bdcb2a82ec9f3ef5842e8c80f6",
+        "id": "维斯",
+        "url": "/agents/维斯.png",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "path": "public/agents/芮娜.png",
+        "bytes": 47087,
+        "sha256": "df52305caac430feda3a17a127b879fa2aa48706ebbd02f4e9bce47b45e130fd",
+        "id": "芮娜",
+        "url": "/agents/芮娜.png",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "path": "public/agents/蝰蛇.png",
+        "bytes": 53831,
+        "sha256": "c936379439416ff0b5d3ece245e807185a03070b8baa224590364d6e14e223b3",
+        "id": "蝰蛇",
+        "url": "/agents/蝰蛇.png",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "path": "public/agents/贤者.png",
+        "bytes": 48612,
+        "sha256": "9a01e121eba860d9869a12d743836e43475e29534b8ea91ea3cddd12a582cb5f",
+        "id": "贤者",
+        "url": "/agents/贤者.png",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "path": "public/agents/迷核.png",
+        "bytes": 44133,
+        "sha256": "02dacb8343cb94f6bd18669dcbaa34a49b3e230d717f3f8e375e303e0cbf7580",
+        "id": "迷核",
+        "url": "/agents/迷核.png",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "path": "public/agents/遐思.png",
+        "bytes": 66606,
+        "sha256": "45d7007f016bf4ad75e26b4b6910a3d7e19e8b8b4ffb29ed0e37fdc837f9c9a1",
+        "id": "遐思",
+        "url": "/agents/遐思.png",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "path": "public/agents/钛狐.png",
+        "bytes": 47789,
+        "sha256": "d42fb72ec933584138b3ea078302fb52f34c953536ac5b4ad01c9f2c71b64662",
+        "id": "钛狐",
+        "url": "/agents/钛狐.png",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "path": "public/agents/钢锁.png",
+        "bytes": 60920,
+        "sha256": "487ba50c27eb67183d89aa5b479192770185046c30b1200f7e69b8493db7d1ed",
+        "id": "钢锁",
+        "url": "/agents/钢锁.png",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "path": "public/agents/铁臂.png",
+        "bytes": 58985,
+        "sha256": "b06c906a5801d43a3b12799c308fc05b5077c5ee66ee7eb6c036f9347e26a98e",
+        "id": "铁臂",
+        "url": "/agents/铁臂.png",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "path": "public/agents/零.png",
+        "bytes": 53154,
+        "sha256": "93b0452adc17975ddea264f172c6485bb1d11a4d7bc8145ce47e7120554044ca",
+        "id": "零",
+        "url": "/agents/零.png",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "path": "public/agents/雷兹.png",
+        "bytes": 55616,
+        "sha256": "5dfbfb8da96a4078cd7c5df887d5b254f28063be64b99cd7cc848114f9cf866d",
+        "id": "雷兹",
+        "url": "/agents/雷兹.png",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "path": "public/agents/霓虹.png",
+        "bytes": 64202,
+        "sha256": "fc59292cb0aa1a70ee592435a9f0c4ab41811d14c78c2636dbbe9a8acd5e5e4a",
+        "id": "霓虹",
+        "url": "/agents/霓虹.png",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "path": "public/agents/黑梦.png",
+        "bytes": 57708,
+        "sha256": "148d5d9f9645989e765517375a8bc5bbcf0c76f2c329d47d8ee3fb082b3593c2",
+        "id": "黑梦",
+        "url": "/agents/黑梦.png",
+        "width": 256,
+        "height": 256
+      }
+    ],
+    "abilitySkills": [
+      {
+        "path": "public/abilities/skills/01_c.png",
+        "bytes": 5829,
+        "sha256": "6b7b8c33857f36ad99afb335b3002f2501f644563b732b8eae1791037f364d00",
+        "id": "01_c",
+        "url": "/abilities/skills/01_c.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/01_c.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/01_e.png",
+        "bytes": 6780,
+        "sha256": "84ea95457402393aa218177a50bbd19c9394657690c5a4fc3ce3dc45a6a7e7a9",
+        "id": "01_e",
+        "url": "/abilities/skills/01_e.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/01_e.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/01_q.png",
+        "bytes": 5397,
+        "sha256": "bfb6aa24727a95da1644fcaec5beef52b133476270ef8dba5a09c0d2f7fc425a",
+        "id": "01_q",
+        "url": "/abilities/skills/01_q.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/01_q.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/01_x.png",
+        "bytes": 6591,
+        "sha256": "5e6cf50656634a080f2953b1baeaf252d9e5f86c185a4f42250de801fb91cf0a",
+        "id": "01_x",
+        "url": "/abilities/skills/01_x.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/01_x.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/02_c.png",
+        "bytes": 4449,
+        "sha256": "3299e12bd94ab1bb5c3bbe07a8a1345a9ff90a22933beec1a603e6d7e2695de5",
+        "id": "02_c",
+        "url": "/abilities/skills/02_c.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/02_c.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/02_e.png",
+        "bytes": 3248,
+        "sha256": "9e57a5c87d0bb2fac3f27fb9b10bb5bdd750365421081d1476cfa238a735dce0",
+        "id": "02_e",
+        "url": "/abilities/skills/02_e.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/02_e.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/02_q.png",
+        "bytes": 4391,
+        "sha256": "b94207dfb613e943d2b5a2c9934f365585fb588ca056fc06f86352d4c8c02d38",
+        "id": "02_q",
+        "url": "/abilities/skills/02_q.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/02_q.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/02_x.png",
+        "bytes": 4897,
+        "sha256": "2627105e1c6686869127647d87032c16b40f74cee019bd32702866f830948e86",
+        "id": "02_x",
+        "url": "/abilities/skills/02_x.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/02_x.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/03_c.png",
+        "bytes": 5935,
+        "sha256": "5efb302f86ac62e4475e2105df4ad68fd1e3d7b2fa38c2d191d36cab636fa196",
+        "id": "03_c",
+        "url": "/abilities/skills/03_c.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/03_c.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/03_e.png",
+        "bytes": 5328,
+        "sha256": "61f8f1871987ebcde9534b5d1cd7b23d050b9889e58bb294a3d33f8c6145cba3",
+        "id": "03_e",
+        "url": "/abilities/skills/03_e.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/03_e.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/03_q.png",
+        "bytes": 3038,
+        "sha256": "1df05022943743de7f89a1a12280aa4cbe4cc7f7591e366c02d967e51f63f63d",
+        "id": "03_q",
+        "url": "/abilities/skills/03_q.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/03_q.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/03_x.png",
+        "bytes": 6441,
+        "sha256": "e497503d49c1a5c42ea46b3ff1ca6428262215c0426ce9ba4979da3d8067d572",
+        "id": "03_x",
+        "url": "/abilities/skills/03_x.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/03_x.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/04_c.png",
+        "bytes": 4812,
+        "sha256": "85de5b3dc38e316ec1717fd557d0f00a9cdb564ba2f24dcf4bfba40bcfcc20b2",
+        "id": "04_c",
+        "url": "/abilities/skills/04_c.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/04_c.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/04_e.png",
+        "bytes": 4035,
+        "sha256": "bdc58b20a06472758e54bfaf2fd6ed249a55a3eb8088fb2c10aa892f98689578",
+        "id": "04_e",
+        "url": "/abilities/skills/04_e.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/04_e.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/04_q.png",
+        "bytes": 4724,
+        "sha256": "df9687bc747b9e187cdc232b2a41241afd3873977566b48aec08c2773a128d1d",
+        "id": "04_q",
+        "url": "/abilities/skills/04_q.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/04_q.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/04_x.png",
+        "bytes": 4924,
+        "sha256": "0f65b575f8bea15a6a5d43574b714b2f62b00226c783a8ae46a8bffaf64765be",
+        "id": "04_x",
+        "url": "/abilities/skills/04_x.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/04_x.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/05_c.png",
+        "bytes": 5047,
+        "sha256": "d7097d1a53404a04fdcd266e97a8c35ea7300224619f41486100956e41f4b7a7",
+        "id": "05_c",
+        "url": "/abilities/skills/05_c.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/05_c.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/05_e.png",
+        "bytes": 2298,
+        "sha256": "29b10dc97379fde5d12a49c617025a35f5ad97997fc1ee961eb1fc275a902b12",
+        "id": "05_e",
+        "url": "/abilities/skills/05_e.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/05_e.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/05_q.png",
+        "bytes": 4114,
+        "sha256": "1a969fe04c021672f3c20ea21d9a6315c07de258fca46ea486082476bda21b98",
+        "id": "05_q",
+        "url": "/abilities/skills/05_q.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/05_q.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/05_x.png",
+        "bytes": 6885,
+        "sha256": "e8fab2a6c536eb1443829b2bcf10eacb960805c11dfbb24f44be6c17ad04432c",
+        "id": "05_x",
+        "url": "/abilities/skills/05_x.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/05_x.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/06_c.png",
+        "bytes": 4721,
+        "sha256": "8fd526cb280f84fd2f87e8c799d567405b15866bbc15de429724f50587019b09",
+        "id": "06_c",
+        "url": "/abilities/skills/06_c.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/06_c.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/06_e.png",
+        "bytes": 3638,
+        "sha256": "8772cc9b48002e6bd884b359103e3d0de75906d22f04f0b291260ad4d92c5716",
+        "id": "06_e",
+        "url": "/abilities/skills/06_e.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/06_e.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/06_q.png",
+        "bytes": 3782,
+        "sha256": "cc4244d0cdd4a91d2b653fd280280745a1a158383671db592d7f68df8546b6ce",
+        "id": "06_q",
+        "url": "/abilities/skills/06_q.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/06_q.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/06_x.png",
+        "bytes": 5329,
+        "sha256": "fcb73639314525942368c722c8c34876ec3d2e4cbfc13e9d1210bed827c21f32",
+        "id": "06_x",
+        "url": "/abilities/skills/06_x.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/06_x.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/07_c.png",
+        "bytes": 2740,
+        "sha256": "6592fefe549ad2cb31fe78a0fa76ed50c561d539b6c411aac0a8009be74127c8",
+        "id": "07_c",
+        "url": "/abilities/skills/07_c.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/07_c.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/07_e.png",
+        "bytes": 3467,
+        "sha256": "5d9e6ecf7fafbd908d52122d6886e832dd7d50e1c0fe1ac2a9a92d8c2f377936",
+        "id": "07_e",
+        "url": "/abilities/skills/07_e.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/07_e.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/07_q.png",
+        "bytes": 7877,
+        "sha256": "f32df6ffac67dd693cbade30beb2b3a1e34f83f56d15bab27c0d1bb3dbe437cd",
+        "id": "07_q",
+        "url": "/abilities/skills/07_q.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/07_q.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/07_x.png",
+        "bytes": 5562,
+        "sha256": "ca84139e7885dea15935de97ce042f9e2e0a8206367452d7e1aeb6f4747c62d2",
+        "id": "07_x",
+        "url": "/abilities/skills/07_x.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/07_x.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/08_c.png",
+        "bytes": 3574,
+        "sha256": "d680161418a0b56b5964035f6cd65d22a678bfac97ad44cdc9cb58588854bdb6",
+        "id": "08_c",
+        "url": "/abilities/skills/08_c.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/08_c.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/08_e.png",
+        "bytes": 6152,
+        "sha256": "b9206403eab268c66ac89707ec4a338ac7cb5d794d456142f1b95985ead79459",
+        "id": "08_e",
+        "url": "/abilities/skills/08_e.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/08_e.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/08_q.png",
+        "bytes": 3918,
+        "sha256": "445b414c9974969fa7ed1a2f63e38879250ad67b5160a47bb8a2936d370c3314",
+        "id": "08_q",
+        "url": "/abilities/skills/08_q.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/08_q.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/08_x.png",
+        "bytes": 5778,
+        "sha256": "c9e068944670b67127aba50096a6ee82a23f7bd000331e6593333d5479e50798",
+        "id": "08_x",
+        "url": "/abilities/skills/08_x.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/08_x.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/09_c.png",
+        "bytes": 4261,
+        "sha256": "19e7e6e44bd687b12b21ca901bd3f7c33155735c8785b37e618f5d8e1c0f65b8",
+        "id": "09_c",
+        "url": "/abilities/skills/09_c.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/09_c.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/09_e.png",
+        "bytes": 5579,
+        "sha256": "439bec2ce76be75d7862166a99252e60ea14b01ad4ddf62dbd3983558db58050",
+        "id": "09_e",
+        "url": "/abilities/skills/09_e.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/09_e.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/09_q.png",
+        "bytes": 4857,
+        "sha256": "63f287366f3c0d19e317d8f438be89b78431ca8ed6f2b6b7018a6b295de97544",
+        "id": "09_q",
+        "url": "/abilities/skills/09_q.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/09_q.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/09_x.png",
+        "bytes": 3865,
+        "sha256": "a7dcfe05607df265e192f11cbf27827b7660e1afde05b81ed6b39b920d77f833",
+        "id": "09_x",
+        "url": "/abilities/skills/09_x.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/09_x.png",
+        "width": 100,
+        "height": 100
+      },
+      {
+        "path": "public/abilities/skills/10_c.png",
+        "bytes": 2715,
+        "sha256": "db874d5d61c202c77047d85e58ad0fe5f970614a0e15ed219203d2a5f1ced6e6",
+        "id": "10_c",
+        "url": "/abilities/skills/10_c.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/10_c.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/10_e.png",
+        "bytes": 4659,
+        "sha256": "2f41d3c79ed668383ec14afc4aedccc5bd527128e91d3fef0ae6603eceee295b",
+        "id": "10_e",
+        "url": "/abilities/skills/10_e.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/10_e.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/10_q.png",
+        "bytes": 5681,
+        "sha256": "d5025099896c3ec85e898590912fff330c3dbab58524b274711bebfa1f7ced62",
+        "id": "10_q",
+        "url": "/abilities/skills/10_q.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/10_q.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/10_x.png",
+        "bytes": 3911,
+        "sha256": "989a854b24a0eae9e275bc71ce83a7ce75ebaedfa1e23023c13c17a951005db8",
+        "id": "10_x",
+        "url": "/abilities/skills/10_x.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/10_x.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/11_c.png",
+        "bytes": 3983,
+        "sha256": "442bae6d653f1c89a881ebd6562e57f6b62d966fd582970c6fd6139aceb57f77",
+        "id": "11_c",
+        "url": "/abilities/skills/11_c.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/11_c.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/11_e.png",
+        "bytes": 5674,
+        "sha256": "59b34da26ac3455d683010146673dd3f33bce8e006391897b42e83f0eed9ff2b",
+        "id": "11_e",
+        "url": "/abilities/skills/11_e.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/11_e.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/11_q.png",
+        "bytes": 4883,
+        "sha256": "46f928df58dac19f5452b52ec5d17a7242c8ccdd9ce4e4e70ae63dbf5c5e9c8d",
+        "id": "11_q",
+        "url": "/abilities/skills/11_q.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/11_q.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/11_x.png",
+        "bytes": 7647,
+        "sha256": "a66cbb33e972e6b2f726de9b595826e294bed3f3d533cbebd52d857ccdfded99",
+        "id": "11_x",
+        "url": "/abilities/skills/11_x.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/11_x.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/12_c.png",
+        "bytes": 5683,
+        "sha256": "6d0ab9245c2ee8e8ab9727e34d01ba14a36fc15fd5b3815ba9021b79e161825d",
+        "id": "12_c",
+        "url": "/abilities/skills/12_c.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/12_c.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/12_e.png",
+        "bytes": 3468,
+        "sha256": "d6a41b93a1d64903f0995866f113581e2c26d9d6b35f643ad3a5fe3619cfd2cb",
+        "id": "12_e",
+        "url": "/abilities/skills/12_e.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/12_e.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/12_q.png",
+        "bytes": 5366,
+        "sha256": "a3895c8877ad3bb00ca34c12218dd0b7f82f6572ab2f9c531a42cda8d85e973d",
+        "id": "12_q",
+        "url": "/abilities/skills/12_q.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/12_q.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/12_x.png",
+        "bytes": 6975,
+        "sha256": "889986843a686cd9d5a28afe8b0f67e592c050d9876888f194a35271f1e80283",
+        "id": "12_x",
+        "url": "/abilities/skills/12_x.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/12_x.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/13_c.png",
+        "bytes": 2810,
+        "sha256": "cee4917c557db9ffad399370e9bbde1d76874d437fe4eeab51b1da126adc35d5",
+        "id": "13_c",
+        "url": "/abilities/skills/13_c.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/13_c.png",
+        "width": 72,
+        "height": 72
+      },
+      {
+        "path": "public/abilities/skills/13_e.png",
+        "bytes": 1703,
+        "sha256": "5f4d982be32ecbab184ed0456a4bc1ecca4283932f2f86a5f644a1a7a1ddbdc7",
+        "id": "13_e",
+        "url": "/abilities/skills/13_e.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/13_e.png",
+        "width": 72,
+        "height": 72
+      },
+      {
+        "path": "public/abilities/skills/13_q.png",
+        "bytes": 2506,
+        "sha256": "bded9dc08b9e2fe82cb760b7ebb27675429fcc8b085a94440635dbb800bb7145",
+        "id": "13_q",
+        "url": "/abilities/skills/13_q.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/13_q.png",
+        "width": 72,
+        "height": 72
+      },
+      {
+        "path": "public/abilities/skills/13_x.png",
+        "bytes": 3868,
+        "sha256": "d94b3c10713a18f310a9de90b1030546c4e6876cbb1f84ca96992b2ee00205b4",
+        "id": "13_x",
+        "url": "/abilities/skills/13_x.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/13_x.png",
+        "width": 72,
+        "height": 72
+      },
+      {
+        "path": "public/abilities/skills/14_c.png",
+        "bytes": 6247,
+        "sha256": "b692ba56f30966e9cf552352bb5c07a0253b959f8042ef3e41aceef66f65b6dc",
+        "id": "14_c",
+        "url": "/abilities/skills/14_c.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/14_c.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/14_e.png",
+        "bytes": 5868,
+        "sha256": "c02e027a45be6a30401df6fba80e1992c7ff8d8cea8a7ebfa052ac4a5d39202e",
+        "id": "14_e",
+        "url": "/abilities/skills/14_e.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/14_e.png",
+        "width": 115,
+        "height": 109
+      },
+      {
+        "path": "public/abilities/skills/14_q.png",
+        "bytes": 4882,
+        "sha256": "19ab7c2b0fbe51d5f081465e050e02b3e01f6b856f664563ffb828a29810f6a3",
+        "id": "14_q",
+        "url": "/abilities/skills/14_q.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/14_q.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/14_x.png",
+        "bytes": 5353,
+        "sha256": "d588473b2e582b9a592ba062e089c27f17fb99f29ce684fd14b403dcaad23149",
+        "id": "14_x",
+        "url": "/abilities/skills/14_x.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/14_x.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/15_c.png",
+        "bytes": 5596,
+        "sha256": "faaf6fce1cc9f1c0467370cb90f7f0adde36751e046cf8ff4efab0a96b7c257a",
+        "id": "15_c",
+        "url": "/abilities/skills/15_c.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/15_c.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/15_e.png",
+        "bytes": 4725,
+        "sha256": "8d16ed0c28b9d4b88f23a5bc183e2f7135b99be7b045b2b57c5ea7b7e91e35d7",
+        "id": "15_e",
+        "url": "/abilities/skills/15_e.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/15_e.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/15_q.png",
+        "bytes": 4961,
+        "sha256": "bc0516f1d4bde6ad87af5fe2076a221908f0a70cfe1180d55236bec33bb0cdac",
+        "id": "15_q",
+        "url": "/abilities/skills/15_q.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/15_q.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/15_x.png",
+        "bytes": 3644,
+        "sha256": "a3c5210b1c230c67467b6a3a7f9143f33a4d2108fd453f5c199eca9627879eff",
+        "id": "15_x",
+        "url": "/abilities/skills/15_x.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/15_x.png",
+        "width": 115,
+        "height": 139
+      },
+      {
+        "path": "public/abilities/skills/16_c.png",
+        "bytes": 7182,
+        "sha256": "ee22be33b0e2b91fd625ff32f64d4eca1de2008a5494d12370cacdb64356540f",
+        "id": "16_c",
+        "url": "/abilities/skills/16_c.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/16_c.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/16_e.png",
+        "bytes": 3792,
+        "sha256": "3b0c84fabd5f142f5df004865a19d0368cd497202968ad6d0fc62937974e3a5a",
+        "id": "16_e",
+        "url": "/abilities/skills/16_e.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/16_e.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/16_q.png",
+        "bytes": 3654,
+        "sha256": "0dd22f8776b507f361a579cf5018ac94df52c6ff3d21af7dd8f1bb5d30bb09c6",
+        "id": "16_q",
+        "url": "/abilities/skills/16_q.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/16_q.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/16_x.png",
+        "bytes": 3440,
+        "sha256": "861945ea4b4bd7f65d080a8d44fb40770acbfc42a1b8c8fa6271856fc444348d",
+        "id": "16_x",
+        "url": "/abilities/skills/16_x.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/16_x.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/17_c.png",
+        "bytes": 6584,
+        "sha256": "3226159a86524e31ff61cf7a38e6307f5cfcfc1c840d3f535ab709537b121fe9",
+        "id": "17_c",
+        "url": "/abilities/skills/17_c.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/17_c.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/17_e.png",
+        "bytes": 5458,
+        "sha256": "4d896fa54b775e7771f7b671e77ee4a4fd2ff522e0ace20e39ee40609c56c6a6",
+        "id": "17_e",
+        "url": "/abilities/skills/17_e.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/17_e.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/17_q.png",
+        "bytes": 5348,
+        "sha256": "ff8193e9f447b1a82c0f3c101eece2bd59824a60f55c7a1c1d805834e32c1eeb",
+        "id": "17_q",
+        "url": "/abilities/skills/17_q.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/17_q.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/17_x.png",
+        "bytes": 5194,
+        "sha256": "de71aee591df91f645fa04422619d2848272274d71e72bda5f0de8286bc5c494",
+        "id": "17_x",
+        "url": "/abilities/skills/17_x.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/17_x.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/18_c.png",
+        "bytes": 67961,
+        "sha256": "cd248b07b669dda899c0071cd799243f21d019e47b563b58d6a2a6201473aea0",
+        "id": "18_c",
+        "url": "/abilities/skills/18_c.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/18_c.png",
+        "width": 1000,
+        "height": 1000
+      },
+      {
+        "path": "public/abilities/skills/18_e.png",
+        "bytes": 6344,
+        "sha256": "f17cdf2c3d21001c84dd070df873894d5a81e9fbef15591cbac8e3f838ca7b5e",
+        "id": "18_e",
+        "url": "/abilities/skills/18_e.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/18_e.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/18_q.png",
+        "bytes": 3466,
+        "sha256": "2358ae91425e15dfcd09233deee81ea71da61b0e4970eb499d4fa7f577ec420e",
+        "id": "18_q",
+        "url": "/abilities/skills/18_q.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/18_q.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/18_x.png",
+        "bytes": 2220,
+        "sha256": "987e8691dfd309456c34089da0bea98e5a7f431d9a0ccf2dfda8f5ea888b395b",
+        "id": "18_x",
+        "url": "/abilities/skills/18_x.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/18_x.png",
+        "width": 115,
+        "height": 115
+      },
+      {
+        "path": "public/abilities/skills/19_c.png",
+        "bytes": 18420,
+        "sha256": "e25e450b1fd6bfc29ab6fc28e4d19df1fd623c0b24cbd6d1eb880170bd062aec",
+        "id": "19_c",
+        "url": "/abilities/skills/19_c.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/19_c.png",
+        "width": 350,
+        "height": 350
+      },
+      {
+        "path": "public/abilities/skills/19_e.png",
+        "bytes": 19402,
+        "sha256": "d09fe6eb00dc8b58f2fd9437dad1ad4fb60bcf159f96dad6feddd72a02497594",
+        "id": "19_e",
+        "url": "/abilities/skills/19_e.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/19_e.png",
+        "width": 350,
+        "height": 350
+      },
+      {
+        "path": "public/abilities/skills/19_q.png",
+        "bytes": 19872,
+        "sha256": "2489a550a73ce7ba48e29fcbf3edf09befb7a8eb83bf1196a41be8da523eb659",
+        "id": "19_q",
+        "url": "/abilities/skills/19_q.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/19_q.png",
+        "width": 350,
+        "height": 350
+      },
+      {
+        "path": "public/abilities/skills/19_x.png",
+        "bytes": 23736,
+        "sha256": "03d79d5d8e4c5721482950699a478c27c68e74451916ccf960067a40c37229b8",
+        "id": "19_x",
+        "url": "/abilities/skills/19_x.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/19_x.png",
+        "width": 350,
+        "height": 350
+      },
+      {
+        "path": "public/abilities/skills/20_c.png",
+        "bytes": 10587,
+        "sha256": "58b5fc253cd0da6d8bbc6b72106dba2ab06012a03b20134fe91c81661175f8b2",
+        "id": "20_c",
+        "url": "/abilities/skills/20_c.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/20_c.png",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "path": "public/abilities/skills/20_e.png",
+        "bytes": 15622,
+        "sha256": "fbff8f08bbd25934e1c760776cf7aec76f0d50be15f3b2ca48ea9cb312943350",
+        "id": "20_e",
+        "url": "/abilities/skills/20_e.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/20_e.png",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "path": "public/abilities/skills/20_q.png",
+        "bytes": 23422,
+        "sha256": "ca80c27d45da7763663af8d4e3e898c0d23406e34296f557130a2b5e5823804b",
+        "id": "20_q",
+        "url": "/abilities/skills/20_q.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/20_q.png",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "path": "public/abilities/skills/20_x.png",
+        "bytes": 20230,
+        "sha256": "14119c2b8421cae8ba7e5ce1784e30c7d8fed8c6af912fafc56240dacf4dfc3a",
+        "id": "20_x",
+        "url": "/abilities/skills/20_x.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/20_x.png",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "path": "public/abilities/skills/21_c.png",
+        "bytes": 27311,
+        "sha256": "1f688a67d87eaaeee01d58276e56f8b11aeda5bc972ea89166a068af77722da5",
+        "id": "21_c",
+        "url": "/abilities/skills/21_c.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/21_c.png",
+        "width": 350,
+        "height": 350
+      },
+      {
+        "path": "public/abilities/skills/21_e.png",
+        "bytes": 32531,
+        "sha256": "31c1417834a2cd82d1ca9d1601a336575fc10977b59cc6752f9f0c62f9ccc97f",
+        "id": "21_e",
+        "url": "/abilities/skills/21_e.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/21_e.png",
+        "width": 350,
+        "height": 350
+      },
+      {
+        "path": "public/abilities/skills/21_q.png",
+        "bytes": 29890,
+        "sha256": "ee99ab80a9354e91726e11859a21810cd96b094f6fd055972d44dc4ea19592a0",
+        "id": "21_q",
+        "url": "/abilities/skills/21_q.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/21_q.png",
+        "width": 350,
+        "height": 350
+      },
+      {
+        "path": "public/abilities/skills/21_x.png",
+        "bytes": 29396,
+        "sha256": "9d57869075c36a946998fb0d871b29fe2156bdaf30bfeffbd53c8145a80d482f",
+        "id": "21_x",
+        "url": "/abilities/skills/21_x.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/21_x.png",
+        "width": 350,
+        "height": 350
+      },
+      {
+        "path": "public/abilities/skills/22_c.png",
+        "bytes": 18340,
+        "sha256": "78afefec58626d5245ad5a432a82492b545d97a1c25d9992e9efadb839eaa91c",
+        "id": "22_c",
+        "url": "/abilities/skills/22_c.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/22_c.png",
+        "width": 350,
+        "height": 350
+      },
+      {
+        "path": "public/abilities/skills/22_e.png",
+        "bytes": 35362,
+        "sha256": "9b732ef587569f056f777889c6ca8d67b0ef30a90a7b859b34e6c4a28879d171",
+        "id": "22_e",
+        "url": "/abilities/skills/22_e.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/22_e.png",
+        "width": 350,
+        "height": 350
+      },
+      {
+        "path": "public/abilities/skills/22_q.png",
+        "bytes": 30726,
+        "sha256": "2a6432b78552466e695fddf621db2816e76cfce109cef5a23c1295181c190805",
+        "id": "22_q",
+        "url": "/abilities/skills/22_q.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/22_q.png",
+        "width": 350,
+        "height": 350
+      },
+      {
+        "path": "public/abilities/skills/22_x.png",
+        "bytes": 24633,
+        "sha256": "43acd01144bf5fda0d65982a5f2a0cf03b2cef8f959b3734461e872ff128497f",
+        "id": "22_x",
+        "url": "/abilities/skills/22_x.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/22_x.png",
+        "width": 350,
+        "height": 350
+      },
+      {
+        "path": "public/abilities/skills/23_c.png",
+        "bytes": 18994,
+        "sha256": "17ffcddd912fdb2475371d083a2a0040c1b9a3b161a4714fb9e2c90bf3b3e3e9",
+        "id": "23_c",
+        "url": "/abilities/skills/23_c.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/23_c.png",
+        "width": 431,
+        "height": 419
+      },
+      {
+        "path": "public/abilities/skills/23_e.png",
+        "bytes": 14586,
+        "sha256": "976e6637ceacb33cd834d477b5f1822a8186fe84ff88ca81a6269415763c1a91",
+        "id": "23_e",
+        "url": "/abilities/skills/23_e.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/23_e.png",
+        "width": 419,
+        "height": 419
+      },
+      {
+        "path": "public/abilities/skills/23_q.png",
+        "bytes": 18695,
+        "sha256": "6da809e31913d33fb52661648305b4d72e47d10698caaa59ee37fe53b626b0cf",
+        "id": "23_q",
+        "url": "/abilities/skills/23_q.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/23_q.png",
+        "width": 431,
+        "height": 419
+      },
+      {
+        "path": "public/abilities/skills/23_x.png",
+        "bytes": 16381,
+        "sha256": "75874309b5c3ce86fe3421319e71a35cb833ac3c393a411e60df1ee0ce08c64f",
+        "id": "23_x",
+        "url": "/abilities/skills/23_x.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/23_x.png",
+        "width": 419,
+        "height": 419
+      },
+      {
+        "path": "public/abilities/skills/24_c.png",
+        "bytes": 8637,
+        "sha256": "c7b674c4d7bf2f280b978f62f6dc6704dc4ee63187437f2190a2198e3299a683",
+        "id": "24_c",
+        "url": "/abilities/skills/24_c.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/24_c.png",
+        "width": 350,
+        "height": 350
+      },
+      {
+        "path": "public/abilities/skills/24_e.png",
+        "bytes": 9530,
+        "sha256": "53fa3287d95e4e95a8e40179438955e79b1cfa47c5431930bdc88614666f36b8",
+        "id": "24_e",
+        "url": "/abilities/skills/24_e.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/24_e.png",
+        "width": 350,
+        "height": 350
+      },
+      {
+        "path": "public/abilities/skills/24_q.png",
+        "bytes": 8863,
+        "sha256": "aa559753f8b8600e38f57d52a825724dccabba4814e464922fb9a4ae6fb283f2",
+        "id": "24_q",
+        "url": "/abilities/skills/24_q.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/24_q.png",
+        "width": 350,
+        "height": 350
+      },
+      {
+        "path": "public/abilities/skills/24_x.png",
+        "bytes": 8144,
+        "sha256": "5a6b5df22727ca6c3dc4b7108d2f733557cb171e7f16c51c0534ab13f6fd0a46",
+        "id": "24_x",
+        "url": "/abilities/skills/24_x.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/24_x.png",
+        "width": 350,
+        "height": 350
+      },
+      {
+        "path": "public/abilities/skills/25_c.png",
+        "bytes": 14807,
+        "sha256": "f734417a9ed22dd8d6ecc9eabe0e674ef06fbc97ec2a5e8f8343d089567e3a60",
+        "id": "25_c",
+        "url": "/abilities/skills/25_c.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/25_c.png",
+        "width": 350,
+        "height": 350
+      },
+      {
+        "path": "public/abilities/skills/25_e.png",
+        "bytes": 12188,
+        "sha256": "121ae5c808e9537ab6d8c7d15380b05a1fc7b03f13075f79e046847af8042a8a",
+        "id": "25_e",
+        "url": "/abilities/skills/25_e.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/25_e.png",
+        "width": 350,
+        "height": 350
+      },
+      {
+        "path": "public/abilities/skills/25_q.png",
+        "bytes": 13088,
+        "sha256": "784df336262f2ce85f805ef7f600c7eb1f47298986977c930eb88edb16d18374",
+        "id": "25_q",
+        "url": "/abilities/skills/25_q.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/25_q.png",
+        "width": 350,
+        "height": 350
+      },
+      {
+        "path": "public/abilities/skills/25_x.png",
+        "bytes": 11464,
+        "sha256": "38d43e47691a4e1361460b8b362ac5a06dcb9e5e48736e0a827a5e7f9cefd542",
+        "id": "25_x",
+        "url": "/abilities/skills/25_x.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/25_x.png",
+        "width": 350,
+        "height": 350
+      },
+      {
+        "path": "public/abilities/skills/26_c.png",
+        "bytes": 14514,
+        "sha256": "9336ec251ce38d11e4065408ab68d4422605ee99f0ab7e3625fdde6faca6953b",
+        "id": "26_c",
+        "url": "/abilities/skills/26_c.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/26_c.png",
+        "width": 700,
+        "height": 700
+      },
+      {
+        "path": "public/abilities/skills/26_e.png",
+        "bytes": 14440,
+        "sha256": "81b6f4441cb380789f18afb9b2a80c4da4aed5e801b16d76b82795b78469e664",
+        "id": "26_e",
+        "url": "/abilities/skills/26_e.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/26_e.png",
+        "width": 700,
+        "height": 700
+      },
+      {
+        "path": "public/abilities/skills/26_q.png",
+        "bytes": 19074,
+        "sha256": "0e32781d24d74abc6f145d66fd9494a4bc554c503903c9499f7155173551364a",
+        "id": "26_q",
+        "url": "/abilities/skills/26_q.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/26_q.png",
+        "width": 700,
+        "height": 700
+      },
+      {
+        "path": "public/abilities/skills/26_x.png",
+        "bytes": 21104,
+        "sha256": "3f340ed36083240ee7a5e74ce76b413e456ca7535c86e07244f38673dd0aa486",
+        "id": "26_x",
+        "url": "/abilities/skills/26_x.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/26_x.png",
+        "width": 700,
+        "height": 700
+      },
+      {
+        "path": "public/abilities/skills/27_c.png",
+        "bytes": 40904,
+        "sha256": "9396b371c8e2c5a9d03c0c514402973e141f73ba01f969f39c1286220ac300c1",
+        "id": "27_c",
+        "url": "/abilities/skills/27_c.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/27_c.png",
+        "width": 700,
+        "height": 700
+      },
+      {
+        "path": "public/abilities/skills/27_e.png",
+        "bytes": 39027,
+        "sha256": "3b677d4ccfaaca0a1adacffc4ef3ff787903ecb35ee401a6b8bf341a04a4c468",
+        "id": "27_e",
+        "url": "/abilities/skills/27_e.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/27_e.png",
+        "width": 700,
+        "height": 700
+      },
+      {
+        "path": "public/abilities/skills/27_q.png",
+        "bytes": 50994,
+        "sha256": "0499f5f646a7fd1e6085107951a0bdcfd42a76d8ef3c027f13baf1f570b2b526",
+        "id": "27_q",
+        "url": "/abilities/skills/27_q.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/27_q.png",
+        "width": 700,
+        "height": 700
+      },
+      {
+        "path": "public/abilities/skills/27_x.png",
+        "bytes": 45766,
+        "sha256": "cfc593ff65169d257bdc3c33408a3b811b651efd6d5c9f9b7954f58964346236",
+        "id": "27_x",
+        "url": "/abilities/skills/27_x.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/27_x.png",
+        "width": 700,
+        "height": 700
+      },
+      {
+        "path": "public/abilities/skills/28_c.png",
+        "bytes": 16254,
+        "sha256": "2009827ff0954900b5f78dc820cae9a99956058cb10d25839da885693b2f46eb",
+        "id": "28_c",
+        "url": "/abilities/skills/28_c.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/28_c.png",
+        "width": 350,
+        "height": 350
+      },
+      {
+        "path": "public/abilities/skills/28_e.png",
+        "bytes": 18493,
+        "sha256": "be85a7b1da1456ad1377e704cc64a34ec13cddf75039de810bfcd795a435934e",
+        "id": "28_e",
+        "url": "/abilities/skills/28_e.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/28_e.png",
+        "width": 350,
+        "height": 350
+      },
+      {
+        "path": "public/abilities/skills/28_q.png",
+        "bytes": 22174,
+        "sha256": "739232a0a281ab00a08e153d291c2e5cdceeab1d5b90c5a4a0f30348aabe1563",
+        "id": "28_q",
+        "url": "/abilities/skills/28_q.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/28_q.png",
+        "width": 350,
+        "height": 344
+      },
+      {
+        "path": "public/abilities/skills/28_x.png",
+        "bytes": 24288,
+        "sha256": "39b315763fa4a99a13bfdc913b25990dece862f702b6266da6ab859a04b6bc7e",
+        "id": "28_x",
+        "url": "/abilities/skills/28_x.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/28_x.png",
+        "width": 350,
+        "height": 350
+      },
+      {
+        "path": "public/abilities/skills/29_c.png",
+        "bytes": 28099,
+        "sha256": "2a0acbbf16d1188b7e1004775dd45348745e23a5c0fcf53e2ea2f07fe8395ab2",
+        "id": "29_c",
+        "url": "/abilities/skills/29_c.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/29_c.png",
+        "width": 350,
+        "height": 350
+      },
+      {
+        "path": "public/abilities/skills/29_e.png",
+        "bytes": 27227,
+        "sha256": "cc552e18a081bbe5dc3c43f5f833639631dbc32962403f49ce8581ecfd07f293",
+        "id": "29_e",
+        "url": "/abilities/skills/29_e.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/29_e.png",
+        "width": 350,
+        "height": 350
+      },
+      {
+        "path": "public/abilities/skills/29_q.png",
+        "bytes": 20586,
+        "sha256": "5bd74e1f1fc49c16c43a34688f5c09e02728a290bace6446d08e8726db0f841e",
+        "id": "29_q",
+        "url": "/abilities/skills/29_q.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/29_q.png",
+        "width": 350,
+        "height": 350
+      },
+      {
+        "path": "public/abilities/skills/29_x.png",
+        "bytes": 26469,
+        "sha256": "3c0ed3ab03902d3a794b945eeff938e6b01dcebe49a8cef2e9f7e63c6681b10c",
+        "id": "29_x",
+        "url": "/abilities/skills/29_x.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/29_x.png",
+        "width": 350,
+        "height": 350
+      },
+      {
+        "path": "public/abilities/skills/30_c.png",
+        "bytes": 32732,
+        "sha256": "47f147fa623ee4f9cf07558363598fa4b30ca2dd3fe0cc55172f88d18abdd793",
+        "id": "30_c",
+        "url": "/abilities/skills/30_c.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/30_c.png",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "path": "public/abilities/skills/30_e.png",
+        "bytes": 36400,
+        "sha256": "9e2aa107a4bb6d328f79dbb9ca391f1672cfbeaf24d3061664af77921faaa375",
+        "id": "30_e",
+        "url": "/abilities/skills/30_e.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/30_e.png",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "path": "public/abilities/skills/30_q.png",
+        "bytes": 40590,
+        "sha256": "a2b8f94ce64f433d1542335ebd8882eb864ab3d60a76c8e16daa2c7df884f8a7",
+        "id": "30_q",
+        "url": "/abilities/skills/30_q.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/30_q.png",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "path": "public/abilities/skills/30_x.png",
+        "bytes": 48644,
+        "sha256": "1f87293d67f6cfebc8105d0371adae9621e49c192163efcc3681046ac07950c2",
+        "id": "30_x",
+        "url": "/abilities/skills/30_x.png",
+        "sourceUrl": "https://game.gtimg.cn/images/val/agamezlk/agentskill/30_x.png",
+        "width": 1024,
+        "height": 1024
+      }
+    ],
+    "abilityFallbacks": [
+      {
+        "path": "public/abilities/KO-无效命令.png",
+        "bytes": 5307,
+        "sha256": "2cd83367a0e4d08ec9d553e790ea3fab206fe2f889ce837204bf9a4cb84ad8df",
+        "id": "KO-无效命令",
+        "url": "/abilities/KO-无效命令.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/KO-碎片溢出.png",
+        "bytes": 11091,
+        "sha256": "588de7cbe162388cf4f0b09304e6b2f202e436195eb134214f7dfa55bb64c502",
+        "id": "KO-碎片溢出",
+        "url": "/abilities/KO-碎片溢出.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/KO-闪存过载.png",
+        "bytes": 5935,
+        "sha256": "8e143deecf3a6f56593f9378b26ea662a238c40081c29d3b0c4b013c88d3d810",
+        "id": "KO-闪存过载",
+        "url": "/abilities/KO-闪存过载.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/KO-零点嗅探.png",
+        "bytes": 5484,
+        "sha256": "abc626405203a2eceb4259d63d6fcf442a3607a80b358f72ac845b4872ea58ce",
+        "id": "KO-零点嗅探",
+        "url": "/abilities/KO-零点嗅探.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/universal-wallbang.png",
+        "bytes": 2714,
+        "sha256": "6d92ebe830d66e0409e413b42ddb055b03c576e1b09a50e3e8216c2d0fcd7a8d",
+        "id": "universal-wallbang",
+        "url": "/abilities/universal-wallbang.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/不死鸟-再火一回.png",
+        "bytes": 5335,
+        "sha256": "4eef8570a4ddb7e4eab68c13262367df4ac5e85d8664515273c3619e8816e4e2",
+        "id": "不死鸟-再火一回",
+        "url": "/abilities/不死鸟-再火一回.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/不死鸟-火冒三丈.png",
+        "bytes": 5103,
+        "sha256": "07686804e60f186d5e3c86bcb1aa44fc6170da6aaebe09d50cba47d9041f6682",
+        "id": "不死鸟-火冒三丈",
+        "url": "/abilities/不死鸟-火冒三丈.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/不死鸟-火热手感.png",
+        "bytes": 3877,
+        "sha256": "a9e890e68195d5ae06fe9ba569e89a0f4526690eb453e4a623893e76fe07e6d4",
+        "id": "不死鸟-火热手感",
+        "url": "/abilities/不死鸟-火热手感.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/不死鸟-闪光曲球.png",
+        "bytes": 3527,
+        "sha256": "58d1501e98b24536efb646dc6944495e25c0805cea5622bea49664e80207221d",
+        "id": "不死鸟-闪光曲球",
+        "url": "/abilities/不死鸟-闪光曲球.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/壹决-决斗通牒.png",
+        "bytes": 7352,
+        "sha256": "09f436d22f019be04bdbae4e8d1c0d2fad2889e473ef036632f41ebfa69426dd",
+        "id": "壹决-决斗通牒",
+        "url": "/abilities/壹决-决斗通牒.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/壹决-战斗心流.png",
+        "bytes": 6144,
+        "sha256": "d11f81924f04f582b53eb100d1d612eaecb5b63624430bce2a285114fc3d68e6",
+        "id": "壹决-战斗心流",
+        "url": "/abilities/壹决-战斗心流.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/壹决-稳态剥离.png",
+        "bytes": 7834,
+        "sha256": "4717a3f96cad3f06ab5f81f6955d7da46b6c47d573ed4102f8ef22b6ac435ed7",
+        "id": "壹决-稳态剥离",
+        "url": "/abilities/壹决-稳态剥离.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/壹决-绝对屏障.png",
+        "bytes": 8471,
+        "sha256": "6a8cffa0c329dd66d5e7d669dcd4c73d177c7e1f704e9e4ef4c7d2f524ca1e36",
+        "id": "壹决-绝对屏障",
+        "url": "/abilities/壹决-绝对屏障.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/夜露-不请自来.png",
+        "bytes": 6089,
+        "sha256": "bcb6541ab299e23b089bffba79d3063bf19035add4567f4186e635d1d555ecbe",
+        "id": "夜露-不请自来",
+        "url": "/abilities/夜露-不请自来.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/夜露-出其不意.png",
+        "bytes": 4901,
+        "sha256": "d15b65b33f85b13063ec80673139f765672c3fa2c2bcba794125c84d2a66923e",
+        "id": "夜露-出其不意",
+        "url": "/abilities/夜露-出其不意.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/夜露-攻其不备.png",
+        "bytes": 6530,
+        "sha256": "795a6f55c11260ac893bb5f0be60833ee9a0cb366f415e298199b31e3c6b406c",
+        "id": "夜露-攻其不备",
+        "url": "/abilities/夜露-攻其不备.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/夜露-神鬼不觉.png",
+        "bytes": 8437,
+        "sha256": "df9851c8762fcf28cb2d40f15e0d1de364e5f11fe5724cece6ebd5356b69886e",
+        "id": "夜露-神鬼不觉",
+        "url": "/abilities/夜露-神鬼不觉.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/奇乐-全面封锁.png",
+        "bytes": 10115,
+        "sha256": "27f2e6ec50e39ecc8966a1f55d893dbc9242f81f3ebb268854fe68b4ce4010ac",
+        "id": "奇乐-全面封锁",
+        "url": "/abilities/奇乐-全面封锁.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/奇乐-哨戒炮台.png",
+        "bytes": 4162,
+        "sha256": "0a362331c7aa07e05a2edf4471b1b036645b748e0abb947e4c832489d2ae37ba",
+        "id": "奇乐-哨戒炮台",
+        "url": "/abilities/奇乐-哨戒炮台.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/奇乐-纳米蜂群.png",
+        "bytes": 7909,
+        "sha256": "abc2e70a4a23efc9b92733864b3faaccb8a54dfac67419a690ddc8c111f5b767",
+        "id": "奇乐-纳米蜂群",
+        "url": "/abilities/奇乐-纳米蜂群.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/奇乐-自动哨兵.png",
+        "bytes": 7256,
+        "sha256": "b947f2b07da0754b3fdd64bb411d6c50bb454d3da6961c0f953a81de6bee2f2b",
+        "id": "奇乐-自动哨兵",
+        "url": "/abilities/奇乐-自动哨兵.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/尚勃勒-孤高火力.png",
+        "bytes": 5903,
+        "sha256": "536b217537f91b591e196fdcccbc27d05033f17570ada836ece3686e48e45903",
+        "id": "尚勃勒-孤高火力",
+        "url": "/abilities/尚勃勒-孤高火力.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/尚勃勒-贵宾限行.png",
+        "bytes": 6924,
+        "sha256": "ad9e1e01bc73836dd136587adcf06ea66ba086e5e7dc9dde62f0dac9a276d5db",
+        "id": "尚勃勒-贵宾限行",
+        "url": "/abilities/尚勃勒-贵宾限行.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/尚勃勒-金牌猎头.png",
+        "bytes": 2943,
+        "sha256": "2c2e2609acc3391559892c148049f11e12c97760ab9405ad5cfb44c711600d28",
+        "id": "尚勃勒-金牌猎头",
+        "url": "/abilities/尚勃勒-金牌猎头.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/尚勃勒-闪转自如.png",
+        "bytes": 6031,
+        "sha256": "ae3e08d6ee31d00f31b26d694a66d85e6b51f28ecd6e0e32bea9481e62f7108e",
+        "id": "尚勃勒-闪转自如",
+        "url": "/abilities/尚勃勒-闪转自如.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/幻棱-光棱闪爆.png",
+        "bytes": 8346,
+        "sha256": "ea2bd66d8e19c557a2a41a418441fc09ab59514ced9f252983640fba5b74980e",
+        "id": "幻棱-光棱闪爆",
+        "url": "/abilities/幻棱-光棱闪爆.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/幻棱-光速飞跃.png",
+        "bytes": 4820,
+        "sha256": "104497b5a72c0202b07e5c567ea323fe4cc469d863c5b5120e03601ff918745b",
+        "id": "幻棱-光速飞跃",
+        "url": "/abilities/幻棱-光速飞跃.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/幻棱-时光修罗场.png",
+        "bytes": 6712,
+        "sha256": "51b5f443ce378b1a4fa94507f064636ba5b6e332a561914799ad232490286caa",
+        "id": "幻棱-时光修罗场",
+        "url": "/abilities/幻棱-时光修罗场.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/幻棱-溯流回光.png",
+        "bytes": 5768,
+        "sha256": "48e8b0d6746e14a354156ff39f57131cb8e9c5a8a80abd5fb505aa049d46c1bf",
+        "id": "幻棱-溯流回光",
+        "url": "/abilities/幻棱-溯流回光.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/幽影-暗魇.png",
+        "bytes": 4495,
+        "sha256": "03cdb9d2978665c2b50de63bc3d29008493885edaf64dd455f212d6c9701ebaa",
+        "id": "幽影-暗魇",
+        "url": "/abilities/幽影-暗魇.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/幽影-离魂.png",
+        "bytes": 4822,
+        "sha256": "a1af45b7b9d852f324669d32ca664e0f5bbefd2229e3b514f6dd7e8d21a3d551",
+        "id": "幽影-离魂",
+        "url": "/abilities/幽影-离魂.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/幽影-践影.png",
+        "bytes": 4600,
+        "sha256": "6431f11ccfed9e2582836eed8fbbcd7dc94d11c2a463108904554a15b03033d9",
+        "id": "幽影-践影",
+        "url": "/abilities/幽影-践影.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/幽影-黑瘴.png",
+        "bytes": 3770,
+        "sha256": "f59e12da8b1abf3a3716b621ee0bf13f716ded649a48b1afae7ab0eded06704f",
+        "id": "幽影-黑瘴",
+        "url": "/abilities/幽影-黑瘴.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/捷风-凌空.png",
+        "bytes": 3337,
+        "sha256": "0b3ede99c0663016b1330f523d28d1a9568d59d276e1a552085084666fe3b12a",
+        "id": "捷风-凌空",
+        "url": "/abilities/捷风-凌空.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/捷风-瞬云.png",
+        "bytes": 4019,
+        "sha256": "125602d18a245414b5a306fb46017709be11e7075ae17405831ff047aa10651a",
+        "id": "捷风-瞬云",
+        "url": "/abilities/捷风-瞬云.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/捷风-逐风.png",
+        "bytes": 2691,
+        "sha256": "e4e42df63b48f708daffb0212afae0606be421255d694fbd8a479effb8ceb36c",
+        "id": "捷风-逐风",
+        "url": "/abilities/捷风-逐风.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/捷风-飓刃.png",
+        "bytes": 5014,
+        "sha256": "25c1a7d52b4654dde8adf18e10bea514d45c71d77c68360f7ceec83f0fbec780",
+        "id": "捷风-飓刃",
+        "url": "/abilities/捷风-飓刃.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/捷风-飘移.png",
+        "bytes": 25096,
+        "sha256": "17ae977530d186351ca1fc49012d4f40704a1e369bb039c3502756b310904cbf",
+        "id": "捷风-飘移",
+        "url": "/abilities/捷风-飘移.png",
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "path": "public/abilities/斯凯-引路之隼.png",
+        "bytes": 3890,
+        "sha256": "9146a3b7bcedff700c78d87ae277274d30ea6a094c1db9645f9cb7a396cecd78",
+        "id": "斯凯-引路之隼",
+        "url": "/abilities/斯凯-引路之隼.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/斯凯-愈生之息.png",
+        "bytes": 6196,
+        "sha256": "e76e88816bd171a166bf2cd6b043e3a0e13a598dfbf0918c32088396b3798857",
+        "id": "斯凯-愈生之息",
+        "url": "/abilities/斯凯-愈生之息.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/斯凯-辟林之虎.png",
+        "bytes": 6049,
+        "sha256": "55580cc68c814f282805a2a5757b6092434076ed290f18b0b2941e966521db51",
+        "id": "斯凯-辟林之虎",
+        "url": "/abilities/斯凯-辟林之虎.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/斯凯-追猎之灵.png",
+        "bytes": 8601,
+        "sha256": "4b03b8dccbcf248bcb38dd641c6c109630b534ef5c40ba2e78a265e18f31e41c",
+        "id": "斯凯-追猎之灵",
+        "url": "/abilities/斯凯-追猎之灵.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/星礈-新星脉冲.png",
+        "bytes": 6956,
+        "sha256": "bf6621d4df2dea8161cd5bf1248449e66827f0fc6f4ac8de27e132fd8bd57382",
+        "id": "星礈-新星脉冲",
+        "url": "/abilities/星礈-新星脉冲.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/星礈-星云-消散.png",
+        "bytes": 6346,
+        "sha256": "7c2968aa145de40c57aa82133c7c24ce8078b8ddec8402894f15514274245ee9",
+        "id": "星礈-星云-消散",
+        "url": "/abilities/星礈-星云-消散.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/星礈-星界形态-宇宙分裂.png",
+        "bytes": 8244,
+        "sha256": "a0f4a6e92a01330f7e36debe93b6193f0025ca44fe4336dcb025fb3438a1343e",
+        "id": "星礈-星界形态-宇宙分裂",
+        "url": "/abilities/星礈-星界形态-宇宙分裂.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/星礈-星界形态.png",
+        "bytes": 3787,
+        "sha256": "f3aca897825d03b7b27a90006c205ef4243b39db7dda6a8fd8bb3868433fee93",
+        "id": "星礈-星界形态",
+        "url": "/abilities/星礈-星界形态.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/星礈-重力之阱.png",
+        "bytes": 7546,
+        "sha256": "05c343ba1871d34f9e2c006d6b27e7fd4fed262dd4f030303e02a09e207b4ded",
+        "id": "星礈-重力之阱",
+        "url": "/abilities/星礈-重力之阱.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/暮蝶-化蝶.png",
+        "bytes": 3135,
+        "sha256": "fae1de17f4d9e62dc4f16642786e0602df68bf7a8c1493808f7c3426b3b82153",
+        "id": "暮蝶-化蝶",
+        "url": "/abilities/暮蝶-化蝶.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/暮蝶-整蛊.png",
+        "bytes": 3503,
+        "sha256": "6080769a7e4b27d5151369981665cc18eebd77d79313cf4face5d81f73643159",
+        "id": "暮蝶-整蛊",
+        "url": "/abilities/暮蝶-整蛊.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/暮蝶-虹吸.png",
+        "bytes": 3264,
+        "sha256": "dc03ac610fc211a8bb222a6b0b3979e82ce8ee0e7130d80fa8adc924404b3f6b",
+        "id": "暮蝶-虹吸",
+        "url": "/abilities/暮蝶-虹吸.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/暮蝶-霞染.png",
+        "bytes": 3400,
+        "sha256": "0256ce45353e22c4a4c89a7fb5ba382036e5852d8b51d6dded58b8c9509e8b4b",
+        "id": "暮蝶-霞染",
+        "url": "/abilities/暮蝶-霞染.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/海神-乱涌.png",
+        "bytes": 4772,
+        "sha256": "35f2eedb3e7f07f2c92e51f566108a599e4e37b225864b3d2c0eee50c9050144",
+        "id": "海神-乱涌",
+        "url": "/abilities/海神-乱涌.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/海神-怒涛.png",
+        "bytes": 4767,
+        "sha256": "548d30be4f5c76f792ebdbb88a1a3bef1a3ee3598da3ebf8722b12b2522da9e4",
+        "id": "海神-怒涛",
+        "url": "/abilities/海神-怒涛.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/海神-海盾.png",
+        "bytes": 8148,
+        "sha256": "8369d549200badd77737f1930f09593c33b42e2280301c8d98477464d4f04459",
+        "id": "海神-海盾",
+        "url": "/abilities/海神-海盾.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/海神-狂潮.png",
+        "bytes": 5728,
+        "sha256": "2c5e27434b73448062e66ae1958fccacdb199c8e54426fffa63c614ac1620b40",
+        "id": "海神-狂潮",
+        "url": "/abilities/海神-狂潮.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/炼狱-天基光束.png",
+        "bytes": 7120,
+        "sha256": "117584be1621b76a06765537b3c4725a50c0ab2b568d9ff5963a24c825dbbdf2",
+        "id": "炼狱-天基光束",
+        "url": "/abilities/炼狱-天基光束.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/炼狱-振奋信标.png",
+        "bytes": 4755,
+        "sha256": "4c077e6a4256e62fb6ee7e1020036df073503713f4769ef6693b9a6cf9d2d97e",
+        "id": "炼狱-振奋信标",
+        "url": "/abilities/炼狱-振奋信标.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/炼狱-燃烧榴弹.png",
+        "bytes": 4347,
+        "sha256": "9155e33acbf55d088e71d89ffa32546197aebfc916930304589ec2f45c1d59ee",
+        "id": "炼狱-燃烧榴弹",
+        "url": "/abilities/炼狱-燃烧榴弹.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/炼狱-空投烟幕.png",
+        "bytes": 2328,
+        "sha256": "0369f1681bd8c22b46cbaac50434965cb49cc0c67fb1530d41c2a44d978b6f1d",
+        "id": "炼狱-空投烟幕",
+        "url": "/abilities/炼狱-空投烟幕.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/猎枭-寻敌箭.png",
+        "bytes": 6711,
+        "sha256": "bca09af68c3c2dec234bc8b1ea2c6da89b41e7ee791325b00f6f88aee9b88727",
+        "id": "猎枭-寻敌箭",
+        "url": "/abilities/猎枭-寻敌箭.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/猎枭-枭型无人机.png",
+        "bytes": 3154,
+        "sha256": "cd2d3d87b56a9cc0cd3579e471d0c25ff9a423b9653719f9933d66c5541fad65",
+        "id": "猎枭-枭型无人机",
+        "url": "/abilities/猎枭-枭型无人机.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/猎枭-狂猎之怒.png",
+        "bytes": 5482,
+        "sha256": "3da47fc173e42f16c1da9c84c25570b9db9a91caf128242f279f0e88a497b069",
+        "id": "猎枭-狂猎之怒",
+        "url": "/abilities/猎枭-狂猎之怒.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/猎枭-雷击箭.png",
+        "bytes": 4004,
+        "sha256": "7d7a7dfc5261197d543ee6f0a52c04702be12064f9ed9ae8de3881782c481039",
+        "id": "猎枭-雷击箭",
+        "url": "/abilities/猎枭-雷击箭.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/盖可-嗨爆全场.png",
+        "bytes": 6445,
+        "sha256": "ef010d865eb6e8d46613020a2985114703c8c54e31a7006f50b24e7b720df082",
+        "id": "盖可-嗨爆全场",
+        "url": "/abilities/盖可-嗨爆全场.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/盖可-无敌超鲨.png",
+        "bytes": 6927,
+        "sha256": "4f8416f1a99e735b9d1da0789d57adda03538a170770e92f8e7704ca0f138335",
+        "id": "盖可-无敌超鲨",
+        "url": "/abilities/盖可-无敌超鲨.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/盖可-炫晕光波.png",
+        "bytes": 8027,
+        "sha256": "69ae92c01f507776a81c5d0a443fb9bed827193ce3db6830fbe0053b108b414a",
+        "id": "盖可-炫晕光波",
+        "url": "/abilities/盖可-炫晕光波.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/盖可-顽皮搭档.png",
+        "bytes": 7032,
+        "sha256": "2aced3a0809560c5ace3f0a9aaf6efc36a5ac077c0e3d9df34a34a4914992240",
+        "id": "盖可-顽皮搭档",
+        "url": "/abilities/盖可-顽皮搭档.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/禁灭-噬源体.png",
+        "bytes": 24286,
+        "sha256": "33edd49d68d63cd566ff7116b9ee927405c8758139feede526fc89f107096d0a",
+        "id": "禁灭-噬源体",
+        "url": "/abilities/禁灭-噬源体.png",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "path": "public/abilities/禁灭-完全进化.png",
+        "bytes": 26481,
+        "sha256": "4cc252d18965a91b6d4f5c5b22609992d06f94de821b813bea979d5edd2ea052",
+        "id": "禁灭-完全进化",
+        "url": "/abilities/禁灭-完全进化.png",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "path": "public/abilities/禁灭-涡流折跃.png",
+        "bytes": 17720,
+        "sha256": "6332eb9e2faaa0c71b79d6cad30b68f03c835e045ebf426ba180b8446cee969b",
+        "id": "禁灭-涡流折跃",
+        "url": "/abilities/禁灭-涡流折跃.png",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "path": "public/abilities/禁灭-裂变残片.png",
+        "bytes": 19416,
+        "sha256": "e16ed639bb8f4bd6a51f02a66ebc7e6cd649d748e129b77185a1279e4dae669e",
+        "id": "禁灭-裂变残片",
+        "url": "/abilities/禁灭-裂变残片.png",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "path": "public/abilities/维斯-剃刀藤蔓.png",
+        "bytes": 6156,
+        "sha256": "2b7770100a32fe874749362d095385b5143150b02a2a1629a6f5beb544a0cbbe",
+        "id": "维斯-剃刀藤蔓",
+        "url": "/abilities/维斯-剃刀藤蔓.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/维斯-弧光玫瑰.png",
+        "bytes": 5292,
+        "sha256": "2a9344af04150224748c5a8a68e6d3171fbbdc147a0aba2ed13d726d62094455",
+        "id": "维斯-弧光玫瑰",
+        "url": "/abilities/维斯-弧光玫瑰.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/维斯-裁断.png",
+        "bytes": 5455,
+        "sha256": "965764144c01208ffe97557951187a542fc6efdd60c5b9df8bd47dab23a256c2",
+        "id": "维斯-裁断",
+        "url": "/abilities/维斯-裁断.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/维斯-铁棘禁园.png",
+        "bytes": 5128,
+        "sha256": "9f3781e1eb800b14b475e9bbb3962f94fde5dad808d48235c0de0e6a545e102d",
+        "id": "维斯-铁棘禁园",
+        "url": "/abilities/维斯-铁棘禁园.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/芮娜-噬尽.png",
+        "bytes": 5792,
+        "sha256": "7891176eba9db4b4fd848c4e4e3873b06ce8fa3c794d43c83a0628631e92cdbd",
+        "id": "芮娜-噬尽",
+        "url": "/abilities/芮娜-噬尽.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/芮娜-女皇旨令.png",
+        "bytes": 8772,
+        "sha256": "733a8138fd0a8a189c457a57a85f86ad13e37d00d876e21bf5e7443984f24b74",
+        "id": "芮娜-女皇旨令",
+        "url": "/abilities/芮娜-女皇旨令.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/芮娜-睥睨.png",
+        "bytes": 4464,
+        "sha256": "d2a30361ae5f2a97628ffa1a0feb94576cfa8ac63700df1be2f51696fd0b0fce",
+        "id": "芮娜-睥睨",
+        "url": "/abilities/芮娜-睥睨.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/芮娜-逐散.png",
+        "bytes": 7027,
+        "sha256": "3ba9f3c358ec0294e0987f6f3e330dd617d49ab044bcc7630bd7eaf462a5f93e",
+        "id": "芮娜-逐散",
+        "url": "/abilities/芮娜-逐散.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/蝰蛇-毒幕.png",
+        "bytes": 5238,
+        "sha256": "b2499750cdad082e9b9162fa3829e6d6f025aeb8b91ebba598cf24910d28debf",
+        "id": "蝰蛇-毒幕",
+        "url": "/abilities/蝰蛇-毒幕.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/蝰蛇-瘴云.png",
+        "bytes": 4386,
+        "sha256": "b37ee0c7e40f357bd40bf622d1684e5184738bd0a536d67779bd7f860c6b78b9",
+        "id": "蝰蛇-瘴云",
+        "url": "/abilities/蝰蛇-瘴云.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/蝰蛇-蛇吻.png",
+        "bytes": 4152,
+        "sha256": "5b340b535f8caaf9b4543804025c57a813f46a96bd18fce973989775c35533f8",
+        "id": "蝰蛇-蛇吻",
+        "url": "/abilities/蝰蛇-蛇吻.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/蝰蛇-蝰腹.png",
+        "bytes": 4870,
+        "sha256": "1727227575dac11b4d34dd0d798a1985f8e0f404170abdef13fd1e1b58c032d7",
+        "id": "蝰蛇-蝰腹",
+        "url": "/abilities/蝰蛇-蝰腹.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/贤者-再起.png",
+        "bytes": 5468,
+        "sha256": "d73ad87cb3679d9f6389ad6bce287279bef38fa03d4e2a518686100d6da4014e",
+        "id": "贤者-再起",
+        "url": "/abilities/贤者-再起.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/贤者-玉城.png",
+        "bytes": 2737,
+        "sha256": "368ef1cf1aab42ae919b3aa096a95e1b66e3b829fe545aee34583238df96fe85",
+        "id": "贤者-玉城",
+        "url": "/abilities/贤者-玉城.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/贤者-薄冰.png",
+        "bytes": 8288,
+        "sha256": "d4ecc52785dd8f3a43cfe7a6f50446dcc49ab7ed5b96c8491450130ebf2dee3d",
+        "id": "贤者-薄冰",
+        "url": "/abilities/贤者-薄冰.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/贤者-逢春.png",
+        "bytes": 2798,
+        "sha256": "6b152f8d96f12c09a0f9bd318c9c2a9bb565d4c4afaf3fac7499cb25989f4789",
+        "id": "贤者-逢春",
+        "url": "/abilities/贤者-逢春.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/迷核-共振谐律.png",
+        "bytes": 20586,
+        "sha256": "5bd74e1f1fc49c16c43a34688f5c09e02728a290bace6446d08e8726db0f841e",
+        "id": "迷核-共振谐律",
+        "url": "/abilities/迷核-共振谐律.png",
+        "width": 350,
+        "height": 350
+      },
+      {
+        "path": "public/abilities/迷核-声波帷幕.png",
+        "bytes": 27227,
+        "sha256": "cc552e18a081bbe5dc3c43f5f833639631dbc32962403f49ce8581ecfd07f293",
+        "id": "迷核-声波帷幕",
+        "url": "/abilities/迷核-声波帷幕.png",
+        "width": 350,
+        "height": 350
+      },
+      {
+        "path": "public/abilities/迷核-电音脉冲.png",
+        "bytes": 28099,
+        "sha256": "2a0acbbf16d1188b7e1004775dd45348745e23a5c0fcf53e2ea2f07fe8395ab2",
+        "id": "迷核-电音脉冲",
+        "url": "/abilities/迷核-电音脉冲.png",
+        "width": 350,
+        "height": 350
+      },
+      {
+        "path": "public/abilities/迷核-音脉强袭.png",
+        "bytes": 26469,
+        "sha256": "3c0ed3ab03902d3a794b945eeff938e6b01dcebe49a8cef2e9f7e63c6681b10c",
+        "id": "迷核-音脉强袭",
+        "url": "/abilities/迷核-音脉强袭.png",
+        "width": 350,
+        "height": 350
+      },
+      {
+        "path": "public/abilities/遐思-万念皆空.png",
+        "bytes": 7726,
+        "sha256": "20ffad7f497aeadc4298abb5ca1375ad640f92c66ebc6ec12f77d3d47a98c08b",
+        "id": "遐思-万念皆空",
+        "url": "/abilities/遐思-万念皆空.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/遐思-念落星移.png",
+        "bytes": 6366,
+        "sha256": "f808d49379008b14229569811edbed973a3753bd68f4fe04b03f5170f965f229",
+        "id": "遐思-念落星移",
+        "url": "/abilities/遐思-念落星移.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/遐思-灵光一念.png",
+        "bytes": 7550,
+        "sha256": "da5c81376033056a9b77dbbbe1e3ab30bcb5268acb2159ab540a56d3cec3f50f",
+        "id": "遐思-灵光一念",
+        "url": "/abilities/遐思-灵光一念.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/遐思-身随念动.png",
+        "bytes": 5780,
+        "sha256": "c337f9ac9eca507f97feef0cd1670d8e5d46877e2a9268987f3d0877ad692d4f",
+        "id": "遐思-身随念动",
+        "url": "/abilities/遐思-身随念动.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/钛狐-末日审判.png",
+        "bytes": 9111,
+        "sha256": "aaab2362eb505f6f3465e47d7e511f67f95fd15b833aafd5c9a1095025ce12b2",
+        "id": "钛狐-末日审判",
+        "url": "/abilities/钛狐-末日审判.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/钛狐-潜袭爬虫.png",
+        "bytes": 5291,
+        "sha256": "d3e3ff2f7063eb6bf2d77717042338ec6102db50ed7eb39eb025b5c49900fcf2",
+        "id": "钛狐-潜袭爬虫",
+        "url": "/abilities/钛狐-潜袭爬虫.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/钛狐-特快专递.png",
+        "bytes": 6830,
+        "sha256": "7f48a51776a1feb4a1a3fa351be104849d5f9cd393f17bd495339406aef4f592",
+        "id": "钛狐-特快专递",
+        "url": "/abilities/钛狐-特快专递.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/钛狐-精准投放.png",
+        "bytes": 6357,
+        "sha256": "3bbdbe9ba0f4d96dbf8edbb0265e91489b94042209b9c474862f8fce68eab8f4",
+        "id": "钛狐-精准投放",
+        "url": "/abilities/钛狐-精准投放.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/钢锁-声感陷阱.png",
+        "bytes": 7505,
+        "sha256": "10dc3ca3dfd96addcc52d5f2983e1bad32acd77ad1fac8c5bc9963300e105781",
+        "id": "钢锁-声感陷阱",
+        "url": "/abilities/钢锁-声感陷阱.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/钢锁-断魂索道.png",
+        "bytes": 6028,
+        "sha256": "78f484e0a847825c3ca5885e3c6f0b1dd6b61986da814959a94b07cc657871ce",
+        "id": "钢锁-断魂索道",
+        "url": "/abilities/钢锁-断魂索道.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/钢锁-重力捕网.png",
+        "bytes": 7749,
+        "sha256": "937aaa568ccdf52a7d81af9afb8e535e998eea4530dac89af56c23680e2d9ae9",
+        "id": "钢锁-重力捕网",
+        "url": "/abilities/钢锁-重力捕网.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/钢锁-阻域屏障.png",
+        "bytes": 4726,
+        "sha256": "fa1922078bab2ace9723d3e3563a9fdda6c4bca7d0483184c30170b798e91f0b",
+        "id": "钢锁-阻域屏障",
+        "url": "/abilities/钢锁-阻域屏障.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/铁臂-剧震余波.png",
+        "bytes": 6097,
+        "sha256": "4f0a7ded8a67ce2e72e8ddf43fac7c5afa98387594c5347d85bb4b1cba68ebe5",
+        "id": "铁臂-剧震余波",
+        "url": "/abilities/铁臂-剧震余波.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/铁臂-山崩地陷.png",
+        "bytes": 7965,
+        "sha256": "1f1f7b7151cfeb0d2ab5cf12c5c53551a21990efd7ad4244f0ba3f2e546f9246",
+        "id": "铁臂-山崩地陷",
+        "url": "/abilities/铁臂-山崩地陷.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/铁臂-惊雷卷地.png",
+        "bytes": 7309,
+        "sha256": "bbf987794e720d58e512e7c29e8e655e3449c0339bd2a6a5aca5cd85c0ee5b70",
+        "id": "铁臂-惊雷卷地",
+        "url": "/abilities/铁臂-惊雷卷地.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/铁臂-闪点爆破.png",
+        "bytes": 5697,
+        "sha256": "fc99fb189a80212ac921cc0074bfcebaa4679965133694800ea274aabe78117b",
+        "id": "铁臂-闪点爆破",
+        "url": "/abilities/铁臂-闪点爆破.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/零-战术监控.png",
+        "bytes": 4156,
+        "sha256": "88e71f529227b695b3b7d3ef34d260a99665a28c852f6d9ba5b6a738687bd9ad",
+        "id": "零-战术监控",
+        "url": "/abilities/零-战术监控.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/零-神经取析.png",
+        "bytes": 4760,
+        "sha256": "9c1066246963bfe9f0684c2a7ca7dba42e9d401353ee2af2b1b7476cfb8480bc",
+        "id": "零-神经取析",
+        "url": "/abilities/零-神经取析.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/零-赛博囚笼.png",
+        "bytes": 5526,
+        "sha256": "49d79e15f6f8402e4fa4b4443ef1d5c4e821feea8bf88f39f854795176ec67d6",
+        "id": "零-赛博囚笼",
+        "url": "/abilities/零-赛博囚笼.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/零-震慑绊线.png",
+        "bytes": 3108,
+        "sha256": "eb415130ad587842c72ab3afe6e6543e5e98bd0eb37a1cd582bc3cf861d9979a",
+        "id": "零-震慑绊线",
+        "url": "/abilities/零-震慑绊线.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/雷兹-彩雷飞溅.png",
+        "bytes": 5132,
+        "sha256": "66f2e862697859b8ee11074fe00581ac2f8198015f5f2cec8d536025d64b12bf",
+        "id": "雷兹-彩雷飞溅",
+        "url": "/abilities/雷兹-彩雷飞溅.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/雷兹-惊喜翻腾.png",
+        "bytes": 2655,
+        "sha256": "e180075abe413b8a29d5d5f5f99618887f04e35b97346621ee48dc55bb3bc1ac",
+        "id": "雷兹-惊喜翻腾",
+        "url": "/abilities/雷兹-惊喜翻腾.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/雷兹-晚安焰火.png",
+        "bytes": 6431,
+        "sha256": "6cc6b2312b28951b8327566cbed2068da15de78f99aba94fc2531c8f68d61505",
+        "id": "雷兹-晚安焰火",
+        "url": "/abilities/雷兹-晚安焰火.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/雷兹-花车巡游.png",
+        "bytes": 5884,
+        "sha256": "aebb9043573357e1fef1b1682e983948b29a2b27f93fc124747c602c9d8fef14",
+        "id": "雷兹-花车巡游",
+        "url": "/abilities/雷兹-花车巡游.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/霓虹-充能疾驰.png",
+        "bytes": 5337,
+        "sha256": "58df42cb5fb15c17f522d2fe359f18dcd8aa7938d08cc5ba77f63b3f65c18bf8",
+        "id": "霓虹-充能疾驰",
+        "url": "/abilities/霓虹-充能疾驰.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/霓虹-超限暴走.png",
+        "bytes": 2035,
+        "sha256": "60e4eb7c301a6f1292eb0d60361b631d06252cbd49ad119e99a5ce3952e6ce9d",
+        "id": "霓虹-超限暴走",
+        "url": "/abilities/霓虹-超限暴走.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/霓虹-闪电弹球.png",
+        "bytes": 4359,
+        "sha256": "3af8aca43a49785be807786851cf5c3bb9a340869a9ce3193a879ce0ec6f6f18",
+        "id": "霓虹-闪电弹球",
+        "url": "/abilities/霓虹-闪电弹球.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/霓虹-高速通道.png",
+        "bytes": 5196,
+        "sha256": "f30a030f81715a45f720cbf4f8e0031933c71a4ca4590d8d7536407aef0e4351",
+        "id": "霓虹-高速通道",
+        "url": "/abilities/霓虹-高速通道.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/黑梦-夜临.png",
+        "bytes": 7590,
+        "sha256": "d758c8ebdce45322a879c4fceaaa0ce515cae0cede578ee1ae9a485eba9af26f",
+        "id": "黑梦-夜临",
+        "url": "/abilities/黑梦-夜临.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/黑梦-幽爪.png",
+        "bytes": 6189,
+        "sha256": "9e4abfc49cbab2d60c5481162434d4cb13d3c81863d86b33ac72525b51232c07",
+        "id": "黑梦-幽爪",
+        "url": "/abilities/黑梦-幽爪.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/黑梦-诡眼.png",
+        "bytes": 5714,
+        "sha256": "6d6ea18956d119428ebfc8210fa40eb166491a84cd275673c0a7062a1626f445",
+        "id": "黑梦-诡眼",
+        "url": "/abilities/黑梦-诡眼.png",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "path": "public/abilities/黑梦-黯兽.png",
+        "bytes": 5248,
+        "sha256": "c46caeeeeb1035b0cd8d3456cb4468ddbacce977c48cc057d751e63fec257582",
+        "id": "黑梦-黯兽",
+        "url": "/abilities/黑梦-黯兽.png",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "knownGaps": [
+    {
+      "url": "/abilities/不死鸟-热度上升.png",
+      "file": "abilities/不死鸟-热度上升.png",
+      "reason": "基准中原有的缺失回退文件；主技能图标已走 override 本地路径，不回退到这些文件"
+    },
+    {
+      "url": "/abilities/猎枭-诡秘神射手.png",
+      "file": "abilities/猎枭-诡秘神射手.png",
+      "reason": "基准中原有的缺失回退文件；主技能图标已走 override 本地路径，不回退到这些文件"
+    },
+    {
+      "url": "/abilities/蝰蛇-毒素.png",
+      "file": "abilities/蝰蛇-毒素.png",
+      "reason": "基准中原有的缺失回退文件；主技能图标已走 override 本地路径，不回退到这些文件"
+    }
+  ]
+}

@@ -8,6 +8,7 @@
  */
 
 import { BaseLineup, LineupPoint } from '../types/lineup';
+import { localizeLegacySkillIconUrl } from '../utils/assetUrls';
 
 export const normalizeLineup = (raw: any, mapNameZhToEn: Record<string, string>): BaseLineup => {
   const pick = (a: any, b: any) => (a !== undefined ? a : b);
@@ -18,7 +19,7 @@ export const normalizeLineup = (raw: any, mapNameZhToEn: Record<string, string>)
     mapName: mapNameZhToEn[mapNameRaw] || mapNameRaw,
     agentName: pick(raw.agent_name, raw.agentName),
     agentIcon: pick(raw.agent_icon, raw.agentIcon),
-    skillIcon: pick(raw.skill_icon, raw.skillIcon),
+    skillIcon: localizeLegacySkillIconUrl(pick(raw.skill_icon, raw.skillIcon)),
     side: pick(raw.side, 'attack'),
     abilityIndex: pick(raw.ability_index, raw.abilityIndex),
     agentPos: pick(raw.agent_pos, raw.agentPos),
@@ -58,7 +59,7 @@ export const normalizePoint = (raw: any, mapNameZhToEn: Record<string, string>):
   agentIcon: raw.agent_icon ?? null,
   side: raw.side || 'attack',
   abilityIndex: raw.ability_index ?? null,
-  skillIcon: raw.skill_icon ?? null,
+  skillIcon: localizeLegacySkillIconUrl(raw.skill_icon ?? null),
   pos: raw.pos,
   title: raw.title || '',
   label: raw.label ?? null,
