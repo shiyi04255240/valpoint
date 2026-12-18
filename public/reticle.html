@@ -532,7 +532,6 @@
             els.canvas.addEventListener('touchstart', handleTouchStart, { passive: false });
             window.addEventListener('touchmove', handleTouchMove, { passive: false });
             window.addEventListener('touchend', handleMouseUp);
-            window.addEventListener('touchend', handleMouseUp);
             els.canvas.addEventListener('contextmenu', handleContextMenu);
             window.addEventListener('keydown', handleKeyDown);
 
@@ -1378,7 +1377,6 @@
 
                 state.drawing.isDrawing = false;
                 state.drawing.currentPath = [];
-                render();
                 render();
                 return;
             }
