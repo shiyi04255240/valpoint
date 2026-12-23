@@ -1,0 +1,41 @@
+{
+    "name": "ValoPlant",
+    "short_name": "ValoPlant",
+    "description": "Create Valorant strategies collaboratively and in real time with ValoPlant - the premier Valorant strategy, lineup and replay tool. Use drag & drop to arrange agents and abilities on the map, and import your .vrf replays to watch any round back in 2D with your team, with an AI match review of every game from an AI coach.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#090f14",
+    "theme_color": "#090f14",
+    "orientation": "landscape-primary",
+    "prefer_related_applications": true,
+    "related_applications": [
+        {
+            "platform": "play",
+            "id": "valoplant.gg"
+        }
+    ],
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}

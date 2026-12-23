@@ -9,6 +9,7 @@
 
 import React, { useState, useMemo, useEffect } from 'react';
 import { User } from '@supabase/supabase-js';
+import { SkillMap } from '../skill-map/SkillMap';
 import LeafletMap from '../../components/LeafletMap';
 import QuickActions from '../../components/QuickActions';
 import LibrarySwitchButton from '../../components/LibrarySwitchButton';
@@ -34,6 +35,8 @@ import type { LinkedItem, PointTool } from './controllers/usePointController';
 
 /** 个人库地图：独立的站位 / 落点与新增页工具（数据库未升级时为空对象） */
 export type PointMapProps = {
+  skillLinks?: BaseLineup[];
+  skillPoints?: LineupPoint[];
   points?: LineupPoint[];
   focusedPointId?: string | null;
   onFocusPoint?: (id: string | null) => void;
@@ -189,6 +192,8 @@ const MainView: React.FC<Props> = ({ activeTab, clearSelection, pointPanel, left
   const isTabletHybrid = isTabletLandscape || isPadPortrait;
   const isAndroidMobile = isMobile && !isPadPortrait;
   const isDesktop = !isMobile && !isTabletLandscape;
+  const [skillsOpen, setSkillsOpen] = useState(false);
+  useEffect(() => { if (activeTab !== 'view') setSkillsOpen(false); }, [activeTab]);
   const [isMobileAgentPickerOpen, setIsMobileAgentPickerOpen] = useState(false);
   const [isMobileMapPickerOpen, setIsMobileMapPickerOpen] = useState(false);
   const [isMobileLineupListOpen, setIsMobileLineupListOpen] = useState(false);
@@ -253,7 +258,36 @@ const MainView: React.FC<Props> = ({ activeTab, clearSelection, pointPanel, left
         />
       )}
 
+      {skillsOpen && activeTab === 'view' ? (
+        <SkillMap
+          key={JSON.stringify({map: left.selectedMap?.displayName ?? '', agent: left.selectedAgent?.displayName, side: left.selectedSide})}
+          scope={{map: left.selectedMap?.displayName ?? '', agent: left.selectedAgent?.displayName, side: left.selectedSide}}
+          links={map.pointMap.skillLinks ?? map.lineups}
+          points={map.pointMap.skillPoints}
+          move={map.pointMap.onPointMove}
+          exit={() => setSkillsOpen(false)}
+        >
+          <a href="/board.html" target="_blank" rel="noopener noreferrer" className="px-2 text-sm text-teal-300">战术板 ↗</a>
+          {isMobile && <>
+            <button onClick={() => setIsMobileMapPickerOpen(true)}>{left.getMapDisplayName(left.selectedMap?.displayName || '') || '地图'}</button>
+            <button onClick={() => setIsMobileAgentPickerOpen(true)}>{left.selectedAgent?.displayName || '全部英雄'}</button>
+          </>}
+          <select aria-label="攻防" value={left.selectedSide} onChange={e => left.setSelectedSide(e.target.value as 'all' | 'attack' | 'defense')}>
+            <option value="all">全部攻防</option><option value="attack">进攻</option><option value="defense">防守</option>
+          </select>
+        </SkillMap>
+      ) : (<>
       <div className="flex-1 relative bg-[#0f1923] z-0 border-l border-r border-white/10">
+        {activeTab === 'view' && left.selectedMap && (
+          <div className="sm-entry">
+            <button type="button" aria-pressed="true">点位地图</button>
+            <button type="button" onClick={() => {
+              clearSelection();
+              setIsTabletRightPanelOpen(false);
+              setSkillsOpen(true);
+            }}>技能地图</button>
+          </div>
+        )}
         <LeafletMap
           mapIcon={map.mapIcon}
           mapCover={map.mapCover}
@@ -391,7 +425,7 @@ const MainView: React.FC<Props> = ({ activeTab, clearSelection, pointPanel, left
               {/* 左侧：Logo */}
               <a href="/" className="flex items-center gap-2">
                 <img src="/logo.svg" alt="ValPoint" className="w-6 h-6" />
-                <span className="text-white font-bold">ValPoint</span>
+                <span className="text-white font-bold">ValPoint <small className="text-xs text-teal-300">v2.0</small></span>
               </a>
               {/* 右侧：GitHub & Wiki */}
               <div className="flex items-center gap-4">
@@ -424,15 +458,16 @@ const MainView: React.FC<Props> = ({ activeTab, clearSelection, pointPanel, left
             {/* 第二行：个人库/共享库 + 用户信息（原有内容下移） */}
             <div className="absolute top-16 left-3 z-10">
               <div className="flex bg-black/60 backdrop-blur-sm rounded-xl border border-white/10 p-1.5">
-                <div className="px-4 h-[32px] flex items-center justify-center rounded-lg text-sm font-medium bg-[#ff4655] text-white">
+                <div className="px-2 h-[32px] flex items-center justify-center rounded-lg text-sm font-medium bg-[#ff4655] text-white">
                   个人库
                 </div>
                 <a
                   href={sharedLibraryUrl || '#'}
-                  className="px-4 h-[32px] flex items-center justify-center rounded-lg text-sm font-medium transition-all text-gray-400 hover:text-white"
+                  className="px-2 h-[32px] flex items-center justify-center rounded-lg text-sm font-medium transition-all text-gray-400 hover:text-white"
                 >
                   共享库
                 </a>
+                  <a href="/board.html" target="_blank" rel="noopener noreferrer" className="px-2 h-[32px] flex items-center text-sm text-teal-300">战术板</a>
               </div>
             </div>
 
@@ -736,6 +771,7 @@ const MainView: React.FC<Props> = ({ activeTab, clearSelection, pointPanel, left
         />
       )}
 
+      </>)}
       <MobileAgentPicker
         isOpen={isMobileAgentPickerOpen}
         onClose={() => setIsMobileAgentPickerOpen(false)}

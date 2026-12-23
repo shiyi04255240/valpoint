@@ -11,6 +11,9 @@ export type LineupSide = 'attack' | 'defense';
 export type LibraryMode = 'personal' | 'shared';
 
 export type LineupPosition = {
+  angle?: number | null;
+  /** ValoPlant 地图上相对落点的折线偏移，以进攻视角的 1000 单位画布为准。 */
+  waveOffsets?: {x:number;y:number}[];
   lat: number;
   lng: number;
 };

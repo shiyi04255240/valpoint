@@ -9,6 +9,7 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import { User } from '@supabase/supabase-js';
+import { SkillMap } from '../../features/skill-map/SkillMap';
 import LeafletMap from '../../components/LeafletMap';
 import LeftPanel from '../../components/LeftPanel';
 import SharedRightPanel from './SharedRightPanel';
@@ -69,6 +70,8 @@ function SharedMainView({ user, onSignOut, setAlertMessage, setViewingImage, onR
     const isTabletHybrid = isTabletLandscape || isPadPortrait;
     const isAndroidMobile = isMobile && !isPadPortrait;
     const isDesktop = !isMobile && !isTabletLandscape;
+    const [skillsOpen, setSkillsOpen] = useState(false);
+    useEffect(() => { if (activeTab !== 'view') setSkillsOpen(false); }, [activeTab]);
     const [isMobileAgentPickerOpen, setIsMobileAgentPickerOpen] = useState(false);
     const [isMobileMapPickerOpen, setIsMobileMapPickerOpen] = useState(false);
     const [isMobileLineupListOpen, setIsMobileLineupListOpen] = useState(false);
@@ -165,8 +168,35 @@ function SharedMainView({ user, onSignOut, setAlertMessage, setViewingImage, onR
                 />
             )}
 
-            <div className={`flex-1 relative bg-[#0f1923] z-0 ${!isMobile ? 'border-l border-r border-white/10' : ''}`}>
-                <LeafletMap
+            {skillsOpen && activeTab === 'view' ? (
+        <SkillMap
+          key={JSON.stringify({map: controller.selectedMap?.displayName ?? '', agent: controller.selectedAgent?.displayName, side: controller.selectedSide, author: controller.selectedSharedUserId})}
+          scope={{map: controller.selectedMap?.displayName ?? '', agent: controller.selectedAgent?.displayName, side: controller.selectedSide, author: controller.selectedSharedUserId}}
+          links={controller.lineups}
+          exit={() => setSkillsOpen(false)}
+        >
+          <a href="/board.html" target="_blank" rel="noopener noreferrer" className="px-2 text-sm text-teal-300">战术板 ↗</a>
+          {isMobile && <>
+            <button onClick={() => setIsMobileMapPickerOpen(true)}>{controller.getMapDisplayName(controller.selectedMap?.displayName || '') || '地图'}</button>
+            <button onClick={() => setIsMobileAgentPickerOpen(true)}>{controller.selectedAgent?.displayName || '全部英雄'}</button>
+          </>}
+          <select aria-label="攻防" value={controller.selectedSide} onChange={e => controller.setSelectedSide(e.target.value as 'all' | 'attack' | 'defense')}>
+            <option value="all">全部攻防</option><option value="attack">进攻</option><option value="defense">防守</option>
+          </select>
+        </SkillMap>
+      ) : (<>
+      <div className={`flex-1 relative bg-[#0f1923] z-0 ${!isMobile ? 'border-l border-r border-white/10' : ''}`}>
+                {activeTab === 'view' && controller.selectedMap && (
+          <div className="sm-entry">
+            <button type="button" aria-pressed="true">点位地图</button>
+            <button type="button" onClick={() => {
+              controller.setSelectedLineupId(null);
+              setIsTabletRightPanelOpen(false);
+              setSkillsOpen(true);
+            }}>技能地图</button>
+          </div>
+        )}
+        <LeafletMap
                     mapIcon={controller.mapIcon}
                     mapCover={controller.mapCover}
                     activeTab="view"
@@ -197,11 +227,7 @@ function SharedMainView({ user, onSignOut, setAlertMessage, setViewingImage, onR
                 {!isMobile && (
                     <>
                         <div className={`absolute z-10 flex items-center ${isTabletLandscape ? 'top-2 left-2 gap-2 origin-top-left scale-[0.86]' : 'top-3 left-3 gap-3'}`}>
-                            {user && (
-                                <LibrarySwitchButton
-                                    currentLibrary="shared"
-                                />
-                            )}
+                            <LibrarySwitchButton currentLibrary="shared" />
 
 
 
@@ -281,7 +307,7 @@ function SharedMainView({ user, onSignOut, setAlertMessage, setViewingImage, onR
                             {/* 左侧：Logo */}
                             <a href="/" className="flex items-center gap-2">
                                 <img src="/logo.svg" alt="ValPoint" className="w-6 h-6" />
-                                <span className="text-white font-bold">ValPoint</span>
+                                <span className="text-white font-bold">ValPoint <small className="text-xs text-teal-300">v2.0</small></span>
                             </a>
                             {/* 右侧：GitHub & Wiki */}
                             <div className="flex items-center gap-4">
@@ -316,17 +342,18 @@ function SharedMainView({ user, onSignOut, setAlertMessage, setViewingImage, onR
                             <div className="flex bg-black/60 backdrop-blur-sm rounded-xl border border-white/10 p-1.5">
                                 <a
                                     href={personalLibraryUrl || '/'}
-                                    className="px-4 h-[32px] flex items-center justify-center rounded-lg text-sm font-medium transition-all text-gray-400 hover:text-white"
+                                    className="px-2 h-[32px] flex items-center justify-center rounded-lg text-sm font-medium transition-all text-gray-400 hover:text-white"
                                 >
                                     个人库
                                 </a>
 
                                 <div
-                                    className={`px-4 h-[32px] flex items-center justify-center rounded-lg text-sm font-medium transition-colors ${controller.currentSubscription.id === 'local' ? 'bg-[#17b890] text-white' : 'bg-[#ff4655] text-white'
+                                    className={`px-2 h-[32px] flex items-center justify-center rounded-lg text-sm font-medium transition-colors ${controller.currentSubscription.id === 'local' ? 'bg-[#17b890] text-white' : 'bg-[#ff4655] text-white'
                                         }`}
                                 >
                                     共享库
                                 </div>
+                  <a href="/board.html" target="_blank" rel="noopener noreferrer" className="px-2 h-[32px] flex items-center text-sm text-teal-300">战术板</a>
                             </div>
                         </div>
 
@@ -470,11 +497,7 @@ function SharedMainView({ user, onSignOut, setAlertMessage, setViewingImage, onR
                         />
 
                         <div className="absolute top-2 left-[74px] z-20 origin-top-left scale-[0.9] flex items-center gap-2">
-                            {user && (
-                                <LibrarySwitchButton
-                                    currentLibrary="shared"
-                                />
-                            )}
+                            <LibrarySwitchButton currentLibrary="shared" />
                             <CompactUserCard
                                 user={user}
                                 onSignOut={onSignOut}
@@ -648,7 +671,8 @@ function SharedMainView({ user, onSignOut, setAlertMessage, setViewingImage, onR
                 />
             )}
 
-            <MapPickerModal
+            </>)}
+      <MapPickerModal
                 isOpen={controller.isMapModalOpen}
                 maps={controller.maps}
                 selectedMap={controller.selectedMap}

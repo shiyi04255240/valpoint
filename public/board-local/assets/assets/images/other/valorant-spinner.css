@@ -1,0 +1,143 @@
+.valorant-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.loader-box {
+  width: 90px;
+  height: 90px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* L-Brackets framing the spinner */
+.corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #ece8e1;
+  opacity: 0.3;
+  animation: pulse-corner 2s infinite;
+}
+
+.top-left { 
+  top: 0; left: 0; 
+  border-right: none; border-bottom: none; 
+  animation-delay: 0s; 
+}
+.top-right { 
+  top: 0; right: 0; 
+  border-left: none; border-bottom: none; 
+  animation-delay: 0.5s; 
+}
+.bottom-right { 
+  bottom: 0; right: 0; 
+  border-left: none; border-top: none; 
+  animation-delay: 1s; 
+}
+.bottom-left { 
+  bottom: 0; left: 0; 
+  border-right: none; border-top: none; 
+  animation-delay: 1.5s; 
+}
+
+/* The Outer Chamfered Hollow Square */
+.square-outer {
+  width: 60px;
+  height: 60px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* Snappy cubic-bezier matches the game's sharp UI transitions */
+  animation: val-spin-outer 4s infinite cubic-bezier(0.85, 0, 0.15, 1);
+}
+
+.square-outer-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #ece8e1;
+  /* Chopped top-left and bottom-right corners */
+  clip-path: polygon(25% 0, 100% 0, 100% 75%, 75% 100%, 0 100%, 0 25%);
+}
+
+/* Creates the hollowed out center */
+.square-outer-bg::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: calc(100% - 6px); /* 3px border */
+  height: calc(100% - 6px);
+  background: #0f1923; /* Change this if your app background isn't #0f1923 */
+  /* Adjusted percentages keep the border thickness even on the diagonal */
+  clip-path: polygon(30% 0, 100% 0, 100% 70%, 70% 100%, 0 100%, 0 30%);
+}
+
+/* The Solid Inner Red Square */
+.square-inner {
+  position: relative;
+  z-index: 1;
+  width: 20px;
+  height: 20px;
+  background: #ff4655;
+  clip-path: polygon(25% 0, 100% 0, 100% 75%, 75% 100%, 0 100%, 0 25%);
+  animation: val-spin-inner 4s infinite cubic-bezier(0.85, 0, 0.15, 1);
+}
+
+/* The typography mirroring the Valorant client */
+.loading-text {
+  color: #ece8e1;
+  font-family: 'Arial', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  margin-top: 35px;
+  /* Visual alignment fix for letter-spacing */
+  transform: translateX(0.25em); 
+  animation: text-glitch 4s infinite;
+}
+
+/* =========================================
+   KEYFRAMES 
+========================================= */
+
+/* Spins outward in snappy 90-degree stops */
+@keyframes val-spin-outer {
+  0%, 15% { transform: rotate(0deg); }
+  25%, 40% { transform: rotate(90deg); }
+  50%, 65% { transform: rotate(180deg); }
+  75%, 90% { transform: rotate(270deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Counter-rotates, scales, and pulses colors */
+@keyframes val-spin-inner {
+  0%, 15% { transform: rotate(0deg) scale(1); background: #ff4655; }
+  25%, 40% { transform: rotate(-90deg) scale(1.3); background: #ece8e1; }
+  50%, 65% { transform: rotate(-180deg) scale(1); background: #ff4655; }
+  75%, 90% { transform: rotate(-270deg) scale(1.3); background: #ece8e1; }
+  100% { transform: rotate(-360deg) scale(1); background: #ff4655; }
+}
+
+/* Sends a red pulse in a circle around the L-brackets */
+@keyframes pulse-corner {
+  0%, 100% { opacity: 0.3; border-color: #ece8e1; }
+  50% { opacity: 1; border-color: #ff4655; }
+}
+
+/* A slight glitch effect on the text */
+@keyframes text-glitch {
+  0%, 95% { opacity: 1; transform: translateX(0.25em); color: #ece8e1; }
+  96% { opacity: 0.8; transform: translateX(0.35em); color: #ff4655; }
+  97% { opacity: 1; transform: translateX(0.15em); color: #ece8e1; }
+  98% { opacity: 0.8; transform: translateX(0.35em); color: #ff4655; }
+  99% { opacity: 1; transform: translateX(0.2em); color: #ece8e1; }
+  100% { opacity: 1; transform: translateX(0.25em); color: #ece8e1; }
+}

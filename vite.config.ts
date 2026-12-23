@@ -24,6 +24,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
+        board: resolve(__dirname, 'board.html'),
         main: resolve(__dirname, 'index.html'), // 共享库 (默认首页)
         personal: resolve(__dirname, 'user.html'), // 个人库
         admin: resolve(__dirname, 'admin.html'),

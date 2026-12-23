@@ -7,8 +7,7 @@
  * - 组合子组件并提供可配置项。
  */
 
-import React, { useState, useEffect } from 'react';
-import { getSystemSettings } from '../lib/systemSettings';
+import React from 'react';
 
 interface LibrarySwitchButtonProps {
     currentLibrary: 'personal' | 'shared';
@@ -16,35 +15,9 @@ interface LibrarySwitchButtonProps {
     onSharedClick?: () => void;
 }
 const LibrarySwitchButton: React.FC<LibrarySwitchButtonProps> = ({ currentLibrary, hideSharedButton = false, onSharedClick }) => {
-    const [personalUrl, setPersonalUrl] = useState<string>('');
-    const [sharedUrl, setSharedUrl] = useState<string>('');
-    const [isLoading, setIsLoading] = useState(true);
-
-    useEffect(() => {
-        async function loadSettings() {
-            setIsLoading(true);
-
-            const envSharedUrl = (window as any).__ENV__?.VITE_SHARED_LIBRARY_URL
-                || import.meta.env.VITE_SHARED_LIBRARY_URL
-                || '';
-
-            const envPersonalUrl = (window as any).__ENV__?.VITE_PERSONAL_LIBRARY_URL
-                || import.meta.env.VITE_PERSONAL_LIBRARY_URL
-                || '';
-
-            const settings = await getSystemSettings();
-            if (settings) {
-                setPersonalUrl(envPersonalUrl || '/user.html');
-                setSharedUrl(envSharedUrl || '/');
-            } else {
-                setPersonalUrl(envPersonalUrl || '/user.html');
-                setSharedUrl(envSharedUrl || '/');
-            }
-            setIsLoading(false);
-        }
-        loadSettings();
-    }, []);
-
+    const env = (window as Window & { __ENV__?: Record<string,string> }).__ENV__;
+    const personalUrl = env?.VITE_PERSONAL_LIBRARY_URL || import.meta.env.VITE_PERSONAL_LIBRARY_URL || '/user.html';
+    const sharedUrl = env?.VITE_SHARED_LIBRARY_URL || import.meta.env.VITE_SHARED_LIBRARY_URL || '/';
     const isPersonalActive = currentLibrary === 'personal';
 
     const containerStyle: React.CSSProperties = {
@@ -53,8 +26,8 @@ const LibrarySwitchButton: React.FC<LibrarySwitchButtonProps> = ({ currentLibrar
         justifyContent: 'center', // 说明：确保居中。
         gap: 0, // 说明：间距为 0。
         padding: '8px',
-        width: '166px',
-        height: '54px',
+        width: 'auto', flexWrap: 'wrap', minHeight: '54px',
+        height: 'auto',
         backgroundColor: 'rgba(0, 0, 0, 0.7)',
         backdropFilter: 'blur(4px)',
         borderRadius: '12px',
@@ -78,16 +51,8 @@ const LibrarySwitchButton: React.FC<LibrarySwitchButtonProps> = ({ currentLibrar
         transition: 'all 0.2s ease',
     };
 
-    if (isLoading) {
-        return (
-            <div style={containerStyle}>
-                <div style={{ ...buttonBaseStyle, color: '#6b7280' }}>加载中...</div>
-            </div>
-        );
-    }
-
     if (hideSharedButton && currentLibrary === 'personal') {
-        return null;
+        return <a href="/board.html" target="_blank" rel="noopener noreferrer" style={{ ...buttonBaseStyle, color: '#70ecd4', backgroundColor: '#172632' }}>战术板</a>;
     }
 
     return (
@@ -132,8 +97,7 @@ const LibrarySwitchButton: React.FC<LibrarySwitchButtonProps> = ({ currentLibrar
             )}
 
             {!isPersonalActive ? (
-                <div
-                    onClick={onSharedClick}
+                <button type="button" disabled={!onSharedClick} onClick={onSharedClick}
                     style={{
                         ...buttonBaseStyle,
                         backgroundColor: '#17b890',
@@ -143,7 +107,7 @@ const LibrarySwitchButton: React.FC<LibrarySwitchButtonProps> = ({ currentLibrar
                     title={onSharedClick ? '点击切换订阅源' : undefined}
                 >
                     共享库
-                </div>
+                </button>
             ) : (
                 <a
                     href={sharedUrl || '#'}
@@ -171,6 +135,7 @@ const LibrarySwitchButton: React.FC<LibrarySwitchButtonProps> = ({ currentLibrar
                     共享库
                 </a>
             )}
+            <a href="/board.html" target="_blank" rel="noopener noreferrer" style={{ ...buttonBaseStyle, color: "#70ecd4" }}>战术板</a>
         </div>
     );
 };

@@ -7,7 +7,7 @@
  * - 管理新增页的工具（放站位 / 放落点 / 连线）和对应的编辑弹窗、确认弹窗状态。
  */
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useRef, useCallback, useEffect, useMemo, useState } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
 import { buildLocalLink, buildLocalPoint, createLinkApi, createPointWithIdApi, deletePointApi, updatePointApi } from '../../../services/points';
 import { deleteLineupApi, updateLineupApi } from '../../../services/lineups';
@@ -532,27 +532,39 @@ export function usePointController({
     [pointById, tool, linkSourceId, editPoint, connect],
   );
 
+  const moves = useRef(new Map<string, { tail: Promise<void>; saved: LineupPosition }>());
   const handlePointMove = useCallback(
-    async (pointId: string, pos: LineupPosition) => {
-      if (!guard()) return;
-      const before = pointById[pointId]?.pos;
-      // 先移动，再后台写库；失败回滚到原位置
-      perfStart('point:moveWrite');
-      setPoints((prev) => prev.map((p) => (p.id === pointId ? { ...p, pos } : p)));
-      void updatePointApi(pointId, { pos }, mapNameZhToEn)
-        .then(() => {
-          perfEnd('point:moveWrite');
-          perfStart('point:backgroundRefresh');
-          void refresh().then(() => perfEnd('point:backgroundRefresh'));
-        })
-        .catch((e) => {
-          perfEnd('point:moveWrite');
-          console.error(e);
-          if (before) setPoints((prev) => prev.map((p) => (p.id === pointId ? { ...p, pos: before } : p)));
-          setAlertMessage('移动失败，请重试');
-        });
+    (pointId: string, pos: LineupPosition) => {
+      const original = pointById[pointId]?.pos;
+      if (!guard() || !original) return;
+      const pending = moves.current;
+      const record = pending.get(pointId) ?? { tail: Promise.resolve(), saved: original };
+      pending.set(pointId, record);
+      setPoints(prev => prev.map(p => p.id === pointId ? { ...p, pos } : p));
+      const job = record.tail.then(async () => {
+        try {
+          const saved = await updatePointApi(pointId, { pos }, mapNameZhToEn);
+          record.saved = saved.pos;
+          setLineups(prev => prev.map(line => {
+            if (line.landId === pointId) return { ...line, skillPos: saved.pos };
+            if (line.standId === pointId) return { ...line, agentPos: saved.pos };
+            return line;
+          }));
+        } catch (error) {
+          console.error(error);
+          if (record.tail === job) {
+            const fallback = record.saved;
+            setPoints(prev => prev.map(p => p.id === pointId ? { ...p, pos: fallback } : p));
+            setAlertMessage('保存未完成，请刷新后核对点位和关联路线。');
+          }
+        } finally {
+          if (record.tail === job) pending.delete(pointId);
+        }
+      });
+      record.tail = job;
+      return job;
     },
-    [guard, pointById, mapNameZhToEn, refresh, setAlertMessage],
+    [guard, pointById, mapNameZhToEn, setPoints, setLineups, setAlertMessage],
   );
 
   /** 从详情面板出发去连线：切到新增页并选好起点 */

@@ -1,0 +1,440 @@
+const communityTitleMap = new Map([
+    ["en", "Community Valorant Strategies & Top-Rated Strats | ValoPlant"],
+    ["de", "Community Valorant Strategien & Top-Taktiken | ValoPlant"],
+    ["es", "Estrategias de la Comunidad y Tácticas Populares | ValoPlant"],
+    ["fr", "Stratégies de la Communauté et Meilleures Tactiques | ValoPlant"],
+    ["id", "Strategi Komunitas Valorant & Strategi Terpopuler | ValoPlant"],
+    ["ja", "Valorant コミュニティ戦術・人気ストラット | ValoPlant"],
+    ["ko", "발로란트 커뮤니티 전략 및 인기 전술 | 발로플랜트"],
+    ["pl", "Strategie Społeczności Valorant i Top Taktyki | ValoPlant"],
+    ["pt", "Estratégias da Comunidade e Táticas Populares | ValoPlant"],
+    ["tr", "Topluluk Valorant Stratejileri ve En İyi Taktikler | ValoPlant"],
+    ["zh", "Valorant 社区策略与高分战术 | ValoPlant"],
+    ["ar", "استراتيجيات مجتمع فالورانت وأفضل الخطط | ValoPlant"],
+    ["it", "Strategie della Community e Tattiche Popolari | ValoPlant"],
+    ["ru", "Командные стратегии сообщества Valorant | ValoPlant"],
+    ["fil", "Valorant Community Strategies at Sikat na Strats | ValoPlant"],
+    ["vi", "Chiến thuật Cộng đồng Valorant & Top Chiến thuật | ValoPlant"],
+    ["th", "แผนการเล่นชุมชน Valorant และกลยุทธ์ยอดนิยม | ValoPlant"],
+]);
+
+const communityDescriptionMap = new Map([
+    ["en", "Explore top-rated Valorant strategies from the community. Discover pro team executes, creative tactics, and share your own strats with the world."],
+    ["de", "Entdecke top-bewertete Valorant-Strategien der Community. Finde Pro-Team-Executes, kreative Taktiken und teile deine eigenen Strats mit der Welt."],
+    ["es", "Explora las mejores estrategias de la comunidad de Valorant. Descubre ejecuciones de equipos pro, tácticas creativas y comparte tus estrategias."],
+    ["fr", "Explorez les meilleures stratégies Valorant de la communauté. Découvrez des tactiques d'équipes pro et partagez vos propres stratégies."],
+    ["id", "Jelajahi strategi Valorant terbaik dari komunitas. Temukan eksekusi tim pro, taktik kreatif, dan bagikan strategi Anda sendiri kepada dunia."],
+    ["ja", "コミュニティによる高評価のValorant戦略を探索。プロチームの戦術やクリエイティブな作戦を見つけ、自分の戦略を世界と共有しましょう。"],
+    ["ko", "커뮤니티의 인기 발로란트 전략을 살펴보세요. 프로 팀의 전술과 창의적인 전략을 발견하고 여러분의 전략을 세상과 공유하세요."],
+    ["pl", "Przeglądaj najlepiej oceniane strategie Valorant od społeczności. Odkryj taktyki pro zespołów i dziel się własnymi strategiami ze światem."],
+    ["pt", "Explora as melhores estratégias de Valorant da comunidade. Descobre táticas de equipas pro, execuções criativas e partilha as tuas próprias strats."],
+    ["tr", "Topluluktan en iyi Valorant stratejilerini keşfedin. Profesyonel ekip taktiklerini bulun ve kendi stratejilerinizi dünyayla paylaşın."],
+    ["zh", "探索社区高分 Valorant 战术。发现职业战队的配合、创意策略，并向世界分享你自己的战术。"],
+    ["ar", "استكشف أفضل استراتيجيات فالورانت من المجتمع. اكتشف خطط الفرق المحترفة، والتكتيكات الإبداعية، وشارك استراتيجياتك الخاصة مع العالم."],
+    ["it", "Esplora le migliori strategie Valorant della community. Scopri tattiche pro, esecuzioni creative e condividi i tuoi strat con tutto il mondo."],
+    ["ru", "Изучайте лучшие стратегии Valorant от сообщества. Находите командные тактики, креативные розыгрыши и делитесь своими планами со всем миром."],
+    ["fil", "Galugarin ang top-rated na Valorant strategies mula sa komunidad. Tuklasin ang mga pro team executes at ibahagi ang iyong sariling strats sa mundo."],
+    ["vi", "Khám phá các chiến thuật Valorant hàng đầu từ cộng đồng. Tìm kiếm các bài đánh chuyên nghiệp và chia sẻ chiến thuật của riêng bạn với thế giới."],
+    ["th", "สำรวจแผนการเล่น Valorant ยอดนิยมจากชุมชน ค้นพบแทคติกจากทีมโปร แผนการเล่นที่สร้างสรรค์ และแบ่งปันแผนของคุณเองให้โลกได้รับรู้"]
+]);
+
+const communityKeywordsMap = new Map([
+    ["en", "community valorant strategies, top rated valorant strats, professional valorant tactics, shared valorant lineups, best valorant team executes, valorant strat database"],
+    ["de", "community valorant strategien, top-bewertete taktiken, professionelle valorant strats, geteilte lineups, beste team-executes, valorant strategie-datenbank"],
+    ["es", "estrategias de la comunidad valorant, tácticas mejor valoradas, estrategias profesionales, alineaciones compartidas, mejores ejecuciones de equipo, base de datos de tácticas"],
+    ["fr", "stratégies de la communauté valorant, tactiques les mieux notées, strats professionnelles, lineups partagés, meilleures exécutions d'équipe, base de données de stratégies"],
+    ["id", "strategi komunitas valorant, taktik valorant terbaik, strategi profesional, lineup bersama, eksekusi tim terbaik, database strategi valorant"],
+    ["ja", "valorant コミュニティ戦略, 人気の戦術, プロのストラット, 共有された定点, チームエグゼキュート, valorant 戦略データベース"],
+    ["ko", "발로란트 커뮤니티 전략, 인기 전술, 프로급 전략, 공유된 라인업, 최고의 팀 엑시큐트, 발로란트 전략 데이터베이스"],
+    ["pl", "strategie społeczności valorant, najlepiej oceniane taktyki, profesjonalne straty, udostępnione lineupy, najlepsze egzekucje zespołowe, baza strategii valorant"],
+    ["pt", "estratégias da comunidade valorant, táticas mais votadas, estratégias profissionais, lineups partilhados, melhores execuções de equipa, base de dados de táticas"],
+    ["tr", "topluluk valorant stratejileri, en iyi taktikler, profesyonel stratejiler, paylaşılan lineup'lar, en iyi takım oyunları, valorant strateji veritabanı"],
+    ["zh", "valorant 社区策略, 高分战术, 专业团队策略, 共享技能定位点, 最佳团队配合, valorant 战术数据库"],
+    ["ar", "استراتيجيات مجتمع فالورانت، أفضل الخطط تقييماً، تكتيكات احترافية، خطط مشتركة، أفضل تنفيذ للفريق، قاعدة بيانات استراتيجيات فالورانت"],
+    ["it", "strategie della community valorant, tattiche più votate, strategie professionali, lineup condivisi, migliori esecuzioni di squadra, database tattiche valorant"],
+    ["ru", "стратегии сообщества valorant, популярные тактики, профессиональные стратегии, общие лайнапы, лучшие командные розыгрыши, база стратегий"],
+    ["fil", "valorant community strategies, sikat na valorant strats, propesyonal na taktika, shared lineups, pinakamahusay na team executes, valorant strat database"],
+    ["vi", "chiến thuật cộng đồng valorant, chiến thuật được xếp hạng cao, chiến thuật chuyên nghiệp, lineup chia sẻ, bài đánh đội tốt nhất, cơ sở dữ liệu chiến thuật"],
+    ["th", "แผนการเล่นชุมชน valorant, แผนการเล่นยอดนิยม, แทคติกมือโปร, ไลน์อัพที่แชร์, การบุกทีมที่ดีที่สุด, ฐานข้อมูลแผนการเล่น valorant"]
+]);
+const communityTag1Map = new Map([
+    ["en", "Valorant Pistol Round Strategies & Tactics"],
+    ["de", "Valorant Pistol-Runde Strategien & Taktiken"],
+    ["es", "Estrategias para la Ronda de Pistolas en Valorant"],
+    ["fr", "Stratégies de Round Pistolet Valorant"],
+    ["id", "Strategi Ronde Pistol Valorant Terpopuler"],
+    ["ja", "Valorant ピストルラウンド戦術ガイド"],
+    ["ko", "발로란트 피스톨 라운드 전술 및 공략"],
+    ["pl", "Strategie Rundy Pistoletowej w Valorant"],
+    ["pt", "Estratégias para a Ronda de Pistolas no Valorant"],
+    ["tr", "Valorant Tabanca Raundu Stratejileri"],
+    ["zh", "Valorant 手枪局专业战术指南"],
+    ["ar", "استراتيجيات جولة المسدسات في فالورانت"],
+    ["it", "Strategie per il Round di Pistole su Valorant"],
+    ["ru", "Тактики для пистолетных раундов в Valorant"],
+    ["fil", "Mga Strategy sa Valorant Pistol Round"],
+    ["vi", "Chiến thuật Vòng súng lục trong Valorant"],
+    ["th", "แผนการเล่นรอบปืนพก Valorant ระดับมือโปร"]
+]);
+
+const communityTag2Map = new Map([
+    ["en", "Valorant Eco Round Management & Strats"],
+    ["de", "Valorant Eco-Runde Management & Strategien"],
+    ["es", "Estrategias de Ronda Eco en Valorant"],
+    ["fr", "Stratégies de Round Éco Valorant"],
+    ["id", "Strategi Ronde Eco Valorant"],
+    ["ja", "Valorant エコラウンドの戦い方"],
+    ["ko", "발로란트 이코 라운드 운영법"],
+    ["pl", "Zarządzanie Rundą Eco w Valorant"],
+    ["pt", "Gestão de Ronda Eco no Valorant"],
+    ["tr", "Valorant Eko Raundu Yönetimi"],
+    ["zh", "Valorant 经济局管理与战术"],
+    ["ar", "إدارة الجولات الاقتصادية في فالورانت"],
+    ["it", "Gestione Round Eco su Valorant"],
+    ["ru", "Эко-раунды: стратегии и экономика Valorant"],
+    ["fil", "Valorant Eco Round Strats"],
+    ["vi", "Chiến thuật Vòng tiết kiệm Valorant"],
+    ["th", "การจัดการรอบประหยัด Valorant"]
+]);
+
+const communityTag3Map = new Map([
+    ["en", "Valorant Semi-Buy Round Tactical Options"],
+    ["de", "Valorant Semi-Buy Taktische Optionen"],
+    ["es", "Opciones Tácticas de Compra Parcial"],
+    ["fr", "Tactiques de Semi-achat Valorant"],
+    ["id", "Opsi Taktis Semi Buy Valorant"],
+    ["ja", "Valorant セミバイの戦術オプション"],
+    ["ko", "발로란트 세미 바이 라운드 전술"],
+    ["pl", "Opcje Taktyczne Semi Buy w Valorant"],
+    ["pt", "Opções Táticas de Compra Parcial"],
+    ["tr", "Valorant Yarım Satın Alma Taktikleri"],
+    ["zh", "Valorant 半起局战术选择"],
+    ["ar", "خيارات الشراء الجزئي التكتيكية في فالورانت"],
+    ["it", "Opzioni Tattiche per l'Acquisto Parziale"],
+    ["ru", "Тактики для полу-бай раундов в Valorant"],
+    ["fil", "Valorant Semi Buy Tactics"],
+    ["vi", "Phương án đánh Vòng mua nửa tiền"],
+    ["th", "แทคติกสำหรับรอบซื้อกึ่งประหยัด"]
+]);
+
+const communityTag4Map = new Map([
+    ["en", "Valorant Full Buy Executes & Setups"],
+    ["de", "Valorant Full-Buy Executes & Setups"],
+    ["es", "Ejecuciones y Setups de Compra Completa"],
+    ["fr", "Exécutions et Setups Full-achat Valorant"],
+    ["id", "Eksekusi & Setup Full Buy Valorant"],
+    ["ja", "Valorant フルバイのセットアップと実行"],
+    ["ko", "발로란트 풀 바이 라운드 실행 및 셋업"],
+    ["pl", "Pełne Wyposażenie: Taktyki Full Buy"],
+    ["pt", "Execuções e Setups de Compra Total"],
+    ["tr", "Valorant Tam Satın Alma Taktikleri"],
+    ["zh", "Valorant 全起局同步与战术"],
+    ["ar", "تنفيذ عمليات الشراء الكامل في فالورانت"],
+    ["it", "Esecuzioni e Setup per l'Acquisto Completo"],
+    ["ru", "Фулл-бай: лучшие экзекюты и сетапы"],
+    ["fil", "Full Buy Executes sa Valorant"],
+    ["vi", "Bài đánh Vòng mua đủ đồ Valorant"],
+    ["th", "การบุกรอบซื้อเต็มและเซ็ตอัพทีม"]
+]);
+
+const communityTag5Map = new Map([
+    ["en", "Valorant Attack Strategies & Map Control"],
+    ["de", "Valorant Angriffs-Strategien & Map-Control"],
+    ["es", "Estrategias de Ataque y Control de Mapa"],
+    ["fr", "Stratégies d'Attaque et Contrôle de Carte"],
+    ["id", "Strategi Serangan & Kontrol Peta Valorant"],
+    ["ja", "Valorant アタック戦術とマップコントロール"],
+    ["ko", "발로란트 공격 전략 및 맵 컨트롤"],
+    ["pl", "Strategie Ataku i Kontrola Mapy w Valorant"],
+    ["pt", "Estrategias de Ataque e Controlo de Mapa"],
+    ["tr", "Valorant Saldırı Stratejileri ve Harita Kontrolü"],
+    ["zh", "Valorant 进攻战术与地图掌控"],
+    ["ar", "استراتيجيات الهجوم والسيطرة على الخريطة"],
+    ["it", "Strategie di Attacco e Controllo Mappa"],
+    ["ru", "Тактики атаки и контроль карты в Valorant"],
+    ["fil", "Valorant Attack at Map Control"],
+    ["vi", "Chiến thuật Tấn công và Kiểm soát Bản đồ"],
+    ["th", "แผนการบุกและการคุมพื้นที่แผนที่"]
+]);
+
+const communityTag6Map = new Map([
+    ["en", "Valorant Defensive Setups & Site Holds"],
+    ["de", "Valorant Verteidigungs-Setups & Site-Holds"],
+    ["es", "Setups Defensivos y Defensa de Puntos"],
+    ["fr", "Setups Défensifs et Défense de Site"],
+    ["id", "Setup Pertahanan & Penjagaan Site Valorant"],
+    ["ja", "Valorant 防衛セットアップとサイト維持"],
+    ["ko", "발로란트 방어 셋업 및 사이트 수비"],
+    ["pl", "Setupy Obronne i Trzymanie Site'ów"],
+    ["pt", "Setups Defensivos e Defesa de Sites"],
+    ["tr", "Valorant Savunma Dizilimleri ve Site Tutma"],
+    ["zh", "Valorant 防守布防与包点固守"],
+    ["ar", "تجهيزات الدفاع وحماية الموقع في فالورانت"],
+    ["it", "Setup Difensivi e Difesa dei Site"],
+    ["ru", "Оборонительные сетапы и удержание точек"],
+    ["fil", "Defensive Setups sa Valorant"],
+    ["vi", "Cách phòng thủ và Giữ Site trong Valorant"],
+    ["th", "เซ็ตอัพเกมรับและการกันไซต์ Valorant"]
+]);
+
+const communityTag7Map = new Map([
+    ["en", "Aggressive Valorant Plays & Entry Strats"],
+    ["de", "Aggressive Valorant Plays & Entry-Strats"],
+    ["es", "Jugadas Agresivas y Estrategias de Entrada"],
+    ["fr", "Plays Agressifs et Stratégies d'Entrée"],
+    ["id", "Gaya Bermain Agresif & Strategi Masuk"],
+    ["ja", "アグレッシブなプレイとエントリー戦術"],
+    ["ko", "공격적인 플레이 및 엔트리 전략"],
+    ["pl", "Agresywne Zagrania i Strategie Entry"],
+    ["pt", "Jogadas Agressivas e Estratégias de Entrada"],
+    ["tr", "Agresif Oyunlar ve Giriş Stratejileri"],
+    ["zh", "激进打法与突破战术指引"],
+    ["ar", "اللعب الهجومي واستراتيجيات الدخول"],
+    ["it", "Giocate Aggressive e Strategie di Entry"],
+    ["ru", "Агрессивный стиль игры и тактики входа"],
+    ["fil", "Aggressive Plays sa Valorant"],
+    ["vi", "Lối đánh Hổ báo và Chiến thuật chiếm site"],
+    ["th", "การเล่นเชิงรุกและแทคติกการเข้าทำ"]
+]);
+
+const communityTag8Map = new Map([
+    ["en", "Passive Valorant Tactics & Reactive Play"],
+    ["de", "Passive Valorant Taktiken & Reaktives Spiel"],
+    ["es", "Tácticas Pasivas y Juego Reactivo"],
+    ["fr", "Tactiques Passives et Jeu Réactif"],
+    ["id", "Taktik Pasif & Gaya Bermain Reaktif"],
+    ["ja", "パッシブな戦術とリアクティブプレイ"],
+    ["ko", "수동적인 전술 및 반응형 플레이"],
+    ["pl", "Pasywne Taktyki i Gra Reaktywna"],
+    ["pt", "Táticas Pasivas e Jogo Reativo"],
+    ["tr", "Pasif Taktikler ve Tepkisel Oyun"],
+    ["zh", "被动打法与反制战术"],
+    ["ar", "التكتيكات الهادئة واللعب الارتكاسي"],
+    ["it", "Tattiche Passive e Gioco Reattivo"],
+    ["ru", "Пассивные тактики и реактивный стиль"],
+    ["fil", "Passive Tactics sa Valorant"],
+    ["vi", "Chiến thuật Thụ động và Lối chơi Phản ứng"],
+    ["th", "แทคติกเชิงรับและการเล่นแบบตั้งรับ"]
+]);
+
+const communityTag9Map = new Map([
+    ["en", "Standard Valorant Default Strategies"],
+    ["de", "Standard Valorant Default-Strategien"],
+    ["es", "Estrategias de Default Estándar en Valorant"],
+    ["fr", "Stratégies Default Standards Valorant"],
+    ["id", "Strategi Default Standar Valorant"],
+    ["ja", "Valorant 標準的なデフォルト戦術"],
+    ["ko", "표준 발로란트 디폴트 운영"],
+    ["pl", "Standardowe Strategie Default w Valorant"],
+    ["pt", "Estratégias Default Padrão no Valorant"],
+    ["tr", "Standart Valorant Varsayılan Stratejileri"],
+    ["zh", "Valorant 常规默认打法与控制"],
+    ["ar", "استراتيجيات اللعب الافتراضي في فالورانت"],
+    ["it", "Strategie di Default Standard su Valorant"],
+    ["ru", "Стандартные дефолтные стратегии Valorant"],
+    ["fil", "Standard Valorant Default Strats"],
+    ["vi", "Chiến thuật Mặc định Chuẩn Valorant"],
+    ["th", "แผนการเล่นพื้นฐาน Valorant"]
+]);
+
+const communityTag10Map = new Map([
+    ["en", "Fast Execute Tactics & Site Rushes"],
+    ["de", "Schnelle Executes & Site-Rushes"],
+    ["es", "Ejecuciones Rápidas y Rushes a Punto"],
+    ["fr", "Exécutions Rapides et Rushes de Site"],
+    ["id", "Taktik Eksekusi Cepat & Rush Site"],
+    ["ja", "ラッシュ戦術と高速サイト制圧"],
+    ["ko", "빠른 실행 전략 및 사이트 러쉬"],
+    ["pl", "Szybkie Ataki: Executes i Rushe"],
+    ["pt", "Execuções Rápidas e Rushes de Site"],
+    ["tr", "Hızlı Uygulama Taktikleri ve Site Baskınları"],
+    ["zh", "快攻战术与包点 Rush 指南"],
+    ["ar", "تكتيكات التنفيذ السريع واقتحام المواقع"],
+    ["it", "Esecuzioni Rapide e Rush nei Site"],
+    ["ru", "Быстрые экзекюты и раши точек"],
+    ["fil", "Fast Execute at Site Rush sa Valorant"],
+    ["vi", "Chiến thuật Đánh nhanh và Rush Site"],
+    ["th", "แทคติกการบุกเร็วและการรีบเข้าไซต์"]
+]);
+
+const communityTag11Map = new Map([
+    ["en", "Slow Play Strategies & Information Gathering"],
+    ["de", "Langsames Spiel & Informationsbeschaffung"],
+    ["es", "Juego Lento y Recopilación de Información"],
+    ["fr", "Jeu Lent et Prise d'Informations"],
+    ["id", "Strategi Slow Play & Pencarian Informasi"],
+    ["ja", "スロープレイと情報収集の戦術"],
+    ["ko", "슬로우 플레이 전략 및 정보 수집"],
+    ["pl", "Powolna Gra i Zbieranie Informacji"],
+    ["pt", "Estratégias de Jogo Lento e Informação"],
+    ["tr", "Yavaş Oyun ve Bilgi Toplama Stratejileri"],
+    ["zh", "慢节奏拉扯与信息侦察战术"],
+    ["ar", "استراتيجيات اللعب البطيء وجمع المعلومات"],
+    ["it", "Gioco Lento e Raccolta Informazioni"],
+    ["ru", "Медленная игра и сбор информации"],
+    ["fil", "Slow Play at Info Gathering sa Valorant"],
+    ["vi", "Chiến thuật Đánh chậm và Thu thập Thông tin"],
+    ["th", "แผนการเล่นช้าและการเก็บข้อมูลฝั่งตรงข้าม"]
+]);
+
+const communityTag12Map = new Map([
+    ["en", "Valorant Post-Plant Utility & Lineups"],
+    ["de", "Valorant Post-Plant Utility & Lineups"],
+    ["es", "Utilidad y Alineaciones Post-plant"],
+    ["fr", "Utilitaires et Lineups Post-plant"],
+    ["id", "Utilitas & Lineup Post-Plant Valorant"],
+    ["ja", "Valorant ポストプラントの定点とスキル運用"],
+    ["ko", "발로란트 포스트 플랜트 유틸리티 및 라인업"],
+    ["pl", "Post-plant: Umiejętności i Lineupy"],
+    ["pt", "Utilitários e Lineups Pós-plant"],
+    ["tr", "Valorant Kurulum Sonrası Yetenekler"],
+    ["zh", "Valorant 下包后技能定位与防拆战术"],
+    ["ar", "مهارات وخطط ما بعد الزرع في فالورانت"],
+    ["it", "Utility e Lineup Post-plant su Valorant"],
+    ["ru", "Пост-плант: лайнапы и использование способностей"],
+    ["fil", "Post-Plant Utility at Lineups sa Valorant"],
+    ["vi", "Kỹ năng và Lineup Hậu đặt Spike"],
+    ["th", "การใช้สกิลและไลน์อัพหลังวางสไปค์"]
+]);
+
+const communityTag13Map = new Map([
+    ["en", "Site Retake Strategies & Team Coordination"],
+    ["de", "Site Retake-Strategien & Team-Koordination"],
+    ["es", "Estrategias de Retake y Coordinación de Equipo"],
+    ["fr", "Stratégies de Retake et Coordination d'Équipe"],
+    ["id", "Strategi Retake & Koordinasi Tim"],
+    ["ja", "サイトのリテイク戦術とチーム連携"],
+    ["ko", "사이트 리테이크 전략 및 팀 협력"],
+    ["pl", "Strategie Retake i Koordynacja Zespołu"],
+    ["pt", "Estratégias de Retake e Coordenação de Equipa"],
+    ["tr", "Geri Alma Stratejileri ve Takım Koordinasyonu"],
+    ["zh", "包点回防战术与团队协同"],
+    ["ar", "استراتيجيات استعادة المواقع وتنسيق الفريق"],
+    ["it", "Strategie di Retake e Coordinazione Team"],
+    ["ru", "Ретейк точек и командная координация"],
+    ["fil", "Retake Strategies at Team Coordination"],
+    ["vi", "Chiến thuật Chiếm lại Site và Phối hợp Đội"],
+    ["th", "แผนการยึดพื้นที่คืนและการประสานงานทีม"]
+]);
+
+const communityTag14Map = new Map([
+    ["en", "Valorant Fake Strategies & Rotations"],
+    ["de", "Valorant Fake-Strategien & Rotationen"],
+    ["es", "Estrategias de Amago y Rotaciones"],
+    ["fr", "Stratégies de Fake et Rotations Valorant"],
+    ["id", "Strategi Fake & Rotasi Valorant"],
+    ["ja", "Valorant フェイク戦術とローテーション"],
+    ["ko", "발로란트 페이크 전략 및 로테이션"],
+    ["pl", "Strategie Fake i Rotacje w Valorant"],
+    ["pt", "Estratégias de Fake e Rotações"],
+    ["tr", "Valorant Sahte Hamleler ve Rotasyonlar"],
+    ["zh", "Valorant 假打诱敌与转点战术"],
+    ["ar", "استراتيجيات التمويه والتدوير في فالورانت"],
+    ["it", "Strategie di Fake e Rotazioni su Valorant"],
+    ["ru", "Фейковые стратегии и ротации в Valorant"],
+    ["fil", "Fake Strategies at Rotations sa Valorant"],
+    ["vi", "Chiến thuật Đánh giả và Đảo Site"],
+    ["th", "แผนการหลอกล่อและการสลับตำแหน่ง"]
+]);
+
+const communityTag15Map = new Map([
+    ["en", "Map Split Strategies & Crossfires"],
+    ["de", "Map Split-Strategien & Crossfires"],
+    ["es", "Estrategias de Split y Fuego Cruzado"],
+    ["fr", "Stratégies de Split et Crossfires"],
+    ["id", "Strategi Split & Crossfire Peta"],
+    ["ja", "マップのスプリット戦術とクロスファイア"],
+    ["ko", "맵 스플릿 전략 및 교차 사격"],
+    ["pl", "Strategie Split i Crossfire'y"],
+    ["pt", "Estrategias de Split e Crossfire"],
+    ["tr", "Harita Bölünme Stratejileri ve Çapraz Ateş"],
+    ["zh", "地图分路夹击与交叉火力战术"],
+    ["ar", "استراتيجيات الانقسام وتداخل النيران"],
+    ["it", "Strategie di Split e Crossfire"],
+    ["ru", "Сплит-атаки и перекрестный огонь"],
+    ["fil", "Split Strategies at Crossfire sa Valorant"],
+    ["vi", "Chiến thuật Đánh tách và Chéo cánh"],
+    ["th", "แผนการแยกบุกและการยิงประสาน"]
+]);
+
+const communityTag16Map = new Map([
+    ["en", "Valorant Lurking Guides & Timing Tips"],
+    ["de", "Valorant Lurking-Guides & Timing-Tipps"],
+    ["es", "Guías de Lurking y Consejos de Timing"],
+    ["fr", "Guides de Lurking et Conseils de Timing"],
+    ["id", "Panduan Lurking & Tips Timing Valorant"],
+    ["ja", "Valorant ラークのガイドとタイミング"],
+    ["ko", "발로란트 러킹 가이드 및 타이밍 팁"],
+    ["pl", "Poradnik Lurkowania i Timingi w Valorant"],
+    ["pt", "Guias de Lurking e Dicas de Timing"],
+    ["tr", "Valorant Sinsi Oyun Rehberleri ve Zamanlama"],
+    ["zh", "Valorant 断后摸人指南与时机技巧"],
+    ["ar", "دليل التسلل ونصائح التوقيت في فالورانت"],
+    ["it", "Guida al Lurking e Consigli sul Timing"],
+    ["ru", "Гайд по люркингу и советы по таймингам"],
+    ["fil", "Lurking Guide at Timing Tips sa Valorant"],
+    ["vi", "Hướng dẫn Rình rập và Mẹo về Thời điểm"],
+    ["th", "คู่มือการลอบสังหารและเทคนิคเรื่องเวลา"]
+]);
+
+const communityTag17Map = new Map([
+    ["en", "Ranked & Competitive Valorant Strategies"],
+    ["de", "Ranked & Competitive Valorant Strategien"],
+    ["es", "Estrategias Competitivas y para Ranked"],
+    ["fr", "Stratégies de Matchs Compétitifs Valorant"],
+    ["id", "Strategi Kompetitif & Ranked Valorant"],
+    ["ja", "コンペティティブとランクマッチの戦略"],
+    ["ko", "랭크 및 경쟁전용 발로란트 전략"],
+    ["pl", "Strategie Rankingowe i Kompetytywne"],
+    ["pt", "Estratégias Competitivas e de Ranked"],
+    ["tr", "Dereceli ve Rekabetçi Valorant Stratejileri"],
+    ["zh", "竞技排位赛专业战术指南"],
+    ["ar", "استراتيجيات فالورانت للتنافس والتصنيف"],
+    ["it", "Strategie Competitive e per le Ranked"],
+    ["ru", "Стратегии для рейтинговых и соревновательных игр"],
+    ["fil", "Ranked at Competitive Valorant Strats"],
+    ["vi", "Chiến thuật Đấu Xếp hạng và Cạnh tranh"],
+    ["th", "แผนการเล่นสำหรับโหมดจัดอันดับและแข่งขัน"]
+]);
+
+const communityTag18Map = new Map([
+    ["en", "Pro Team Tactics & Esports Strategies"],
+    ["de", "Pro-Team Taktiken & Esports-Strategien"],
+    ["es", "Tácticas de Equipos Pro y Esports"],
+    ["fr", "Tactiques d'Équipes Pro et Esports"],
+    ["id", "Taktik Tim Pro & Strategi Esports"],
+    ["ja", "プロチームの戦術とeスポーツの戦略"],
+    ["ko", "프로 팀 전술 및 이스포츠 전략"],
+    ["pl", "Taktyki Pro Zespołów i Strategie Esportowe"],
+    ["pt", "Táticas de Equipas Pro e Esports"],
+    ["tr", "Profesyonel Takım Taktikleri ve Espor Stratejileri"],
+    ["zh", "职业战队战术与电竞比赛策略"],
+    ["ar", "تكتيكات الفرق المحترفة واستراتيجيات الرياضة الإلكترونية"],
+    ["it", "Tattiche dei Team Pro e Strategie Esports"],
+    ["ru", "Тактики про-команд и киберспортивные стратегии"],
+    ["fil", "Pro Team Tactics at Esports Strategies"],
+    ["vi", "Chiến thuật Đội chuyên nghiệp và Esports"],
+    ["th", "แทคติกทีมโปรและกลยุทธ์ระดับอีสปอร์ต"]
+]);
+
+const communityTag19Map = new Map([
+    ["en", "Fun Valorant Strategies & Meme Strats"],
+    ["de", "Spaßige Valorant-Strategien & Meme-Strats"],
+    ["es", "Estrategias Divertidas y Memes en Valorant"],
+    ["fr", "Stratégies Fun et Mèmes Valorant"],
+    ["id", "Strategi Seru & Meme Valorant"],
+    ["ja", "ネタ・ミーム系の面白 Valorant 戦略"],
+    ["ko", "재미있는 발로란트 전략 및 밈 전술"],
+    ["pl", "Zabawne Strategie i Memy w Valorant"],
+    ["pt", "Estratégias Divertidas e Memes no Valorant"],
+    ["tr", "Eğlenceli Valorant Stratejileri ve Meme'ler"],
+    ["zh", "Valorant 娱乐局战术与趣味玩法"],
+    ["ar", "استراتيجيات فالورانت الترفيهية والمضحكة"],
+    ["it", "Strategie Divertenti e Meme su Valorant"],
+    ["ru", "Фан-стратегии и мемные тактики Valorant"],
+    ["fil", "Fun at Meme Strategies sa Valorant"],
+    ["vi", "Chiến thuật Giải trí và Hài hước Valorant"],
+    ["th", "แผนการเล่นขำๆ และแทคติกเน้นฮา"]
+]);
+
+const communityTagMaps = [communityTag1Map, communityTag2Map, communityTag3Map, communityTag4Map, communityTag5Map, communityTag6Map, communityTag7Map, communityTag8Map, communityTag9Map, communityTag10Map, communityTag11Map, communityTag12Map, communityTag13Map, communityTag14Map, communityTag15Map, communityTag16Map, communityTag17Map, communityTag18Map, communityTag19Map];

@@ -215,7 +215,7 @@ const LeafletMap: React.FC<Props> = ({
   const transformPos = (pos: any) => {
     if (!pos) return null;
     if (isFlipped) {
-      return { lat: 1000 - pos.lat, lng: 1000 - pos.lng };
+      return { ...pos, lat: 1000 - pos.lat, lng: 1000 - pos.lng };
     }
     return pos;
   };
@@ -223,7 +223,7 @@ const LeafletMap: React.FC<Props> = ({
   const inverseTransformPos = (pos: any) => {
     if (!pos) return null;
     if (isFlipped) {
-      return { lat: 1000 - pos.lat, lng: 1000 - pos.lng };
+      return { ...pos, lat: 1000 - pos.lat, lng: 1000 - pos.lng };
     }
     return pos;
   };
@@ -729,7 +729,7 @@ const LeafletMap: React.FC<Props> = ({
         const marker = L.marker(transformPos(group.pos), {
           icon: createIcon(group.kind === 'stand' ? 'agent' : 'skill', group.icon, { badge: group.linkedKeys.length, label: group.label, className, ring: ringOf(group) }),
           keyboard: false,
-          draggable: true,
+          draggable: !!onPointMove,
           riseOnHover: true,
           title: group.title || '',
           zIndexOffset: isSource ? 1000 : linkedToSource ? 800 : 500,
@@ -744,7 +744,11 @@ const LeafletMap: React.FC<Props> = ({
         });
         marker.on('dragend', (e: any) => {
           const latlng = e.target.getLatLng();
-          if (onPointMove) onPointMove(group.key, inverseTransformPos({ lat: latlng.lat, lng: latlng.lng }));
+          if (!onPointMove || ![latlng.lat, latlng.lng].every(v => Number.isFinite(v) && v >= 0 && v <= 1000)) {
+            e.target.setLatLng(transformPos(group.pos));
+            return;
+          }
+          onPointMove(group.key, inverseTransformPos({ ...group.pos, lat: latlng.lat, lng: latlng.lng }));
         });
         if (onRequestDeletePoint) {
           marker.on('contextmenu', (e: any) => {

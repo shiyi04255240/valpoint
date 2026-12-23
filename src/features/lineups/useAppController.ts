@@ -628,20 +628,22 @@ export function useAppController() {
     pointMap: pointsReady
       ? {
         points: mapPoints,
+        skillPoints: points,
+        skillLinks: orderedLineups,
         focusedPointId: pointController.focusedPointId,
         onFocusPoint: pointController.setFocusedPointId,
         pointTool: pointController.tool,
         linkSourceId: pointController.linkSource?.id ?? null,
         onMapPlace: pointController.handleMapPlace,
         onPointClick: pointController.handleCreatePointClick,
-        onPointMove: pointController.handlePointMove,
+        onPointMove: canEditPoints ? pointController.handlePointMove : undefined,
         onRequestDeletePoint: (id: string) => {
           const target = (mapPoints || []).find((p) => p.id === id);
           if (target) pointController.requestDeletePoint(target);
         },
         standColors,
       }
-      : {},
+      : { skillLinks: orderedLineups },
     pointTools: {
       enabled: pointsReady,
       needsUpgrade: pointsSupported === false,

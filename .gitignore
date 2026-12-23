@@ -30,6 +30,8 @@ docs/.vitepress/dist
 .AppleDouble
 .LSOverride
 Icon?
+!public/board-local/icons/
+!public/board-local/icons/*.png
 ._*
 .Spotlight-V100
 .Trashes

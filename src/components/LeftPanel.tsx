@@ -76,7 +76,8 @@ const LeftPanel: React.FC<Props> = ({
     <div className={`${isTabletCompact ? 'w-64' : 'w-80'} flex-shrink-0 flex flex-col bg-[#1f2326] border-r border-white/10 z-20 shadow-2xl ${className}`.trim()}>
       <div className={`${isTabletCompact ? 'h-14 px-4' : 'h-16 px-6'} flex items-center border-b border-white/5 bg-[#1f2326] shadow-sm flex justify-between gap-3`}>
         <div className="flex items-center gap-3">
-          <img src="/brand-logo.svg" alt="Logo" className={isTabletCompact ? 'w-[142px] h-[28px]' : 'w-[168px] h-[32px]'} />
+          <img src="/brand-logo.svg" alt="Logo" className={isTabletCompact ? 'w-[108px] h-[24px]' : 'w-[132px] h-[28px]'} />
+          <span className="text-xs font-semibold text-teal-300">v2.0</span>
         </div>
         <button
           onClick={openChangelog}

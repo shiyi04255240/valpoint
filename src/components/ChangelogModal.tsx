@@ -42,7 +42,7 @@ const ChangelogModal: React.FC<Props> = ({ isOpen, onClose }) => {
         <div className="space-y-3 text-sm text-gray-200 leading-relaxed max-h-[50vh] overflow-y-auto pr-1">
           {changelogEntries.slice(0, 3).map((entry) => (
             <div key={entry.date} className="bg-white/5 border border-white/10 rounded-lg p-3 space-y-2">
-              <div className="text-[#ff4655] text-xs font-bold uppercase tracking-wider">{entry.date}</div>
+              <div className="text-[#ff4655] text-xs font-bold tracking-wider">{entry.version && entry.version + ' · '}{entry.date}</div>
               <ul className="list-disc list-inside space-y-1 text-gray-100">
                 {entry.items.map((item, idx) => {
                   if (typeof item === 'string') {
