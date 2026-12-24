@@ -16,8 +16,6 @@ type Params = {
   userId: string | null;
   activeTab: ActiveTab;
   setActiveTab: (tab: ActiveTab) => void;
-  fetchLineups: (userId: string) => void;
-  setLineups: (val: BaseLineup[]) => void;
   setSelectedLineupId: (val: string | null) => void;
   setViewingLineup: (val: BaseLineup | null) => void;
   setEditingLineupId: (val: string | null) => void;
@@ -31,8 +29,6 @@ export function useAppLifecycle({
   userId,
   activeTab,
   setActiveTab,
-  fetchLineups,
-  setLineups,
   setSelectedLineupId,
   setViewingLineup,
   setEditingLineupId,
@@ -50,12 +46,6 @@ export function useAppLifecycle({
 
   useEffect(() => {
     if (!userId) return;
-    fetchLineups(userId);
-  }, [fetchLineups, userId]);
-
-  useEffect(() => {
-    if (!userId) return;
-    setLineups([]);
     setSelectedLineupId(null);
     setViewingLineup(null);
     setEditingLineupId(null);
@@ -67,7 +57,6 @@ export function useAppLifecycle({
     setActiveTab,
     setEditingLineupId,
     setIsEditorOpen,
-    setLineups,
     setNewLineupData,
     setPlacingType,
     setSelectedLineupId,

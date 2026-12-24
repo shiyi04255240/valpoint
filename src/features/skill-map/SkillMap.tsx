@@ -40,6 +40,10 @@ export function SkillMap({ scope, links, points, move, exit, children }: Props) 
     [map, agent, side, author, links, points],
   );
   const { graph } = data;
+  const skills = useMemo(
+    () => new Map(graph.lands.map((land) => [land.key, resolveSkill(land)])),
+    [graph],
+  );
   const projectionMap = projection(scope);
   if (!projectionMap)
     return (
@@ -50,7 +54,7 @@ export function SkillMap({ scope, links, points, move, exit, children }: Props) 
   const { screen, world, source, rotation, background, fit } = projectionMap;
   const position = (group: PointGroup) => (preview?.id === group.key ? preview.pos : group.pos);
   const lands = graph.lands.map((land) => {
-    const skill = resolveSkill(land);
+    const skill = skills.get(land.key);
     const pos = position(land);
     const center = screen(pos);
     return {
@@ -104,7 +108,7 @@ export function SkillMap({ scope, links, points, move, exit, children }: Props) 
     if (state.mode !== 'move' && e.timeStamp - d.time < 450) return;
     const { x, y } = pointer(e),
       center = screen(d.land.pos);
-    const geometry = resolveSkill(d.land)?.geometry;
+    const geometry = skills.get(d.land.key)?.geometry;
     if (d.rotate && geometry?.kind === 'curve' && geometry.length && geometry.turn) {
       const direction = rotation ? -fit : fit;
       const offset = { x: direction * (x - center.x), y: direction * (y - center.y) };
@@ -182,6 +186,7 @@ export function SkillMap({ scope, links, points, move, exit, children }: Props) 
             }}
             onPointerCancel={(e) => {
               viewport.end(e);
+              if (drag.current?.pointer !== e.pointerId) return;
               drag.current = undefined;
               setPreview(undefined);
             }}

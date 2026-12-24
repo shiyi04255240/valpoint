@@ -156,7 +156,7 @@ export function useAppController() {
   const handleApplyCustomUserId = () => { };
   const handleResetUserId = () => { };
   const handleConfirmUserAuth = async () => { };
-  const { lineups, setLineups, fetchLineups, points, setPoints, pointsSupported, isLoading } = useLineups(mapNameZhToEn);
+  const { lineups, setLineups, fetchLineups, points, setPoints, pointsSupported, isLoading } = useLineups(mapNameZhToEn, userId);
 
   // Restore Lineup from URL (Deep Link)
   const hasRestoredLineup = React.useRef(false);
@@ -223,8 +223,6 @@ export function useAppController() {
     userId,
     activeTab,
     setActiveTab,
-    fetchLineups,
-    setLineups,
     setSelectedLineupId,
     setViewingLineup,
     setEditingLineupId,

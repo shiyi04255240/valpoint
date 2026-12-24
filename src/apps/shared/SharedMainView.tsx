@@ -9,7 +9,7 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import { User } from '@supabase/supabase-js';
-import { SkillMap } from '../../features/skill-map/SkillMap';
+import { SkillMapPanel } from '../../features/skill-map/SkillMapPanel';
 import LeafletMap from '../../components/LeafletMap';
 import LeftPanel from '../../components/LeftPanel';
 import SharedRightPanel from './SharedRightPanel';
@@ -169,21 +169,16 @@ function SharedMainView({ user, onSignOut, setAlertMessage, setViewingImage, onR
             )}
 
             {skillsOpen && activeTab === 'view' ? (
-        <SkillMap
-          key={JSON.stringify({map: controller.selectedMap?.displayName ?? '', agent: controller.selectedAgent?.displayName, side: controller.selectedSide, author: controller.selectedSharedUserId})}
+        <SkillMapPanel
           scope={{map: controller.selectedMap?.displayName ?? '', agent: controller.selectedAgent?.displayName, side: controller.selectedSide, author: controller.selectedSharedUserId}}
           links={controller.lineups}
           exit={() => setSkillsOpen(false)}
-        >
-          <a href="/board.html" target="_blank" rel="noopener noreferrer" className="px-2 text-sm text-teal-300">战术板 ↗</a>
-          {isMobile && <>
-            <button onClick={() => setIsMobileMapPickerOpen(true)}>{controller.getMapDisplayName(controller.selectedMap?.displayName || '') || '地图'}</button>
-            <button onClick={() => setIsMobileAgentPickerOpen(true)}>{controller.selectedAgent?.displayName || '全部英雄'}</button>
-          </>}
-          <select aria-label="攻防" value={controller.selectedSide} onChange={e => controller.setSelectedSide(e.target.value as 'all' | 'attack' | 'defense')}>
-            <option value="all">全部攻防</option><option value="attack">进攻</option><option value="defense">防守</option>
-          </select>
-        </SkillMap>
+          mobile={isMobile}
+          mapLabel={controller.getMapDisplayName(controller.selectedMap?.displayName || '')}
+          pickMap={() => setIsMobileMapPickerOpen(true)}
+          pickAgent={() => setIsMobileAgentPickerOpen(true)}
+          changeSide={controller.setSelectedSide}
+        />
       ) : (<>
       <div className={`flex-1 relative bg-[#0f1923] z-0 ${!isMobile ? 'border-l border-r border-white/10' : ''}`}>
                 {activeTab === 'view' && controller.selectedMap && (

@@ -14,8 +14,9 @@ export type Scope = {
   author?: string | null;
 };
 export function scopedGraph(scope: Scope, links: BaseLineup[], points?: LineupPoint[]) {
+  const map = mapNameToEnglish(scope.map);
   const visible = (item: BaseLineup | LineupPoint) =>
-    mapNameToEnglish(item.mapName) === mapNameToEnglish(scope.map) &&
+    mapNameToEnglish(item.mapName) === map &&
     (!scope.agent || item.agentName === scope.agent) &&
     (scope.side === 'all' || scope.side === item.side) &&
     (!scope.author || scope.author === item.userId);
@@ -23,9 +24,18 @@ export function scopedGraph(scope: Scope, links: BaseLineup[], points?: LineupPo
   const lands = points?.filter(visible);
   return { graph: lands ? buildPointGraph(lands, routes) : buildLineupGraph(routes), routes, points: lands };
 }
+const agentsByName = new Map(LOCAL_AGENTS.map((agent) => [agent.displayName, agent]));
+const skillsByAgent = new Map<string, typeof catalog.rows>();
+for (const row of catalog.rows) {
+  const entries = skillsByAgent.get(row.agent);
+  if (entries) entries.push(row);
+  else skillsByAgent.set(row.agent, [row]);
+}
+
 export function resolveSkill(group: PointGroup) {
-  const agent = LOCAL_AGENTS.find((a) => a.displayName === group.agentName);
-  const entries = catalog.rows.filter((r) => r.agent === group.agentName);
+  const agent = agentsByName.get(group.agentName);
+  const entries = skillsByAgent.get(group.agentName);
+  if (!entries) return;
   const url = group.icon?.split('?')[0];
   const direct = entries.find((r) => url && (r.local === url || r.button === url));
   if (direct || !agent || group.abilityIndex == null) return direct;

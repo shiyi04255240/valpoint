@@ -74,6 +74,7 @@ const fs = require('fs'),
               }),
             );
         }, user);
+        let skillRequests = 0;
         await p.route('**/*', async (r) => {
           const req = r.request(),
             u = new URL(req.url()),
@@ -88,6 +89,7 @@ const fs = require('fs'),
               contentType: 'application/javascript',
               body: "window.__ENV__={VITE_SUPABASE_URL:'https://fixture.supabase.co',VITE_SUPABASE_ANON_KEY:'local-fixture'}",
             });
+          if (file.startsWith('/assets/SkillMap-') && file.endsWith('.js')) skillRequests++;
           if (u.hostname === 'localhost') {
             const f = 'dist' + (file === '/' ? '/index.html' : file);
             if (fs.existsSync(f) && fs.statSync(f).isFile()) return r.fulfill({ path: f });
@@ -118,8 +120,19 @@ const fs = require('fs'),
         if (process.env.SHOW_BOARD && !shared)
           await p.screenshot({ path: 'node_modules/board-check/point' + mobile + '.png' });
 
+        assert.equal(skillRequests, 0);
+        if (shared && mobile) {
+          await p.route('**/assets/SkillMap-*.js', (route) => route.abort(), { times: 1 });
+          await p.locator('.sm-entry button').last().click();
+          await p.locator('.sm-root [role=alert] button').click();
+          await p.locator('.sm-entry').waitFor();
+          await p.reload();
+          await p.locator('.sm-entry').waitFor();
+          assert.equal(skillRequests, 0);
+        }
         await p.locator('.sm-entry button').last().click();
-        await p.waitForTimeout(350);
+        await p.locator('.sm-land').first().waitFor();
+        assert.equal(skillRequests, 1);
 
         await p.locator('.sm-land').first().click();
         await p.locator('[data-range=wall]').waitFor({ state: 'attached' });

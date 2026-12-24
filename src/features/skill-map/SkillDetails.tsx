@@ -42,7 +42,7 @@ export function SkillDetails({
         url || desc ? (
           <figure key={title}>
             <figcaption>{title}</figcaption>
-            {url && <img src={url} alt={title ?? ''} />}
+            {url && <img loading="lazy" decoding="async" src={url} alt={title ?? ''} />}
             {desc && <p>{desc}</p>}
           </figure>
         ) : null,

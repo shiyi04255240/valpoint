@@ -9,7 +9,7 @@
 
 import React, { useState, useMemo, useEffect } from 'react';
 import { User } from '@supabase/supabase-js';
-import { SkillMap } from '../skill-map/SkillMap';
+import { SkillMapPanel } from '../skill-map/SkillMapPanel';
 import LeafletMap from '../../components/LeafletMap';
 import QuickActions from '../../components/QuickActions';
 import LibrarySwitchButton from '../../components/LibrarySwitchButton';
@@ -259,23 +259,18 @@ const MainView: React.FC<Props> = ({ activeTab, clearSelection, pointPanel, left
       )}
 
       {skillsOpen && activeTab === 'view' ? (
-        <SkillMap
-          key={JSON.stringify({map: left.selectedMap?.displayName ?? '', agent: left.selectedAgent?.displayName, side: left.selectedSide})}
+        <SkillMapPanel
           scope={{map: left.selectedMap?.displayName ?? '', agent: left.selectedAgent?.displayName, side: left.selectedSide}}
           links={map.pointMap.skillLinks ?? map.lineups}
           points={map.pointMap.skillPoints}
           move={map.pointMap.onPointMove}
           exit={() => setSkillsOpen(false)}
-        >
-          <a href="/board.html" target="_blank" rel="noopener noreferrer" className="px-2 text-sm text-teal-300">战术板 ↗</a>
-          {isMobile && <>
-            <button onClick={() => setIsMobileMapPickerOpen(true)}>{left.getMapDisplayName(left.selectedMap?.displayName || '') || '地图'}</button>
-            <button onClick={() => setIsMobileAgentPickerOpen(true)}>{left.selectedAgent?.displayName || '全部英雄'}</button>
-          </>}
-          <select aria-label="攻防" value={left.selectedSide} onChange={e => left.setSelectedSide(e.target.value as 'all' | 'attack' | 'defense')}>
-            <option value="all">全部攻防</option><option value="attack">进攻</option><option value="defense">防守</option>
-          </select>
-        </SkillMap>
+          mobile={isMobile}
+          mapLabel={left.getMapDisplayName(left.selectedMap?.displayName || '')}
+          pickMap={() => setIsMobileMapPickerOpen(true)}
+          pickAgent={() => setIsMobileAgentPickerOpen(true)}
+          changeSide={left.setSelectedSide}
+        />
       ) : (<>
       <div className="flex-1 relative bg-[#0f1923] z-0 border-l border-r border-white/10">
         {activeTab === 'view' && left.selectedMap && (
