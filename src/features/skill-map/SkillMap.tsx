@@ -235,11 +235,11 @@ export function SkillMap({ scope, links, points, move, exit, children }: Props) 
                     )
                   }
                 >
-                  <circle cx={x} cy={y} r={26} fill="#253749" stroke="#f4cc73" strokeWidth={4} />
+                  <circle cx={x} cy={y} r={15} fill="#253749" stroke="#f4cc73" strokeWidth={2} />
                   {stand.icon ? (
-                    <image x={x - 22} y={y - 22} width={44} height={44} href={stand.icon} />
+                    <image x={x - 14} y={y - 14} width={28} height={28} href={stand.icon} />
                   ) : (
-                    <text x={x} y={y + 8} fill="white" textAnchor="middle" fontSize={24}>
+                    <text x={x} y={y + 5} fill="white" textAnchor="middle" fontSize={15}>
                       站
                     </text>
                   )}
@@ -268,30 +268,30 @@ export function SkillMap({ scope, links, points, move, exit, children }: Props) 
                     }}
                     data-id={land.key}
                     data-active={active}
-                    transform={hidden ? 'scale(.64)' : undefined}
+                    transform={hidden ? 'scale(.64)' : active ? 'scale(1.2)' : undefined}
                     onPointerDown={(e) => start(e, land)}
                   >
                     <title>
                       {land.agentName} · {skill?.name || land.title || '落点'}
                     </title>
-                    <circle r={34 / (viewport.markerScale * viewport.zoom)} fill="transparent" />
+                    <circle r={viewport.hitRadius / viewport.markerScale} fill="transparent" />
                     <circle
-                      r={23}
+                      r={15}
                       fill="#1f2326"
                       stroke={active ? '#53efd0' : '#c6ced7'}
-                      strokeWidth={active ? 5 : 2}
+                      strokeWidth={2}
                     />
                     {icon ? (
-                      <image href={icon} x={-17} y={-17} width={34} height={34} />
+                      <image href={icon} x={-11.2} y={-11.2} width={22.4} height={22.4} />
                     ) : (
-                      <text fill="white" textAnchor="middle" y={8} fontSize={24}>
+                      <text fill="white" textAnchor="middle" y={5} fontSize={16}>
                         ?
                       </text>
                     )}
                     {badge && (
                       <>
-                        <circle cx={19} cy={-19} r={13} fill="#bc3245" />
-                        <text fill="white" textAnchor="middle" x={19} y={-12} fontSize={19}>
+                        <circle cx={13} cy={-13} r={9} fill="#bc3245" />
+                        <text fill="white" textAnchor="middle" x={13} y={-8.5} fontSize={13}>
                           {badge}
                         </text>
                       </>
@@ -299,11 +299,11 @@ export function SkillMap({ scope, links, points, move, exit, children }: Props) 
                   </g>
                   {active && move && state.mode === 'move' && skill?.geometry && (
                     <g transform={`rotate(${angle})`}>
-                      <path d="M0 -25V-68" stroke="#fff" strokeWidth={3} pointerEvents="none" />
+                      <path d="M0 -19V-46" stroke="#fff" strokeWidth={3} pointerEvents="none" />
                       <circle
                         className="sm-direction"
-                        r={22}
-                        cy={-70}
+                        r={15}
+                        cy={-47}
                         fill="#ffc96b"
                         stroke="#172431"
                         strokeWidth={4}

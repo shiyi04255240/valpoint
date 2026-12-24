@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { PointerEvent, RefObject } from 'react';
 
 type Point = { x: number; y: number };
@@ -7,6 +7,19 @@ const clamp = (n: number) => Math.max(0, Math.min(1000, n));
 
 export function useMapViewport(canvas: RefObject<SVGSVGElement>) {
   const [view, setView] = useState(home);
+  const [unitsPerPixel, setUnitsPerPixel] = useState(1);
+  useLayoutEffect(() => {
+    const el = canvas.current;
+    if (!el) return;
+    const updateSize = ({ width, height }: DOMRectReadOnly) => {
+      const side = Math.min(width, height);
+      if (side > 0) setUnitsPerPixel(1000 / side);
+    };
+    updateSize(el.getBoundingClientRect());
+    const observer = new ResizeObserver(([entry]) => updateSize(entry.contentRect));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [canvas]);
   const pointers = useRef(new Map<number, Point>());
   const moved = useRef(false);
   const gesture = useCallback(
@@ -70,6 +83,8 @@ export function useMapViewport(canvas: RefObject<SVGSVGElement>) {
     zoom: view.zoom,
     zoomBy: (factor: number) => setView((v) => ({ ...v, zoom: Math.min(6, Math.max(1, v.zoom * factor)) })),
     reset: () => setView(home),
-    markerScale: Math.max(0.58, 1 / Math.sqrt(view.zoom)) / view.zoom,
+    // Match Leaflet's 32px marker at rest and keep at least 24px when zoomed in.
+    markerScale: (unitsPerPixel * Math.max(0.75, 1 / Math.sqrt(view.zoom))) / view.zoom,
+    hitRadius: (20 * unitsPerPixel) / view.zoom,
   };
 }
