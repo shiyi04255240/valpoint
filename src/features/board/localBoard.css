@@ -1,0 +1,58 @@
+.local-board {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  box-sizing: border-box;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+  background: #090f14;
+  display: flex;
+  flex-direction: column;
+}
+.board-stage {
+  position: relative;
+  overflow: clip;
+  flex: 1;
+}
+.board-stage iframe {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  transform-origin: top left;
+}
+.local-board nav {
+  display: none;
+  padding: 5px;
+  gap: 4px;
+  background: #101925;
+  border-top: 1px solid #344959;
+}
+.local-board button {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: #c1d1dd;
+  font: 600 14px system-ui;
+  border-radius: 8px;
+  min-height: 44px;
+  touch-action: manipulation;
+}
+.local-board button[aria-pressed='true'] {
+  color: white;
+  background: #146c89;
+}
+@media (width < 1024px), (height < 700px) {
+  .local-board nav:not([hidden]) {
+    display: flex;
+  }
+}
+@media (orientation: landscape) and (height < 700px) {
+  .local-board {
+    flex-direction: row;
+  }
+  .local-board nav {
+    flex-direction: column;
+    border: none;
+  }
+}

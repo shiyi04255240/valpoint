@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 (async () => {
   const browser = await chromium.launch({ channel: 'msedge', args: ['--enable-unsafe-swiftshader'] });
   try {
-    const p = await browser.newPage({ viewport: { width: 1080, height: 740 } });
+    const p = await browser.newPage({ hasTouch: true, viewport: { width: 1080, height: 740 } });
     const failures = [];
     p.on('pageerror', (e) => failures.push(e.message.slice(0, 140)));
     p.on('response', (r) => {
@@ -15,12 +15,12 @@ const assert = require('node:assert/strict');
     await p.route('**/*', (r) => {
       const url = new URL(r.request().url());
       if (url.origin !== base || url.pathname.startsWith('/__local/')) {
-        failures.push(url.origin+url.pathname);
+        failures.push(url.origin + url.pathname);
         return r.abort();
       }
       if (process.argv[2]) return r.continue();
       return r.fulfill({ path: 'dist' + decodeURIComponent(url.pathname) }).catch(() => {
-        failures.push(url.origin+url.pathname);
+        failures.push(url.origin + url.pathname);
         return r.abort();
       });
     });
@@ -56,8 +56,38 @@ const assert = require('node:assert/strict');
     assert.equal(await state(frame), 2);
     const next = await open();
     assert.equal(await state(next), 0);
+    await p.setViewportSize({ width: 390, height: 844 });
+    await p.getByText('地图').waitFor();
+    await p.waitForTimeout(800);
+    const session = await p.context().newCDPSession(p);
+    async function swipe(x, y, u, v) {
+      for (let i = 0; i <= 30; i++) {
+        await session.send('Input.dispatchTouchEvent', {
+          type: i ? 'touchMove' : 'touchStart',
+          touchPoints: [{ x: x + ((u - x) * i) / 30, y: y + ((v - y) * i) / 30 }],
+        });
+        await p.waitForTimeout(14);
+      }
+      await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await p.waitForTimeout(700);
+    }
+    await swipe(37, 750, 175, 365);
+    assert.equal(await state(next), 1);
+    await p.getByText('技能').tap();
+    await p.touchscreen.tap(101, 608);
+    await p.waitForTimeout(600);
+
+    await swipe(67, 565, 210, 365);
+    assert.equal(await state(next), 3);
+
+    await p.setViewportSize({ width: 844, height: 390 });
+    await p.waitForTimeout(900);
+
+    assert.equal(await state(next), 3);
     assert.deepEqual(failures, []);
-    console.log('PASS Local board: hero, ability, temporary session, no desktop API');
+    console.log(
+      'PASS Local board: hero, ability, mobile touch and rotation, temporary session, no desktop API',
+    );
   } finally {
     await browser.close();
   }
